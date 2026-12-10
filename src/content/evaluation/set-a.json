@@ -253,8 +253,10 @@
       "relatedObstacles": [
         "S3-R3"
       ],
-      "sources": [],
-      "needsSource": true,
+      "sources": [
+        18,
+        19
+      ],
       "reviewedAt": null
     },
     {
@@ -302,8 +304,10 @@
       "relatedObstacles": [
         "S3-R3"
       ],
-      "sources": [],
-      "needsSource": true,
+      "sources": [
+        18,
+        19
+      ],
       "reviewedAt": null
     },
     {
@@ -351,8 +355,10 @@
       "relatedObstacles": [
         "S3-R3"
       ],
-      "sources": [],
-      "needsSource": true,
+      "sources": [
+        18,
+        20
+      ],
       "reviewedAt": null
     },
     {
@@ -400,8 +406,10 @@
       "relatedObstacles": [
         "S3-R3"
       ],
-      "sources": [],
-      "needsSource": true,
+      "sources": [
+        18,
+        20
+      ],
       "reviewedAt": null
     },
     {

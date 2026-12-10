@@ -138,12 +138,25 @@ const activityChoiceSchema = z.object({ id: nonEmpty, text: nonEmpty, feedback: 
  */
 export const activitySchema = z
   .discriminatedUnion('type', [
-    /** Satu pilihan dengan umpan balik, mis. mini-keputusan S3-R1 dan rencana anggaran S3-R3. */
+    /**
+     * Satu pilihan dengan umpan balik, mis. mini-keputusan S3-R1 dan rencana anggaran S3-R3.
+     * Tanpa `key` = bahan diskusi tanpa jawaban tunggal; umpan balik tampil netral.
+     */
     z.object({
       type: z.literal('choice'),
+      /** Dialog singkat sebelum pertanyaan (token {namaP}/{namaL}). */
+      dialogue: z.array(z.object({ speaker: z.enum(['namaP', 'namaL']), text: nonEmpty })).optional(),
       prompt: nonEmpty,
+      /** Catatan keselamatan atau privasi yang tampil di bawah pertanyaan. */
+      note: nonEmpty.optional(),
       options: z.array(activityChoiceSchema).min(2),
-      key: nonEmpty,
+      key: nonEmpty.optional(),
+    }),
+    /** Kartu jurnal untuk refleksi: dibuka satu per satu, tidak dinilai, tidak ada isian yang disimpan. */
+    z.object({
+      type: z.literal('journal'),
+      prompt: nonEmpty,
+      cards: z.array(z.object({ id: nonEmpty, title: nonEmpty, question: nonEmpty })).min(1),
     }),
     /** Susun urutan; `steps` ditulis dalam urutan yang tepat, layar menampilkannya teracak tetap. */
     z.object({
@@ -164,9 +177,16 @@ export const activitySchema = z
     }),
   ])
   .superRefine((a, ctx) => {
-    const ids = a.type === 'sequence' ? a.steps.map((x) => x.id) : a.type === 'choice' ? a.options.map((x) => x.id) : a.items.map((x) => x.id)
+    const ids =
+      a.type === 'sequence'
+        ? a.steps.map((x) => x.id)
+        : a.type === 'choice'
+          ? a.options.map((x) => x.id)
+          : a.type === 'journal'
+            ? a.cards.map((x) => x.id)
+            : a.items.map((x) => x.id)
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'ID aktivitas ganda' })
-    const keys = a.type === 'choice' ? [a.key] : a.type === 'highlight' ? a.keys : []
+    const keys = a.type === 'choice' ? (a.key ? [a.key] : []) : a.type === 'highlight' ? a.keys : []
     for (const k of keys) if (!ids.includes(k)) ctx.addIssue({ code: 'custom', path: ['key'], message: `Kunci aktivitas ${k} tidak ada` })
   })
 export type Activity = z.infer<typeof activitySchema>
@@ -191,8 +211,8 @@ export const obstacleSchema = z
     lightVariant: lightVariantSchema.optional(),
     /** Aktivitas pendukung (tidak dinilai), mis. kartu jurnal S1-R1. */
     supportActivity: nonEmpty.optional(),
-    /** Versi interaktif aktivitas pendukung, bila kuncinya ada di dokumen. */
-    activity: activitySchema.optional(),
+    /** Versi interaktif aktivitas pendukung; boleh lebih dari satu (mis. S3-R3: anggaran lalu tugas). */
+    activity: z.union([activitySchema, z.array(activitySchema).min(1)]).optional(),
     /** Kartu materi (Bagian 7). */
     materialCards: z.array(materialCardSchema).optional(),
   })
@@ -303,6 +323,8 @@ export const helpContactSchema = z.object({
       z.object({
         type: z.enum(['telepon', 'whatsapp', 'web', 'datang-langsung']),
         value: nonEmpty,
+        /** Teks tampilan bila berbeda dari nilai tautan, mis. "119 ekstensi 8". */
+        label: nonEmpty.optional(),
       }),
     )
     .min(1),
@@ -420,8 +442,8 @@ export const storyEventsFileSchema = z.object({ events: z.array(storyEventConten
 
 /**
  * Slot ilustrasi. File ada di src/assets/ilustrasi/. Gambar informatif wajib punya alt berbahasa
- * Indonesia; gambar dekoratif memakai alt kosong. placeholder = gambar sementara buatan tim,
- * diganti saat aset ilustrator datang.
+ * Indonesia; gambar dekoratif memakai alt kosong. placeholder = gambar sementara yang masih perlu
+ * diganti. Sebagian besar gambar disusun oleh scripts/ilustrasi/gen.py.
  */
 export const illustrationSlotSchema = z
   .object({

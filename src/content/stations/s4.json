@@ -62,7 +62,7 @@
         {
           "id": "D",
           "text": "Memeriksa sumber dan konteks, selalu menolak menyalahkan korban, dan berbagi info bantuan.",
-          "feedback": "Tepat. Kamu memeriksa informasi sambil tetap melindungi korban."
+          "feedback": "Kamu memeriksa informasi sambil tetap melindungi korban."
         }
       ],
       "answerKey": "D",
@@ -76,7 +76,7 @@
         {
           "id": "2",
           "text": "Verifikasi informasi dan perlindungan korban dapat berjalan secara bersamaan.",
-          "feedback": "Tepat. Memeriksa informasi tidak perlu menunda perlindungan korban."
+          "feedback": "Memeriksa informasi tidak perlu menunda perlindungan korban."
         },
         {
           "id": "3",
@@ -99,7 +99,7 @@
           "Banyaknya suka pada sebuah komentar bukan bukti kebenaran.",
           "Kekerasan adalah tanggung jawab pelaku, dan privasi korban perlu dijaga."
         ],
-        "prompt": "Coba baca lagi: respons mana yang memeriksa informasi sekaligus melindungi korban?"
+        "prompt": "Coba baca lagi: apa yang belum pasti dari unggahan itu, dan siapa yang bisa dirugikan?"
       },
       "sources": [
         8,
@@ -130,7 +130,7 @@
           "semua",
           "korban"
         ],
-        "correctFeedback": "Tepat. Mengkritik informasi yang keliru berbeda dengan menyerang korban.",
+        "correctFeedback": "Mengkritik informasi yang keliru berbeda dengan menyerang korban.",
         "retryFeedback": "Belum lengkap. Baca lagi: bagian mana yang menggeneralisasi, dan bagian mana yang menyalahkan korban?"
       }
     },
@@ -159,7 +159,7 @@
         {
           "id": "C",
           "text": "Membicarakan kepercayaan, privasi, dan batas, tanpa menjadikan kontrol bukti cinta.",
-          "feedback": "Tepat. Kepercayaan dibangun lewat komunikasi, bukan lewat pengawasan."
+          "feedback": "Kepercayaan dibangun lewat komunikasi, bukan lewat pengawasan."
         },
         {
           "id": "D",
@@ -174,7 +174,7 @@
         {
           "id": "1",
           "text": "Komitmen yang sehat tetap menghormati otonomi dan ruang pribadi setiap pihak.",
-          "feedback": "Tepat. Komitmen yang sehat tetap memberi ruang pribadi bagi setiap pihak."
+          "feedback": "Komitmen yang sehat tetap memberi ruang pribadi bagi setiap pihak."
         },
         {
           "id": "2",
@@ -200,7 +200,7 @@
           "Menjaga ruang pribadi tidak sama dengan menyembunyikan sesuatu.",
           "Konten tentang beberapa hubungan tidak mewakili semua hubungan."
         ],
-        "prompt": "Coba baca lagi: respons mana yang membahas kekhawatiran tanpa menjadikan kontrol sebagai bukti cinta?"
+        "prompt": "Coba baca lagi: apa bedanya rasa khawatir dengan keinginan mengontrol pasangan?"
       },
       "sources": [
         8,
@@ -223,7 +223,7 @@
         {
           "id": "A",
           "text": "Memeriksa bukti klaim dan kepentingan penjual, lalu menimbang kesiapan dan kebutuhannya.",
-          "feedback": "Tepat. Kamu memeriksa klaim dan kepentingan penjual sebelum memutuskan."
+          "feedback": "Kamu memeriksa klaim dan kepentingan penjual sebelum memutuskan."
         },
         {
           "id": "B",
@@ -258,7 +258,7 @@
         {
           "id": "3",
           "text": "Keputusan perlu didasarkan pada bukti, kebutuhan, dan kebebasan dari tekanan.",
-          "feedback": "Tepat. Keputusan yang sehat berangkat dari bukti dan kebutuhan, bukan tekanan."
+          "feedback": "Keputusan yang sehat berangkat dari bukti dan kebutuhan, bukan tekanan."
         }
       ],
       "reasonKey": "3",
@@ -274,7 +274,7 @@
           "Jumlah pembeli atau pengikut bukan bukti bahwa sebuah klaim benar.",
           "Kesiapan dibangun lewat belajar dan menilai kondisi diri, bukan lewat tenggat orang lain."
         ],
-        "prompt": "Coba baca lagi: respons mana yang memeriksa klaim sebelum memutuskan?"
+        "prompt": "Coba baca lagi: dari mana klaim itu berasal, dan apakah sudah diperiksa?"
       },
       "sources": [
         8,
@@ -302,7 +302,7 @@
         {
           "id": "B",
           "text": "Keduanya bersuara setara; tugas disepakati sesuai kapasitas dan waktu, lalu ditinjau.",
-          "feedback": "Tepat. Keduanya bersuara, dan pembagian tugas mengikuti kondisi nyata."
+          "feedback": "Keduanya bersuara, dan pembagian tugas mengikuti kondisi nyata."
         },
         {
           "id": "C",
@@ -322,7 +322,7 @@
         {
           "id": "1",
           "text": "Beban nyata, persetujuan tanpa paksaan, dan hak kedua pihak perlu diperhatikan.",
-          "feedback": "Tepat. Keadilan memperhatikan beban nyata, persetujuan, dan hak kedua pihak."
+          "feedback": "Keadilan memperhatikan beban nyata, persetujuan, dan hak kedua pihak."
         },
         {
           "id": "2",
@@ -349,7 +349,7 @@
           "Adil tidak selalu berarti identik, karena kebutuhan dan kapasitas bisa berubah.",
           "Penghasilan atau peran tradisional tidak memberi hak untuk mendominasi."
         ],
-        "prompt": "Coba baca lagi: perspektif mana yang memberi suara kepada keduanya dan bisa ditinjau ulang?"
+        "prompt": "Coba baca lagi: siapa yang ikut memutuskan, dan bisakah keputusan itu berubah?"
       },
       "sources": [
         8,

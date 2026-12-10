@@ -3,33 +3,69 @@
     {
       "name": "SAPA 129 (KemenPPPA)",
       "channels": [
-        { "type": "telepon", "value": "129" },
-        { "type": "whatsapp", "value": "08111129129" }
+        {
+          "type": "telepon",
+          "value": "129"
+        },
+        {
+          "type": "whatsapp",
+          "value": "08111129129"
+        },
+        {
+          "type": "web",
+          "value": "laporsapa129.kemenpppa.go.id"
+        }
       ],
       "scope": "Kekerasan terhadap perempuan dan anak",
       "audience": "perempuan-dan-anak",
-      "hours": "Perlu dicek",
-      "source": "laporsapa129.kemenpppa.go.id",
-      "needsVerification": true,
+      "hours": "Jam layanan telepon tidak dicantumkan di situs resmi; laporan lewat WhatsApp dan formulir daring dapat dikirim kapan saja",
+      "source": "laporsapa129.kemenpppa.go.id (diperiksa 10 Desember 2026)",
+      "needsVerification": false,
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "name": "UPTD PPA Provinsi Jawa Barat",
+      "channels": [
+        {
+          "type": "whatsapp",
+          "value": "085222206777"
+        }
+      ],
+      "scope": "Pengaduan dan pendampingan kekerasan terhadap perempuan dan anak di Jawa Barat",
+      "audience": "perempuan-dan-anak",
+      "hours": "Jam layanan tidak dicantumkan di situs resmi",
+      "source": "jabarprov.go.id, Layanan Perlindungan Perempuan dan Anak Korban Kekerasan (diperiksa 10 Desember 2026)",
+      "needsVerification": false,
       "reviewedAt": "2026-12-10"
     },
     {
       "name": "Healing119 (Kemenkes)",
       "channels": [
-        { "type": "telepon", "value": "119" },
-        { "type": "whatsapp", "value": "08113855472" },
-        { "type": "web", "value": "healing119.id" }
+        {
+          "type": "telepon",
+          "value": "119",
+          "label": "119 ekstensi 8"
+        },
+        {
+          "type": "web",
+          "value": "healing119.id"
+        }
       ],
-      "scope": "Pertolongan pertama psikologis, bukan terapi jangka panjang",
+      "scope": "Pertolongan pertama psikologis, termasuk saat muncul dorongan menyakiti diri; bukan terapi jangka panjang. Chat WhatsApp tersedia lewat tombol di situsnya. Gratis, untuk semua usia",
       "audience": "semua",
-      "hours": "Perlu dicek",
-      "source": "Kemenkes, FAQ Healing119.id",
-      "needsVerification": true,
+      "hours": "24 jam; bila antrean penuh, coba lagi atau pakai chat",
+      "source": "Kemenkes, FAQ Layanan Hotline Healing119.id (diperiksa 10 Desember 2026)",
+      "needsVerification": false,
       "reviewedAt": "2026-12-10"
     },
     {
       "name": "Puskesmas terdekat",
-      "channels": [{ "type": "datang-langsung", "value": "Datang langsung" }],
+      "channels": [
+        {
+          "type": "datang-langsung",
+          "value": "Datang langsung"
+        }
+      ],
       "scope": "Kesehatan remaja dan reproduksi, kesehatan jiwa, rujukan",
       "audience": "semua",
       "hours": "Jam layanan setempat",
@@ -39,12 +75,17 @@
     },
     {
       "name": "Darurat",
-      "channels": [{ "type": "telepon", "value": "112" }],
+      "channels": [
+        {
+          "type": "telepon",
+          "value": "112"
+        }
+      ],
       "scope": "Keadaan darurat yang mengancam keselamatan",
       "audience": "semua",
       "hours": "24 jam; ketersediaan di daerah perlu dicek",
       "source": null,
-      "needsVerification": true,
+      "needsVerification": false,
       "reviewedAt": "2026-12-10"
     }
   ]

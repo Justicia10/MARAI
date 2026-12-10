@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { cekAkhirItems, places, storyEvents } from '@/content'
 import { currentStoryEvent, departToNext, enterStation, resolveStoryEvent, type JourneyState } from '@/game/journey'
 import { STORAGE_KEY, parseStoredJourney } from '@/game/persistence'
-import { answer, withAllStationsDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
+import { S1_IDS, answer, withAllStationsDone, withCekAwalDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
 import { stationContent } from '@/lib/stations'
 import { t } from '@/lib/text'
 import { memoryStorage, renderApp } from './renderApp'
@@ -70,7 +70,8 @@ describe('Aktivitas pendukung dan kartu materi (Bagian 7)', () => {
     for (const o of stationContent(2)!.obstacles.slice(0, 2)) j = answer(j, o, ['benar', 'benar'])
     const storage = memoryStorage(j)
     renderApp('/rintangan/S2-R2', storage)
-    const activity = stationContent(2)!.obstacles[1]!.activity!
+    const raw = stationContent(2)!.obstacles[1]!.activity!
+    const activity = Array.isArray(raw) ? raw[0]! : raw
     if (activity.type !== 'sequence') throw new Error('S2-R2 harus aktivitas urutan')
     await screen.findByRole('heading', { name: t('activity.title') })
     const before = storage.data.get(STORAGE_KEY)
@@ -176,5 +177,38 @@ describe('Privasi', () => {
     renderApp('/peta', memoryStorage(withStation1Done()))
     await user.click(await screen.findByRole('link', { name: t('privacy.link') }))
     expect(await screen.findByRole('heading', { level: 1, name: t('privacy.title') })).toBeInTheDocument()
+  })
+})
+
+describe('Aktivitas pendukung tambahan (F1)', () => {
+  it('S1-R1: kartu jurnal dibuka satu per satu tanpa isian dan tanpa mengubah penyimpanan', async () => {
+    const user = userEvent.setup()
+    const r1 = stationContent(1)!.obstacles[0]!
+    const j = answer(enterStation(withCekAwalDone(), 1, S1_IDS), r1, ['benar', 'benar'])
+    const storage = memoryStorage(j)
+    renderApp('/rintangan/S1-R1', storage)
+    const activity = r1.activity as Extract<NonNullable<typeof r1.activity>, { type: 'journal' }>
+    await screen.findByRole('heading', { name: t('activity.title') })
+    const before = storage.data.get(STORAGE_KEY)
+    for (const card of activity.cards) {
+      expect(screen.queryByText(card.question)).toBeNull()
+      await user.click(screen.getByRole('button', { name: card.title }))
+      expect(screen.getByText(card.question)).toBeInTheDocument()
+    }
+    expect(screen.getByText(t('activity.journalOpened', { jumlah: 3, total: 3 }))).toBeInTheDocument()
+    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(storage.data.get(STORAGE_KEY)).toBe(before)
+  })
+
+  it('S3-R2: dialog dua giliran, lalu kesepakatan yang memberi ruang pada keduanya', async () => {
+    const user = userEvent.setup()
+    const r2 = stationContent(3)!.obstacles[1]!
+    renderApp('/rintangan/S3-R2', memoryStorage(answer(inStation3AfterR1(), r2, ['benar', 'benar'])))
+    const activity = r2.activity as Extract<NonNullable<typeof r2.activity>, { type: 'choice' }>
+    await screen.findByRole('heading', { name: t('activity.title') })
+    expect(screen.getByText(activity.note!)).toBeInTheDocument()
+    const key = activity.options.find((o) => o.id === activity.key)!
+    await user.click(screen.getByRole('radio', { name: key.text }))
+    expect(screen.getByText(key.feedback)).toBeInTheDocument()
   })
 })

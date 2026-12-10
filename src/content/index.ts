@@ -29,6 +29,7 @@ import {
   referencesFileSchema,
   stationFileSchema,
   uiTextSchema,
+  type Activity,
   type Characters,
   type EvaluationItem,
   type Obstacle,
@@ -72,7 +73,7 @@ export interface PlayableObstacle {
   materialCards: NonNullable<Obstacle['materialCards']>
   /** Aktivitas pendukung hanya untuk kasus utama, karena isinya merujuk kasus itu. */
   supportActivity: string | undefined
-  activity: Obstacle['activity']
+  activities: Activity[]
 }
 
 export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): PlayableObstacle {
@@ -99,7 +100,7 @@ export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): Playa
       explanation: v.explanation,
       solution: v.solution ?? obstacle.solution,
       supportActivity: undefined,
-      activity: undefined,
+      activities: [],
     }
   }
   return {
@@ -115,7 +116,7 @@ export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): Playa
     explanation: obstacle.explanation,
     solution: obstacle.solution,
     supportActivity: obstacle.supportActivity,
-    activity: obstacle.activity,
+    activities: obstacle.activity === undefined ? [] : Array.isArray(obstacle.activity) ? obstacle.activity : [obstacle.activity],
   }
 }
 

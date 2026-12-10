@@ -55,7 +55,7 @@
         {
           "id": "C",
           "text": "Berkonsultasi bersama untuk penilaian, skrining sesuai indikasi, dan rencana tindak lanjut.",
-          "feedback": "Tepat. Kedua calon pasangan dinilai bersama, dan hasilnya ditindaklanjuti dengan tenaga kesehatan."
+          "feedback": "Kedua calon pasangan dinilai bersama, dan hasilnya ditindaklanjuti dengan tenaga kesehatan."
         },
         {
           "id": "D",
@@ -75,7 +75,7 @@
         {
           "id": "2",
           "text": "Risiko dan tindak lanjut perlu dinilai tenaga kesehatan untuk kedua calon pasangan.",
-          "feedback": "Tepat. Penilaian risiko dan tindak lanjut untuk kedua pihak dilakukan bersama tenaga kesehatan."
+          "feedback": "Penilaian risiko dan tindak lanjut untuk kedua pihak dilakukan bersama tenaga kesehatan."
         },
         {
           "id": "3",
@@ -98,7 +98,7 @@
           "Tampak sehat belum tentu tanpa masalah, dan hasil pemeriksaan perlu dijelaskan oleh tenaga kesehatan.",
           "Skrining membantu menemukan kemungkinan masalah, bukan menentukan kelayakan menikah."
         ],
-        "prompt": "Coba baca lagi: rencana mana yang melibatkan keduanya dan tenaga kesehatan?"
+        "prompt": "Coba baca lagi: kesehatan siapa saja yang perlu diperhatikan di sini?"
       },
       "sources": [
         1,
@@ -114,7 +114,7 @@
           {
             "id": "konfirmasi",
             "text": "Konfirmasi dan konsultasi",
-            "feedback": "Tepat. Hasil awal dikonfirmasi dan dijelaskan tenaga kesehatan, dengan menjaga kerahasiaan dan saling mendukung."
+            "feedback": "Hasil awal dikonfirmasi dan dijelaskan tenaga kesehatan, dengan menjaga kerahasiaan dan saling mendukung."
           },
           {
             "id": "obati",
@@ -213,7 +213,7 @@
         {
           "id": "B",
           "text": "Menetapkan batas bila aman dan mencari dukungan profesional tanpa dipaksa bertahan.",
-          "feedback": "Tepat. Keselamatan dan dukunganmu didahulukan, dan kamu tidak wajib bertahan."
+          "feedback": "Keselamatan dan dukunganmu didahulukan, dan kamu tidak wajib bertahan."
         },
         {
           "id": "C",
@@ -243,7 +243,7 @@
         {
           "id": "3",
           "text": "Keselamatan, penghargaan, dan otonomi merupakan dasar dari relasi yang sehat.",
-          "feedback": "Tepat. Relasi sehat dibangun di atas rasa aman, penghargaan, dan otonomi."
+          "feedback": "Relasi sehat dibangun di atas rasa aman, penghargaan, dan otonomi."
         }
       ],
       "reasonKey": "3",
@@ -261,7 +261,7 @@
           {
             "id": "B",
             "text": "Menetapkan batas bila aman dan mencari dukungan profesional tanpa dipaksa bertahan.",
-            "feedback": "Tepat. Kamu menjaga dirimu, mencari dukungan, dan tidak wajib bertahan."
+            "feedback": "Kamu menjaga dirimu, mencari dukungan, dan tidak wajib bertahan."
           },
           {
             "id": "C",
@@ -291,7 +291,7 @@
           {
             "id": "3",
             "text": "Keselamatan, penghargaan, dan otonomi merupakan dasar dari relasi yang sehat.",
-            "feedback": "Tepat. Relasi sehat dibangun di atas rasa aman, penghargaan, dan otonomi."
+            "feedback": "Relasi sehat dibangun di atas rasa aman, penghargaan, dan otonomi."
           }
         ],
         "reasonKey": "3"
@@ -311,11 +311,12 @@
           "Bila ada kontrol atau kekerasan, keselamatan dan dukungan individual didahulukan.",
           "Tidak ada yang wajib bertahan dalam hubungan karena takut dinilai gagal."
         ],
-        "prompt": "Coba baca lagi: tindakan mana yang menjaga keselamatan dan memberi ruang mencari dukungan?"
+        "prompt": "Coba baca lagi: apa yang paling penting dijaga lebih dulu dalam situasi ini?"
       },
       "sources": [
         1,
-        10
+        10,
+        21
       ],
       "needsExpertReview": true,
       "reviewedAt": null,
@@ -355,7 +356,40 @@
           "text": "Istilah love/respect/communication/personality fulfillment dipakai sebagai kerangka pembelajaran yang mudah diingat, bukan instrumen klinis tervalidasi atau diagnosis kesiapan.",
           "placement": "wajib"
         }
-      ]
+      ],
+      "activity": {
+        "type": "choice",
+        "dialogue": [
+          {
+            "speaker": "namaP",
+            "text": "Aku butuh dukungan untuk tetap bekerja setelah menikah. Batasku: ponselku tidak dibuka tanpa izin."
+          },
+          {
+            "speaker": "namaL",
+            "text": "Aku butuh kabar kalau kamu pulang larut, supaya aku tidak cemas. Batasku: keputusan besar tidak diambil tanpa dibicarakan dulu."
+          }
+        ],
+        "prompt": "Keduanya sudah menyebut satu kebutuhan dan satu batas. Kesepakatan mana yang memberi ruang pada keduanya?",
+        "note": "Kamu tidak perlu membagikan pengalaman pribadi. Latihan ini untuk perbedaan pendapat yang aman; bila ada ancaman atau kekerasan, keselamatan dan bantuan individual didahulukan, dan konseling berdua bukan keharusan.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ponsel boleh saling dibuka kapan saja agar tidak ada yang disembunyikan.",
+            "feedback": "Kesepakatan ini melanggar batas privasi yang sudah disebutkan. Keterbukaan tidak sama dengan pengawasan."
+          },
+          {
+            "id": "b",
+            "text": "Kabar singkat bila pulang larut, ponsel tetap pribadi, dan rencana kerja dibicarakan bersama.",
+            "feedback": "Kesepakatan ini menjawab kebutuhan keduanya dan menghormati batas masing-masing."
+          },
+          {
+            "id": "c",
+            "text": "{namaP} berhenti bekerja setelah menikah supaya tidak ada lagi yang perlu dicemaskan.",
+            "feedback": "Kesepakatan ini menghapus kebutuhan satu pihak demi menenangkan pihak lain."
+          }
+        ],
+        "key": "b"
+      }
     },
     {
       "id": "S3-R3",
@@ -372,7 +406,7 @@
         {
           "id": "A",
           "text": "Membuka data utang, menyesuaikan biaya pesta, dan membagi tugas sesuai kapasitas.",
-          "feedback": "Tepat. Anggaran yang terbuka dan pembagian tugas sesuai kapasitas membuat rencana lebih adil."
+          "feedback": "Anggaran yang terbuka dan pembagian tugas sesuai kapasitas membuat rencana lebih adil."
         },
         {
           "id": "B",
@@ -397,7 +431,7 @@
         {
           "id": "1",
           "text": "Pembagian adil mempertimbangkan waktu, kapasitas, beban nyata, dan kesepakatan.",
-          "feedback": "Tepat. Adil berarti menimbang waktu, kapasitas, dan beban nyata, lalu disepakati bersama."
+          "feedback": "Adil berarti menimbang waktu, kapasitas, dan beban nyata, lalu disepakati bersama."
         },
         {
           "id": "2",
@@ -425,33 +459,69 @@
           "Keterbukaan tentang utang membuat rencana keuangan bersama menjadi mungkin.",
           "Pekerjaan rumah dan pengasuhan dibagi menurut waktu dan kapasitas, bukan jenis kelamin."
         ],
-        "prompt": "Coba baca lagi: kesepakatan mana yang tepat untuk keuangan sekaligus pembagian tugas?"
+        "prompt": "Coba baca lagi: berapa sisa anggarannya, dan siapa yang menanggung pekerjaan rumah?"
       },
-      "sources": [],
-      "needsSource": true,
+      "sources": [
+        18,
+        19,
+        20
+      ],
       "reviewedAt": null,
-      "activity": {
-        "type": "choice",
-        "prompt": "Pilih satu rencana anggaran untuk kasus ini.",
-        "options": [
-          {
-            "id": "1",
-            "text": "Rencana 1: menyesuaikan pesta dan menyisihkan cadangan",
-            "feedback": "Tepat. Pengeluaran mengikuti sisa anggaran Rp1.000.000, dan cadangan tetap ada."
-          },
-          {
-            "id": "2",
-            "text": "Rencana 2: menambah cicilan pesta Rp1.500.000",
-            "feedback": "Rencana ini menambah defisit: sisa Rp1.000.000 tidak cukup untuk cicilan Rp1.500.000."
-          },
-          {
-            "id": "3",
-            "text": "Rencana 3: menghapus anggaran kesehatan",
-            "feedback": "Rencana ini mengorbankan kebutuhan penting demi pesta."
-          }
-        ],
-        "key": "1"
-      },
+      "activity": [
+        {
+          "type": "choice",
+          "prompt": "Pilih satu rencana anggaran untuk kasus ini.",
+          "options": [
+            {
+              "id": "1",
+              "text": "Rencana 1: menyesuaikan pesta dan menyisihkan cadangan",
+              "feedback": "Pengeluaran mengikuti sisa anggaran Rp1.000.000, dan cadangan tetap ada."
+            },
+            {
+              "id": "2",
+              "text": "Rencana 2: menambah cicilan pesta Rp1.500.000",
+              "feedback": "Rencana ini menambah defisit: sisa Rp1.000.000 tidak cukup untuk cicilan Rp1.500.000."
+            },
+            {
+              "id": "3",
+              "text": "Rencana 3: menghapus anggaran kesehatan",
+              "feedback": "Rencana ini mengorbankan kebutuhan penting demi pesta."
+            }
+          ],
+          "key": "1"
+        },
+        {
+          "type": "choice",
+          "dialogue": [
+            {
+              "speaker": "namaP",
+              "text": "Aku bekerja pukul 08.00–16.00 dan biasanya sampai rumah pukul 17.00."
+            },
+            {
+              "speaker": "namaL",
+              "text": "Aku bekerja sif pukul 13.00–21.00, jadi pagi hariku lebih longgar."
+            }
+          ],
+          "prompt": "Pembagian tugas rumah mana yang ingin kalian coba bahas? Tidak ada satu jawaban tunggal.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Belanja dan masak pagi oleh {namaL}; masak malam dan cuci piring oleh {namaP}; akhir pekan bergantian.",
+              "feedback": "Pembagian ini mengikuti jadwal masing-masing. Bahas juga tugas yang tidak terlihat, seperti mengingat tagihan dan janji dokter."
+            },
+            {
+              "id": "b",
+              "text": "Tugas dibagi bergantian setiap minggu, lalu ditinjau bersama setiap akhir bulan.",
+              "feedback": "Bergantian mudah ditinjau ulang. Pastikan pembagiannya tetap masuk akal dengan jam sif yang berbeda."
+            },
+            {
+              "id": "c",
+              "text": "Semua pekerjaan rumah dikerjakan {namaP} karena ia perempuan.",
+              "feedback": "Pembagian ini didasarkan pada gender, bukan jadwal dan kapasitas. Coba susun ulang berdasarkan waktu luang masing-masing."
+            }
+          ]
+        }
+      ],
       "materialCards": [
         {
           "title": "Topik keuangan dan tanggung jawab",

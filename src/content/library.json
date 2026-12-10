@@ -1,8 +1,32 @@
 {
   "verses": [
-    { "surah": "QS. Ar-Rum", "ref": "30:21", "theme": "ketenteraman dan kasih sayang", "translation": null, "translationSource": null },
-    { "surah": "QS. An-Nisa", "ref": "4:19", "theme": "perlakuan yang baik", "translation": null, "translationSource": null },
-    { "surah": "QS. Asy-Syura", "ref": "42:38", "theme": "musyawarah", "translation": null, "translationSource": null },
-    { "surah": "QS. Al-Hujurat", "ref": "49:6", "theme": "tabayyun (memeriksa informasi)", "translation": null, "translationSource": null }
+    {
+      "surah": "QS. Ar-Rum",
+      "ref": "30:21",
+      "theme": "ketenteraman dan kasih sayang",
+      "translation": "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.",
+      "translationSource": "Qur’an Kemenag, Kementerian Agama RI (quran.kemenag.go.id)"
+    },
+    {
+      "surah": "QS. An-Nisa",
+      "ref": "4:19",
+      "theme": "perlakuan yang baik",
+      "translation": "Wahai orang-orang yang beriman, tidak halal bagi kamu mewarisi perempuan dengan jalan paksa. Janganlah kamu menyusahkan mereka karena hendak mengambil kembali sebagian dari apa yang telah kamu berikan kepadanya, kecuali apabila mereka melakukan perbuatan keji yang nyata. Pergaulilah mereka dengan cara yang patut. Jika kamu tidak menyukai mereka, (bersabarlah) karena boleh jadi kamu tidak menyukai sesuatu, padahal Allah menjadikan kebaikan yang banyak di dalamnya.",
+      "translationSource": "Qur’an Kemenag, Kementerian Agama RI (quran.kemenag.go.id)"
+    },
+    {
+      "surah": "QS. Asy-Syura",
+      "ref": "42:38",
+      "theme": "musyawarah",
+      "translation": "(juga lebih baik dan lebih kekal bagi) orang-orang yang menerima (mematuhi) seruan Tuhan dan melaksanakan salat, sedangkan urusan mereka (diputuskan) dengan musyawarah di antara mereka. Mereka menginfakkan sebagian dari rezeki yang Kami anugerahkan kepada mereka;",
+      "translationSource": "Qur’an Kemenag, Kementerian Agama RI (quran.kemenag.go.id)"
+    },
+    {
+      "surah": "QS. Al-Hujurat",
+      "ref": "49:6",
+      "theme": "tabayyun (memeriksa informasi)",
+      "translation": "Wahai orang-orang yang beriman, jika seorang fasik datang kepadamu membawa berita penting, maka telitilah kebenarannya agar kamu tidak mencelakakan suatu kaum karena ketidaktahuan(-mu) yang berakibat kamu menyesali perbuatanmu itu.",
+      "translationSource": "Qur’an Kemenag, Kementerian Agama RI (quran.kemenag.go.id)"
+    }
   ]
 }

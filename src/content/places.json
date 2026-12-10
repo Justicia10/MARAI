@@ -23,7 +23,7 @@
       },
       "routeNote": "Garut dikenal dengan Gunung Papandayan, gunung berkawah dengan udara sejuk dan jalur pendakian yang populer.",
       "themeLine": "Seperti mendaki Papandayan, mengenal diri dilakukan selangkah demi selangkah.",
-      "provisional": true,
+      "provisional": false,
       "images": {
         "small": "a5-garut-kecil",
         "large": "a6-garut-besar",
@@ -48,7 +48,7 @@
       },
       "routeNote": "Bandung punya Gedung Sate, bangunan bersejarah yang kini menjadi kantor Gubernur Jawa Barat.",
       "themeLine": "Di kota kampus dan kota kerja ini, kita belajar mengelola diri dan tekanan.",
-      "provisional": true,
+      "provisional": false,
       "images": {
         "small": "b5-bandung-kecil",
         "large": "b6-bandung-besar",
@@ -76,7 +76,7 @@
       },
       "routeNote": "Cianjur menyimpan Curug Citambur, air terjun tinggi di Cianjur selatan yang dikelilingi perbukitan hijau.",
       "themeLine": "Di sini kita menyiapkan bekal sehat untuk hidup bersama.",
-      "provisional": true,
+      "provisional": false,
       "images": {
         "small": "c5-cianjur-kecil",
         "large": "c6-cianjur-besar",
@@ -106,7 +106,7 @@
         17
       ],
       "themeLine": "Seperti membaca lapisan bumi di Ciletuh, kita belajar membaca informasi dengan teliti.",
-      "provisional": true,
+      "provisional": false,
       "images": {
         "small": "d5-sukabumi-kecil",
         "large": "d6-sukabumi-besar",
@@ -120,7 +120,7 @@
     "fictional": true,
     "description": "Stasiun fiktif di ujung jalur setelah Stasiun Sukabumi, di puncak peta, bergaya stasiun lama Priangan, dengan matahari di depan stasiun dan bendera FINISH.",
     "badgeName": "Lencana Pelajar MARAI",
-    "provisional": true,
+    "provisional": false,
     "image": "h1-harapan"
   }
 }

@@ -79,6 +79,7 @@ function Pustaka() {
                 {v.surah} {v.ref}
               </span>
               : {v.theme}
+              {v.translation && <blockquote className="mt-2 border-l-4 border-blush pl-3">{v.translation}</blockquote>}
             </li>
           ))}
         </ul>
