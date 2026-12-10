@@ -2,7 +2,7 @@
 
 Prototipe: **https://justicia10.github.io/MARAI/**
 
-Daftar ini untuk Raisa dan penguji. Bagian A–D memeriksa apakah aplikasi bisa dipakai semua orang, termasuk pengguna pembaca layar. Bagian E memeriksa isi bersama pengguna sasaran. Bagian F merujuk ke daftar keputusan konten. Bagian H memeriksa fitur kenyamanan dan berbagi perangkat.
+Daftar ini untuk Raisa dan penguji. Bagian A–D memeriksa apakah aplikasi bisa dipakai semua orang, termasuk pengguna pembaca layar. Bagian E memeriksa isi bersama pengguna sasaran. Bagian F merujuk ke daftar keputusan konten. Bagian H memeriksa fitur kenyamanan dan berbagi perangkat, bagian I aplikasi Android, dan bagian J laporan fasilitator.
 
 Yang sudah diperiksa otomatis di setiap perubahan, jadi tidak perlu diulang manual:
 - label, peran, dan struktur halaman di 27 keadaan layar (axe-core, WCAG 2.2 A/AA);
@@ -113,8 +113,7 @@ Yang masih menunggu orang lain, bukan pengembang:
 ### Ditunda dengan sengaja
 
 - **Rekaman suara manusia.** Narasi memakai suara bawaan perangkat (teks-ke-ucapan). Rekaman pengisi suara dapat menggantikannya kelak.
-- **Laporan fasilitator.** Bagian 14B mensyaratkan kebijakan data sebelum ada pengumpulan apa pun, dan laporan agregat memerlukan server.
-- **Aplikasi Android (APK).** Bagian 14A: belum ada APK pada tahap ini.
+- **Rilis Play Store.** APK debug sudah dibangun otomatis; rilis toko butuh akun, kunci penandatanganan, dan formulir toko (lihat `android/PANDUAN.md`).
 - **Video peristiwa cerita.** Opsional (Bagian 12); storyboard statis sudah tersedia.
 
 ## H. Fitur kenyamanan dan berbagi perangkat
@@ -130,6 +129,29 @@ Yang masih menunggu orang lain, bukan pengembang:
 - [ ] Dengan TalkBack/VoiceOver aktif, tombol Dengarkan tidak bertabrakan dengan pembaca layar (cukup salah satu yang bicara).
 - [ ] Catat perangkat yang belum punya suara bahasa Indonesia (Pengaturan menampilkan pemberitahuan).
 - [ ] Untuk penelitian: dengan `"researchSetOrder": "acak"` di `config.json`, sebagian perjalanan baru dimulai dengan Set B, dan Cek Akhir memakai set yang lain. Bawaannya `"tetap"`.
+
+## I. Aplikasi Android (APK debug)
+
+Unduh `marai-debug-apk` dari run **APK Android** terbaru di tab Actions (lihat `android/PANDUAN.md`).
+
+- [ ] APK terpasang; ikon dan nama MARAI tampil di peluncur, dan layar pembuka berwarna pink.
+- [ ] Seluruh alur berjalan tanpa internet (mode pesawat sejak awal).
+- [ ] Kemajuan tetap ada setelah aplikasi ditutup paksa lalu dibuka lagi.
+- [ ] Tombol kembali Android berpindah ke layar sebelumnya dan tidak menghapus kemajuan.
+- [ ] Tautan Bantuan (telepon, WhatsApp, situs) membuka aplikasi yang sesuai.
+- [ ] Tombol **Salin** di Hasil berfungsi. Tombol unduh memang tidak tampil di aplikasi.
+- [ ] Pengaturan menjelaskan bila narasi suara tidak didukung.
+- [ ] TalkBack membaca layar seperti di bagian A.
+- [ ] Di Pengaturan Android → Aplikasi → MARAI → Izin, tidak ada izin yang diminta.
+
+## J. Laporan fasilitator
+
+- [ ] Di layar Hasil, kode baru tampil setelah memilih **Tampilkan kode**, dan bisa disalin.
+- [ ] Di halaman **Untuk fasilitator**, empat kode menghasilkan pesan "tambahkan sekurang-kurangnya 1 kode lagi", tanpa angka per peserta.
+- [ ] Lima kode atau lebih menghasilkan jumlah kasus per ranah dan daftar rintangan untuk didiskusikan.
+- [ ] Kode yang salah ketik dihitung sebagai "tidak terbaca", dan isi baris itu tidak ditampilkan ulang.
+- [ ] Setelah halaman ditutup dan dibuka lagi, kotak kode kosong (tidak ada yang tersimpan).
+- [ ] Uji bersama fasilitator sungguhan: apakah laporannya membantu menentukan materi diskusi kelas?
 
 ## G. PWA (uji di perangkat nyata)
 

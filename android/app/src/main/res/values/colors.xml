@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna MARAI (CLAUDE.md › Visual), menggantikan warna bawaan Capacitor. -->
+<resources>
+    <color name="colorPrimary">#A8325E</color>
+    <color name="colorPrimaryDark">#87264B</color>
+    <color name="colorAccent">#F59E8B</color>
+</resources>

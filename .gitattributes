@@ -1,4 +1,2 @@
-* text=auto eol=lf
-*.docx binary
-*.png binary
-*.jpg binary
+*.bat text eol=crlf
+android/gradlew text eol=lf
