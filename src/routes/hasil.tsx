@@ -1,12 +1,14 @@
 import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
-import { Award, BookOpen, CheckCircle2, Download, Lightbulb } from 'lucide-react'
+import { Award, BookOpen, CheckCircle2, Download, Lightbulb, Users } from 'lucide-react'
 import { useState } from 'react'
+import { TextExport } from '@/components/TextExport'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { evaluationItemsFor } from '@/content'
 import type { EvaluationItem } from '@/content/schema'
 import { STATION_NUMBERS } from '@/game/constants'
 import { compareEvaluations, isCaseCorrect, scoreEvaluation, type EvaluationRun } from '@/game/evaluation'
+import { buildParticipantReport, encodeReport } from '@/game/facilitator'
 import { earnBadge, earnedTickets, isCekAkhirDone, type JourneyState } from '@/game/journey'
 import { DOMAINS, domainLabelKey } from '@/lib/domains'
 import { LEARNING_SUMMARY_FILENAME, buildLearningSummary, journeyReread, relatedObstacles } from '@/lib/learningSummary'
@@ -34,6 +36,8 @@ function Hasil() {
   const awal = scoreEvaluation(journey.cekAwal, awalItems)
   const akhir = scoreEvaluation(journey.cekAkhir, akhirItems)
   const rows = compareEvaluations(DOMAINS, awal, akhir)
+  const report = buildParticipantReport(journey.cekAwal.set, awal, akhir, journeyReread(journey))
+  const facilitatorCode = report ? encodeReport(report) : null
   const reread = journeyReread(journey)
 
   return (
@@ -93,6 +97,8 @@ function Hasil() {
 
       <DownloadSummary journey={journey} />
 
+      <FacilitatorCode code={facilitatorCode} />
+
       <Reflection />
 
       <section aria-labelledby="lencana" className="space-y-3 rounded-3xl bg-butter p-6">
@@ -118,23 +124,6 @@ function Hasil() {
 
 /** Ringkasan belajar sebagai file teks, dibuat di perangkat (Bagian 12). */
 function DownloadSummary({ journey }: { journey: JourneyState }) {
-  const [status, setStatus] = useState<'idle' | 'done' | 'unavailable'>('idle')
-  const download = () => {
-    try {
-      const blob = new Blob([buildLearningSummary(journey)], { type: 'text/plain;charset=utf-8' })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = LEARNING_SUMMARY_FILENAME
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
-      setStatus('done')
-    } catch {
-      setStatus('unavailable')
-    }
-  }
   return (
     <section aria-labelledby="unduh" className="space-y-3 rounded-2xl bg-sky p-4">
       <h2 id="unduh" className="flex items-center gap-2 text-xl font-extrabold">
@@ -142,12 +131,48 @@ function DownloadSummary({ journey }: { journey: JourneyState }) {
         {t('download.title')}
       </h2>
       <p>{t('download.body')}</p>
-      <button type="button" className={buttonClass('secondary')} onClick={download}>
-        {t('download.button')}
-      </button>
-      <p role="status" className="text-sm">
-        {status === 'done' ? t('download.done') : status === 'unavailable' ? t('download.unavailable') : ''}
-      </p>
+      <TextExport
+        filename={LEARNING_SUMMARY_FILENAME}
+        build={() => buildLearningSummary(journey)}
+        downloadLabel={t('download.button')}
+        copyLabel={t('download.copy')}
+      />
+    </section>
+  )
+}
+
+/**
+ * Kode untuk fasilitator (Bagian 12 dan 14B): hanya dibuat bila pemain memintanya, tidak disimpan,
+ * dan hanya memuat jumlah kasus tepat per ranah serta rintangan yang layak dibaca ulang.
+ */
+function FacilitatorCode({ code }: { code: string | null }) {
+  const [shown, setShown] = useState(false)
+  if (!code) return null
+  return (
+    <section aria-labelledby="kode-fasilitator" className="space-y-3 rounded-2xl border-2 border-dashed border-sky-deep p-4">
+      <h2 id="kode-fasilitator" className="flex items-center gap-2 text-xl font-extrabold">
+        <Users aria-hidden className="size-5" />
+        {t('facilitator.codeTitle')}
+      </h2>
+      <p>{t('facilitator.codeBody')}</p>
+      <p className="text-sm text-ink-soft">{t('facilitator.codeContents')}</p>
+      {shown ? (
+        <div className="space-y-2">
+          <p className="rounded-xl bg-butter p-3 font-mono text-lg font-bold break-all" aria-label={t('facilitator.codeLabel')}>
+            {code}
+          </p>
+          <TextExport
+            filename="kode-marai.txt"
+            build={() => code}
+            downloadLabel={t('facilitator.codeDownload')}
+            copyLabel={t('facilitator.codeCopy')}
+          />
+        </div>
+      ) : (
+        <button type="button" className={buttonClass('secondary')} onClick={() => setShown(true)}>
+          {t('facilitator.codeShow')}
+        </button>
+      )}
     </section>
   )
 }

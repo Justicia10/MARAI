@@ -9,6 +9,7 @@ const SECTIONS: readonly [UiKey, UiKey][] = [
   ['privacy.notStored.title', 'privacy.notStored.body'],
   ['privacy.noServer.title', 'privacy.noServer.body'],
   ['privacy.delete.title', 'privacy.delete.body'],
+  ['privacy.facilitator.title', 'privacy.facilitator.body'],
   ['privacy.links.title', 'privacy.links.body'],
 ]
 

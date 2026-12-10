@@ -1,0 +1,61 @@
+# Membangun APK debug MARAI (Capacitor) dan menyimpannya sebagai artefak unduhan.
+# APK debug untuk uji perangkat; bukan untuk Play Store (rilis perlu penandatanganan, lihat android/PANDUAN.md).
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Bangun APK debug
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Periksa APK (tanpa izin, berisi aplikasi web)
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAPT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt"
+          "$AAPT" dump permissions "$APK" | tee izin.txt
+          # androidx.core menambahkan izin internal milik aplikasi sendiri; itu bukan izin pengguna.
+          if grep "uses-permission" izin.txt | grep -v "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
+            echo "::error::APK meminta izin. MARAI tidak boleh meminta izin apa pun (android/PANDUAN.md)."
+            exit 1
+          fi
+          unzip -l "$APK" | grep -q "assets/public/index.html" || { echo "::error::index.html tidak ada di APK"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/public/sw.js" && echo "sw.js ikut terbawa (tidak didaftarkan di aplikasi)"
+          "$AAPT" dump badging "$APK" | grep -E "^package|^application-label"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marai-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

@@ -63,6 +63,9 @@ function AppShell() {
         <Link to="/privasi" className={buttonClass('quiet', 'px-0 text-sm')}>
           {t('privacy.link')}
         </Link>
+        <Link to="/fasilitator" className={buttonClass('quiet', 'px-0 text-sm')}>
+          {t('facilitator.link')}
+        </Link>
       </footer>
     </div>
   )

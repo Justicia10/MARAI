@@ -90,6 +90,7 @@ describe('Audit axe-core per layar', () => {
     ['Bantuan', '/bantuan', () => undefined],
     ['Privasi', '/privasi', () => undefined],
     ['Pengaturan', '/pengaturan', () => undefined],
+    ['Fasilitator', '/fasilitator', () => undefined],
     ['Halaman tidak ditemukan', '/tidak-ada', () => undefined],
   ]
 

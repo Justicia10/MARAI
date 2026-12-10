@@ -100,6 +100,18 @@ S3-R2 juga ditambah rujukan 21.
 
 **F11. Narasi suara opsional (Bagian 10 dan 12).** Dibuat atas permintaan pengembang. Tombol **Dengarkan** ada pada pesan penutup Stasiun Harapan, panel peristiwa cerita, dan dialog pembuka stasiun. Suaranya memakai teks-ke-ucapan bawaan perangkat atau browser (Web Speech API, bahasa Indonesia; suara di perangkat didahulukan), tanpa dependensi baru. Suara tidak pernah diputar otomatis, dan teks selalu tampil. Di Pengaturan, narasi bisa dibuat lebih lambat atau tombolnya disembunyikan. Catatan privasi: sebagian browser memakai layanan suara daring, tetapi yang dibacakan hanya teks aplikasi, tidak pernah jawaban atau refleksi.
 
+**F12. Laporan fasilitator tanpa server (Bagian 12 dan 14B).** Dibuat atas permintaan pengembang.
+- Bagian 14B mewajibkan kebijakan data sebelum ada pengumpulan apa pun. Karena itu MARAI tetap **tidak mengumpulkan data**.
+- Peserta bisa menampilkan kode anonim di layar Hasil, misalnya `MARAI1-A222122-212222-0000000100000-K`. Isinya hanya set Cek Awal, jumlah kasus tepat per ranah (0–2), dan rintangan yang layak dibaca ulang. Kode itu diberikan sendiri kepada fasilitator.
+- Fasilitator menempelkan kode di halaman **Untuk fasilitator**. Laporan baru dibuka setelah minimal 5 kode, dihitung di perangkat fasilitator, dan tidak disimpan.
+- Yang perlu ditetapkan Raisa atau lembaga pemakai: cara mengumpulkan kode di kelas (mis. formulir tanpa kolom nama), siapa yang boleh melihat laporan, dan berapa lama catatan fasilitator disimpan.
+
+**F13. Aplikasi Android (Bagian 14A).** Dibuat atas permintaan pengembang, berbeda dari kalimat "Tidak ada APK yang dibuat pada tahap ini".
+- Proyek Capacitor ada di `android/`. GitHub Actions membangun APK debug untuk uji.
+- Aplikasinya tanpa izin INTERNET, tanpa cadangan cloud, dan tanpa plugin tambahan.
+- Narasi suara tidak tersedia di WebView, dan unduhan diganti tombol Salin.
+- Rilis Play Store belum dilakukan. Langkahnya ada di `android/PANDUAN.md`.
+
 ---
 
 ## Masih terbuka (butuh orang, akun, atau persetujuan)
@@ -108,9 +120,9 @@ Hal-hal ini tidak bisa diputuskan dari dokumen atau sumber:
 
 - **Penelaah ahli (E1):** nama atau lembaga untuk lima bidang di Bagian 11D, bila ingin mengisi `reviewedAt`.
 - **F2 Rekaman suara:** narasi saat ini memakai teks-ke-ucapan perangkat (F11). Bila ingin suara manusia (mis. suara Raisa), butuh pengisi suara dan rekaman.
-- **F3 Laporan fasilitator:** butuh server dan kebijakan data, yang bertentangan dengan prinsip "tanpa backend" di tahap ini.
+- **F3 Laporan fasilitator:** versi tanpa server sudah ada (F12). Kebijakan penggunaannya di kelas masih perlu ditetapkan.
 - **F4 Penelitian:** butuh persetujuan etik.
-- **F5 Aplikasi Android:** butuh pemilik akun Play Console.
+- **F5 Rilis Play Store:** APK debug sudah ada (F13). Rilis butuh pemilik akun Play Console, kunci penandatanganan, dan formulir toko.
 - **G1** Apakah repositori dijadikan privat.
 - **G2** Izin membagikan situs ke penguji di bawah 18 tahun.
 - **G3** Siapa penguji perangkat nyata dan pembaca layar.

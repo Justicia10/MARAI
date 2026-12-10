@@ -4,6 +4,7 @@ import { RouterProvider, createHashHistory, createRouter } from '@tanstack/react
 import { routeTree } from './routeTree.gen'
 import { JourneyProvider } from './state/journey'
 import { SettingsProvider } from './state/settings'
+import { isNativeApp } from './lib/platform'
 import './index.css'
 
 // Hash history: tautan langsung tetap berfungsi di hosting statis (GitHub Pages) tanpa server.
@@ -29,7 +30,8 @@ createRoot(rootElement).render(
 )
 
 // PWA: service worker hanya di build produksi, agar server pengembangan tidak tersimpan di cache.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Di aplikasi Android (Capacitor) semua file sudah ada di dalam APK; service worker tidak diperlukan.
+if (import.meta.env.PROD && !isNativeApp() && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       // Gagal mendaftar (mis. mode privat) tidak menghalangi permainan.
