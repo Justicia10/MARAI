@@ -48,7 +48,7 @@ const contentDir = process.argv[2] ? resolve(process.argv[2]) : join(root, 'src'
 const findings: Finding[] = []
 
 const CHARACTER_TOKENS = ['namaP', 'namaL'] as const
-const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan'] as const
+const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan', 'nomor', 'total', 'stasiun', 'bintang', 'rintangan', 'alamat', 'jam'] as const
 
 function jsonFiles(dir: string): string[] {
   if (!existsSync(dir)) return []

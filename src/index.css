@@ -1,14 +1,61 @@
+@import "@fontsource/nunito-sans/400.css";
+@import "@fontsource/nunito-sans/700.css";
+@import "@fontsource/nunito-sans/800.css";
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* Token dasar; palet dan tipografi final menyusul di tahap visual (CLAUDE.md › Visual). */
+/*
+ * Token MARAI (CLAUDE.md › Visual): pink pastel, biru muda, putih; aksen kuning lembut dan koral; teks tinta gelap.
+ * Kontras teks terhadap latar terang ≥ 4,5:1. Berry dipakai untuk tombol utama (putih di atas berry ≈ 6,5:1).
+ */
 @theme {
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #1f2433;
+  --color-ink-soft: #454c63;
+  --color-paper: #ffffff;
   --color-blush: #fbe3ec;
+  --color-blush-deep: #f4c3d5;
   --color-sky: #dff0fb;
+  --color-sky-deep: #b9dcf3;
   --color-butter: #fdf1c7;
   --color-coral: #f59e8b;
+  --color-berry: #a8325e;
+  --color-berry-dark: #87264b;
+  --color-focus: #1f63a8;
+  --color-ok: #17695a;
+  --color-notyet: #7a4a00;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Fokus papan ketik selalu terlihat. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Rel kereta di peta: bantalan rel sebagai garis putus-putus vertikal. */
+.rail {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-coral) 0 10px,
+    transparent 10px 18px
+  );
+}
+
+/* Tepi karcis berlubang pada tiket. */
+.ticket-edge {
+  background-image: radial-gradient(circle at 0 50%, var(--color-paper) 7px, transparent 7.5px),
+    radial-gradient(circle at 100% 50%, var(--color-paper) 7px, transparent 7.5px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -54,6 +54,10 @@ src/game/              logika murni (tanpa React): scoring, progress, halteJeda,
                        journey, summary, practice, evaluation, persistence
 src/game/__tests__/    test logika
 src/lib/storage.ts     pembungkus localStorage (try/catch); satu-satunya akses penyimpanan
+src/lib/text.ts        t(): teks UI dari ui-text.json (komponen tidak menulis teks sendiri)
+src/state/journey.tsx  context React: state perjalanan + simpan otomatis (memanggil src/game)
+src/routes/__tests__/  test layar (Testing Library)
+.github/workflows/     periksa di setiap PR; deploy GitHub Pages dari main (router memakai hash)
 src/routes/            layar: mulai, cek-awal, peta, rintangan, pembahasan, ringkasan, harapan, pustaka
 src/components/        UI; komponen tidak boleh mengandung teks soal
 scripts/check-soal.ts  pemeriksa bank soal

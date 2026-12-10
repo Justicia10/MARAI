@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BantuanRouteImport } from './routes/bantuan'
+import { Route as CekAwalRouteImport } from './routes/cek-awal'
+import { Route as PetaRouteImport } from './routes/peta'
+import { Route as RingkasanNRouteImport } from './routes/ringkasan/$n'
+import { Route as RintanganIdRouteImport } from './routes/rintangan/$id'
+import { Route as StasiunNRouteImport } from './routes/stasiun/$n'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BantuanRoute = BantuanRouteImport.update({
+  id: '/bantuan',
+  path: '/bantuan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CekAwalRoute = CekAwalRouteImport.update({
+  id: '/cek-awal',
+  path: '/cek-awal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetaRoute = PetaRouteImport.update({
+  id: '/peta',
+  path: '/peta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RingkasanNRoute = RingkasanNRouteImport.update({
+  id: '/ringkasan/$n',
+  path: '/ringkasan/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RintanganIdRoute = RintanganIdRouteImport.update({
+  id: '/rintangan/$id',
+  path: '/rintangan/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StasiunNRoute = StasiunNRouteImport.update({
+  id: '/stasiun/$n',
+  path: '/stasiun/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bantuan': typeof BantuanRoute
+  '/cek-awal': typeof CekAwalRoute
+  '/peta': typeof PetaRoute
+  '/ringkasan/$n': typeof RingkasanNRoute
+  '/rintangan/$id': typeof RintanganIdRoute
+  '/stasiun/$n': typeof StasiunNRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bantuan': typeof BantuanRoute
+  '/cek-awal': typeof CekAwalRoute
+  '/peta': typeof PetaRoute
+  '/ringkasan/$n': typeof RingkasanNRoute
+  '/rintangan/$id': typeof RintanganIdRoute
+  '/stasiun/$n': typeof StasiunNRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bantuan': typeof BantuanRoute
+  '/cek-awal': typeof CekAwalRoute
+  '/peta': typeof PetaRoute
+  '/ringkasan/$n': typeof RingkasanNRoute
+  '/rintangan/$id': typeof RintanganIdRoute
+  '/stasiun/$n': typeof StasiunNRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bantuan'
+    | '/cek-awal'
+    | '/peta'
+    | '/ringkasan/$n'
+    | '/rintangan/$id'
+    | '/stasiun/$n'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bantuan'
+    | '/cek-awal'
+    | '/peta'
+    | '/ringkasan/$n'
+    | '/rintangan/$id'
+    | '/stasiun/$n'
+  id:
+    | '__root__'
+    | '/'
+    | '/bantuan'
+    | '/cek-awal'
+    | '/peta'
+    | '/ringkasan/$n'
+    | '/rintangan/$id'
+    | '/stasiun/$n'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BantuanRoute: typeof BantuanRoute
+  CekAwalRoute: typeof CekAwalRoute
+  PetaRoute: typeof PetaRoute
+  RingkasanNRoute: typeof RingkasanNRoute
+  RintanganIdRoute: typeof RintanganIdRoute
+  StasiunNRoute: typeof StasiunNRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bantuan': {
+      id: '/bantuan'
+      path: '/bantuan'
+      fullPath: '/bantuan'
+      preLoaderRoute: typeof BantuanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cek-awal': {
+      id: '/cek-awal'
+      path: '/cek-awal'
+      fullPath: '/cek-awal'
+      preLoaderRoute: typeof CekAwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/peta': {
+      id: '/peta'
+      path: '/peta'
+      fullPath: '/peta'
+      preLoaderRoute: typeof PetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ringkasan/$n': {
+      id: '/ringkasan/$n'
+      path: '/ringkasan/$n'
+      fullPath: '/ringkasan/$n'
+      preLoaderRoute: typeof RingkasanNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rintangan/$id': {
+      id: '/rintangan/$id'
+      path: '/rintangan/$id'
+      fullPath: '/rintangan/$id'
+      preLoaderRoute: typeof RintanganIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stasiun/$n': {
+      id: '/stasiun/$n'
+      path: '/stasiun/$n'
+      fullPath: '/stasiun/$n'
+      preLoaderRoute: typeof StasiunNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BantuanRoute: BantuanRoute,
+  CekAwalRoute: CekAwalRoute,
+  PetaRoute: PetaRoute,
+  RingkasanNRoute: RingkasanNRoute,
+  RintanganIdRoute: RintanganIdRoute,
+  StasiunNRoute: StasiunNRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

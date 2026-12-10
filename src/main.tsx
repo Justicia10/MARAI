@@ -1,10 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { RouterProvider, createHashHistory, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
+import { JourneyProvider } from './state/journey'
 import './index.css'
 
-const router = createRouter({ routeTree })
+// Hash history: tautan langsung tetap berfungsi di hosting statis (GitHub Pages) tanpa server.
+const router = createRouter({ routeTree, history: createHashHistory(), scrollRestoration: true })
 
 declare module '@tanstack/react-router' {
   interface Register {
@@ -17,6 +19,8 @@ if (!rootElement) throw new Error('Elemen #root tidak ditemukan')
 
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <JourneyProvider>
+      <RouterProvider router={router} />
+    </JourneyProvider>
   </StrictMode>,
 )
