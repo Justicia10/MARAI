@@ -54,6 +54,7 @@ export function SettingsProvider({ children, storage }: { children: ReactNode; s
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSettings(): SettingsContextValue {
   const ctx = useContext(SettingsContext)
   if (!ctx) throw new Error('useSettings harus dipakai di dalam SettingsProvider')
