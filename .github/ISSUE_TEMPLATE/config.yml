@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Daftar periksa uji
+    url: https://github.com/Justicia10/MARAI/blob/main/uji/daftar-periksa-uji.md
+    about: Panduan uji pembaca layar, papan ketik, perangkat, dan pengguna sasaran.
+  - name: Butuh bantuan sekarang?
+    url: https://justicia10.github.io/MARAI/#/bantuan
+    about: Daftar layanan bantuan (SAPA 129, Healing119, Puskesmas, 112). Jangan menulis pengalaman pribadi di Issue.

@@ -1,0 +1,84 @@
+name: Ringkasan sesi uji pengguna
+description: Rangkuman satu sesi uji dengan pengguna sasaran (17–30 tahun), tanpa identitas peserta.
+title: "[Sesi uji] "
+labels: ["uji-pengguna"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Isi setelah sesi selesai, mengikuti bagian E di `uji/daftar-periksa-uji.md`.
+
+        **Jangan mencatat identitas peserta** (nama, sekolah, kontak, foto) maupun cerita pribadi mereka. Tulis temuan dalam bentuk ringkasan kelompok. Issue ini bersifat publik.
+  - type: input
+    id: tanggal
+    attributes:
+      label: Tanggal sesi
+      placeholder: "2026-12-15"
+    validations:
+      required: true
+  - type: dropdown
+    id: jumlah
+    attributes:
+      label: Jumlah peserta
+      options:
+        - "1–3"
+        - "4–6"
+        - "7–10"
+        - "Lebih dari 10"
+    validations:
+      required: true
+  - type: checkboxes
+    id: usia
+    attributes:
+      label: Kelompok usia yang ikut
+      options:
+        - label: Di bawah 18 tahun
+        - label: 18–25 tahun
+        - label: 26–30 tahun
+  - type: dropdown
+    id: pendamping
+    attributes:
+      label: Pendamping untuk peserta di bawah 18 tahun
+      description: Bagian 3 dokumen konsep menganjurkan sesi pengguna di bawah 18 tahun didampingi guru BK, konselor, atau fasilitator terlatih.
+      options:
+        - Tidak ada peserta di bawah 18 tahun
+        - Ada pendamping
+        - Tidak ada pendamping
+    validations:
+      required: true
+  - type: input
+    id: durasi
+    attributes:
+      label: Kisaran lama bermain dari Mulai sampai tiket Garut
+      placeholder: "Contoh: 15–25 menit"
+    validations:
+      required: true
+  - type: textarea
+    id: membingungkan
+    attributes:
+      label: Kasus, pilihan, atau kata yang membingungkan
+      description: Sebutkan ID bila tahu (mis. S1-R2, A3.1).
+  - type: textarea
+    id: kenyamanan
+    attributes:
+      label: Bagian yang terasa tidak nyaman, menghakimi, atau menakutkan
+  - type: textarea
+    id: versi-ringan
+    attributes:
+      label: Versi ringan S1-R2
+      description: Berapa peserta yang memilihnya, dan alasan umum (tanpa identitas).
+  - type: textarea
+    id: halte
+    attributes:
+      label: Halte Jeda terasa membantu atau seperti hukuman?
+  - type: textarea
+    id: lain
+    attributes:
+      label: Catatan lain
+  - type: checkboxes
+    id: privasi
+    attributes:
+      label: Privasi
+      options:
+        - label: Ringkasan ini tidak memuat identitas atau cerita pribadi peserta.
+          required: true

@@ -1,0 +1,46 @@
+name: Keputusan konten (Raisa)
+description: Catat keputusan atas butir draf atau sementara, agar tim pengembang dapat memasukkannya ke konten.
+title: "[Konten] "
+labels: ["konten"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dipakai untuk butir di bagian F `uji/daftar-periksa-uji.md` atau keputusan di bagian 8 `aset/brief-ilustrasi-sprint4.md`.
+
+        Perubahan isi medis, psikologis, hukum, atau nilai agama sebaiknya menyebut siapa yang menelaahnya (peran saja, misalnya "psikolog", tanpa nama bila tidak diizinkan).
+  - type: dropdown
+    id: butir
+    attributes:
+      label: Butir
+      options:
+        - Teks panel gangguan kereta (story-events.json)
+        - Nama karakter (characters.json)
+        - Pertanyaan pemandu Halte Jeda (s1.json)
+        - Umpan balik kunci diawali "Tepat." (s1.json)
+        - Kontak bantuan (help-contacts.json)
+        - Telaah ahli butir soal (reviewedAt)
+        - Rujukan Cek Awal A3/A4
+        - Terjemahan ayat di Pustaka
+        - Tempat ikonik / acuan bangunan (places.json)
+        - Teks UI (ui-text.json)
+        - Brief ilustrasi Sprint 4
+        - Lainnya
+    validations:
+      required: true
+  - type: textarea
+    id: keputusan
+    attributes:
+      label: Keputusan
+      description: Tulis teks baru secara lengkap bila ada perubahan teks.
+    validations:
+      required: true
+  - type: input
+    id: penelaah
+    attributes:
+      label: Ditelaah oleh (peran)
+      placeholder: "Contoh: Raisa; psikolog; tenaga kesehatan reproduksi"
+  - type: textarea
+    id: catatan
+    attributes:
+      label: Catatan
