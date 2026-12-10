@@ -100,3 +100,28 @@ export const TICKETS_FOR_JOURNEY_END = 4
 export function canRevealResults(run: EvaluationRun, ticketCount: number): boolean {
   return run.phase === 'cek-awal' ? ticketCount >= TICKETS_FOR_JOURNEY_END && isEvaluationComplete(run) : isEvaluationComplete(run)
 }
+
+export interface DomainComparison {
+  domain: string
+  awal: { correct: number; total: number }
+  akhir: { correct: number; total: number }
+  /** Semua kasus Cek Akhir di ranah ini tepat (“Sudah tepat pada kedua kasus”). */
+  allCorrect: boolean
+}
+
+/**
+ * Perbandingan Cek Awal dan Cek Akhir per ranah (Bagian 11C). Urutan mengikuti `domains`.
+ * Jumlah kasus tiap set bisa berbeda (prototipe memakai Cek Awal versi pendek), sehingga
+ * setiap angka selalu disertai totalnya; tidak ada persentase.
+ */
+export function compareEvaluations(
+  domains: readonly string[],
+  awal: EvaluationResult,
+  akhir: EvaluationResult,
+): DomainComparison[] {
+  return domains.map((domain) => {
+    const a = awal.byDomain[domain] ?? { correct: 0, total: 0 }
+    const b = akhir.byDomain[domain] ?? { correct: 0, total: 0 }
+    return { domain, awal: { ...a }, akhir: { ...b }, allCorrect: b.total > 0 && b.correct === b.total }
+  })
+}

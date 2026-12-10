@@ -50,7 +50,7 @@ const contentDir = process.argv[2] ? resolve(process.argv[2]) : join(root, 'src'
 const findings: Finding[] = []
 
 const CHARACTER_TOKENS = ['namaP', 'namaL'] as const
-const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan', 'nomor', 'total', 'stasiun', 'bintang', 'rintangan', 'alamat', 'jam', 'layanan', 'benar'] as const
+const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan', 'nomor', 'total', 'stasiun', 'bintang', 'rintangan', 'alamat', 'jam', 'layanan', 'benar', 'tiket', 'awal', 'akhir', 'totalAwal', 'totalAkhir', 'langkah'] as const
 
 function jsonFiles(dir: string): string[] {
   if (!existsSync(dir)) return []
@@ -150,12 +150,18 @@ for (const s of stationFiles) {
   }
 }
 
-// Butir Cek Awal yang dipilih harus ada di Set A.
+// Butir Cek Awal/Cek Akhir yang dipilih harus ada di Set A/Set B.
 if (config) {
   const setA = evaluationSets.find((s) => s.set === 'A')
   for (const id of config.cekAwalItems) {
     if (!setA?.items.some((i) => i.id === id)) {
       findings.push({ severity: 'error', itemId: 'config.json', message: `cekAwalItems: ${id} tidak ada di Set A` })
+    }
+  }
+  const setB = evaluationSets.find((s) => s.set === 'B')
+  for (const id of config.cekAkhirItems) {
+    if (!setB?.items.some((i) => i.id === id)) {
+      findings.push({ severity: 'error', itemId: 'config.json', message: `cekAkhirItems: ${id} tidak ada di Set B` })
     }
   }
 }

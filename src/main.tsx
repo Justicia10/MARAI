@@ -24,3 +24,12 @@ createRoot(rootElement).render(
     </JourneyProvider>
   </StrictMode>,
 )
+
+// PWA: service worker hanya di build produksi, agar server pengembangan tidak tersimpan di cache.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Gagal mendaftar (mis. mode privat) tidak menghalangi permainan.
+    })
+  })
+}

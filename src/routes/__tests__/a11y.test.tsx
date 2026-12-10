@@ -6,9 +6,10 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
 import { describe, expect, it } from 'vitest'
-import { departToNext, enterStation, type JourneyState } from '@/game/journey'
-import { S1_IDS, answer, newJourney, withCekAwalDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
-import { findObstacle } from '@/lib/stations'
+import { cekAkhirItems, contentConfig } from '@/content'
+import { answerCekAkhir, currentStoryEvent, departToNext, enterStation, resolveStoryEvent, startCekAkhir, type JourneyState } from '@/game/journey'
+import { S1_IDS, answer, newJourney, withAllStationsDone, withCekAwalDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
+import { findObstacle, stationContent } from '@/lib/stations'
 import { t } from '@/lib/text'
 import { memoryStorage, renderApp } from './renderApp'
 
@@ -32,6 +33,17 @@ async function openAt(path: string, journey?: JourneyState) {
 
 const r1 = findObstacle('S1-R1')!.obstacle
 const inStation1 = () => enterStation(withCekAwalDone(), 1, S1_IDS)
+const skipAll = (j: JourneyState) => {
+  let cur = j
+  while (currentStoryEvent(cur)) cur = resolveStoryEvent(cur, 'lewati')
+  return cur
+}
+const atHarapan = () => withAllStationsDone(undefined, skipAll)
+const cekAkhirDone = () =>
+  cekAkhirItems.reduce(
+    (j, item) => answerCekAkhir(j, item, { action: item.answerKey, reason: '1' }),
+    startCekAkhir(atHarapan(), contentConfig.cekAkhirItems),
+  )
 
 describe('Kontrol audit', () => {
   it('axe benar-benar mendeteksi pelanggaran (gambar tanpa alt, tombol tanpa nama)', async () => {
@@ -58,8 +70,25 @@ describe('Audit axe-core per layar', () => {
     ['Ringkasan', '/ringkasan/1', () => withStation1Done()],
     ['Peristiwa cerita', '/peristiwa', () => departToNext(withStation1Done())],
     ['Latihan', '/latihan/1', () => withStation1Done()],
+    ['Peta (Stasiun Harapan terbuka)', '/peta', () => atHarapan()],
+    ['Stasiun Harapan', '/harapan', () => atHarapan()],
+    ['Cek Akhir', '/cek-akhir', () => startCekAkhir(atHarapan(), contentConfig.cekAkhirItems)],
+    ['Hasil dan refleksi', '/hasil', () => cekAkhirDone()],
+    ['Gempa ringan', '/peristiwa', () => enterStation(skipAll(departToNext(withStation1Done())), 2, ['S2-R1', 'S2-R2', 'S2-R3'])],
+    ['Pembahasan dengan kartu materi dan aktivitas (S3-R1)', '/rintangan/S3-R1', () => {
+      let j = skipAll(departToNext(withStation1Done()))
+      for (const n of [2, 3] as const) {
+        j = skipAll(enterStation(j, n, stationContent(n)!.obstacles.map((o) => o.id)))
+        if (n === 2) {
+          for (const o of stationContent(2)!.obstacles) j = answer(j, o, ['benar', 'benar'])
+          j = skipAll(departToNext(j))
+        }
+      }
+      return answer(j, stationContent(3)!.obstacles[0]!, ['benar', 'benar'])
+    }],
     ['Pustaka', '/pustaka', () => undefined],
     ['Bantuan', '/bantuan', () => undefined],
+    ['Privasi', '/privasi', () => undefined],
     ['Halaman tidak ditemukan', '/tidak-ada', () => undefined],
   ]
 

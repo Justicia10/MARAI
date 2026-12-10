@@ -1,12 +1,20 @@
 import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
-import { BookOpen, Lock, MapPin, Ticket, TrainFront } from 'lucide-react'
+import { Award, BookOpen, Lock, MapPin, Sun, Ticket, TrainFront } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
 import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { places } from '@/content'
 import { STATION_NUMBERS, type StationNumber } from '@/game/constants'
-import { currentStoryEvent, enterStation, getStation, isCekAwalDone, isHarapanUnlocked, isStationUnlocked } from '@/game/journey'
+import {
+  currentStoryEvent,
+  enterHarapan,
+  enterStation,
+  getStation,
+  isCekAwalDone,
+  isHarapanUnlocked,
+  isStationUnlocked,
+} from '@/game/journey'
 import { hasTicket } from '@/game/progress'
 import { illustrationSlot } from '@/lib/illustrations'
 import { stationContent, stationPlace } from '@/lib/stations'
@@ -35,6 +43,11 @@ function Peta() {
   if (currentStoryEvent(journey)) return <Navigate to="/peristiwa" />
 
   const cekAwalDone = isCekAwalDone(journey)
+  const harapanOpen = isHarapanUnlocked(journey)
+  const openHarapan = () => {
+    if (journey.position !== 'harapan') save(enterHarapan(journey))
+    void navigate({ to: '/harapan' })
+  }
 
   const open = (n: StationNumber) => {
     const content = stationContent(n)
@@ -144,16 +157,44 @@ function Peta() {
           )
         })}
 
-        <li className="relative py-3">
-          <div className={cn('relative rounded-3xl border-2 bg-paper p-4', isHarapanUnlocked(journey) ? 'border-ink' : 'border-sky-deep text-ink-soft')}>
-            <span aria-hidden className="absolute top-4 -left-[3.25rem] grid size-10 place-items-center rounded-full border-3 border-sky-deep bg-paper">
-              <Lock className="size-4" />
+        <li ref={journey.position === 'harapan' ? hereRef : undefined} className="relative py-3">
+          <div
+            className={cn(
+              'relative rounded-3xl border-2 p-4',
+              journey.position === 'harapan' ? 'border-berry bg-blush' : harapanOpen ? 'border-ink bg-paper' : 'border-sky-deep bg-paper text-ink-soft',
+            )}
+          >
+            <span
+              aria-hidden
+              className={cn(
+                'absolute top-4 -left-[3.25rem] grid size-10 place-items-center rounded-full border-3',
+                harapanOpen ? 'border-ink bg-butter' : 'border-sky-deep bg-paper',
+              )}
+            >
+              {harapanOpen ? <Sun className="size-5" /> : <Lock className="size-4" />}
             </span>
             <h2 className="text-xl font-extrabold">{places.harapan.name}</h2>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold">
-              <Lock aria-hidden className="size-4" />
-              {t('map.harapanLocked')}
-            </p>
+            {!harapanOpen ? (
+              <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold">
+                <Lock aria-hidden className="size-4" />
+                {t('map.harapanLocked')}
+              </p>
+            ) : (
+              <>
+                <p className="mt-1">{journey.position === 'harapan' ? t('map.here') : t('map.harapanOpen')}</p>
+                {journey.badgeEarned && (
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold">
+                    <Award aria-hidden className="size-4" />
+                    {t('map.badge')}
+                  </p>
+                )}
+                <div className="mt-3">
+                  <button type="button" className={buttonClass('primary')} onClick={openHarapan}>
+                    {t('map.harapanEnter')}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </li>
       </ol>

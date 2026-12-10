@@ -1,5 +1,5 @@
 import { Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { House, NotebookPen, TrainFront, type LucideIcon } from 'lucide-react'
+import { House, Lightbulb, NotebookPen, TrainFront, UserRound, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { Illustration } from '@/components/Illustration'
@@ -15,6 +15,7 @@ export const Route = createFileRoute('/peristiwa')({ component: Peristiwa })
 /** Ikon dekoratif per panel; teks panel sudah memuat seluruh isi adegan. */
 const PANEL_ICONS: Record<string, readonly LucideIcon[]> = {
   'gangguan-kereta': [TrainFront, NotebookPen, House],
+  'gempa-ringan': [TrainFront, Lightbulb, UserRound],
 }
 
 /**

@@ -1,4 +1,7 @@
-import { CheckCircle2 } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { BookOpen, CheckCircle2 } from 'lucide-react'
+import { SupportActivity } from '@/components/SupportActivity'
+import { buttonClass } from '@/components/ui/button'
 import { references, type PlayableObstacle } from '@/content'
 import { t } from '@/lib/text'
 
@@ -36,6 +39,30 @@ export function Discussion({ item }: { item: PlayableObstacle }) {
         </div>
       </dl>
       <p>{item.explanation}</p>
+
+      {item.materialCards.some((c) => c.placement === 'wajib') && (
+        <div className="space-y-2">
+          <h3 className="font-extrabold">{t('obstacle.materialCards')}</h3>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {item.materialCards
+              .filter((c) => c.placement === 'wajib')
+              .map((c) => (
+                <li key={c.title} className="rounded-2xl bg-butter p-3">
+                  <p className="font-extrabold">{c.title}</p>
+                  <p className="text-sm">{c.text}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
+      {item.materialCards.some((c) => c.placement === 'pustaka') && (
+        <Link to="/pustaka" hash={`kartu-${item.id}`} className={buttonClass('quiet', 'justify-start px-0')}>
+          <BookOpen aria-hidden className="size-4" />
+          {t('obstacle.moreInLibrary')}
+        </Link>
+      )}
+
+      <SupportActivity activity={item.activity} description={item.supportActivity} />
 
       <details className="rounded-2xl bg-sky p-4">
         <summary className="min-h-11 cursor-pointer content-center font-extrabold">{t('obstacle.otherOptions')}</summary>

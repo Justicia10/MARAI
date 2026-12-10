@@ -1,0 +1,276 @@
+{
+  "station": 2,
+  "title": "Emerging adulthood: mengelola diri, emosi, dan tekanan",
+  "city": "Bandung",
+  "setting": "Peron Stasiun Bandung, siang hari, dengan suasana kota kampus dan kota kerja.",
+  "dialogue": [
+    {
+      "speaker": "namaL",
+      "text": "Tadi lantainya sempat bergoyang, ya. Jantungku masih berdebar."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Aku juga kaget. Tapi kita sudah aman, petugas juga sigap."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Lucu, ya. Rasanya mirip kalau lihat teman-teman sudah kerja dan aku belum."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Perasaan itu wajar. Yang penting kita kenali dulu, baru memilih langkah."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Oke, kita hadapi pelan-pelan. Bantu kami memilih lagi, ya!"
+    }
+  ],
+  "learningGoal": "Di Stasiun Bandung, kamu berlatih mengenali emosi, mengatur prioritas, dan bermusyawarah saat menghadapi tekanan.",
+  "openingMaterial": [
+    "Eksplorasi karier dan relasi dapat disertai ketidakstabilan dan perbandingan sosial.",
+    "Mengelola emosi tidak berarti menekan semua perasaan.",
+    "Latihan mengenali emosi, menapak pada situasi saat ini, dan bertindak sesuai nilai dapat membantu menghadapi stres, tetapi tidak menggantikan terapi bila diperlukan."
+  ],
+  "obstacles": [
+    {
+      "id": "S2-R1",
+      "title": "Linimasa yang terasa lebih cepat",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": [
+        "mental-emosional",
+        "ekonomi"
+      ],
+      "case": "Mahasiswa akhir melihat teman mendapatkan pekerjaan dan bertunangan. Ia menerima tawaran kerja dengan jam berlebihan, ingin mengambilnya karena malu, sementara tugas akhir dan kesehatannya terganggu.",
+      "question": "Keputusan paling tepat adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengambil tawaran itu agar terlihat sukses dan tidak merasa tertinggal dari teman-temannya.",
+          "feedback": "Pilihan ini berisiko mengabaikan kesehatan demi citra."
+        },
+        {
+          "id": "B",
+          "text": "Menunda mencari kerja sampai tugas akhir selesai dan rasa cemasnya benar-benar hilang.",
+          "feedback": "Pilihan ini dapat menghambat eksplorasi tanpa menyelesaikan kecemasan."
+        },
+        {
+          "id": "C",
+          "text": "Mengambil tawaran itu sambil berencana mengurangi tidur demi tugas akhirnya.",
+          "feedback": "Setengah benar: berusaha memenuhi dua komitmen, tetapi mengorbankan kesehatan dan tidak menilai ulang beban.",
+          "halfRight": true
+        },
+        {
+          "id": "D",
+          "text": "Menimbang beban kerja, kebutuhan, dan prioritas, lalu bernegosiasi atau mencari opsi lain.",
+          "feedback": "Tepat. Keputusanmu berangkat dari kondisi dan prioritas nyata, bukan dari rasa tertinggal."
+        }
+      ],
+      "answerKey": "D",
+      "explanation": "Keputusan perlu mempertimbangkan kemampuan dan kondisi, bukan tampilan media sosial. Menolak tawaran yang merugikan tidak sama dengan gagal menjadi dewasa.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Kecepatan hidup teman sebaya adalah ukuran wajar untuk menilai kemajuan diri.",
+          "feedback": "Alasan ini menyamakan kondisi yang berbeda."
+        },
+        {
+          "id": "2",
+          "text": "Prioritas disusun dari kebutuhan, kapasitas, dan risiko yang nyata dihadapi.",
+          "feedback": "Tepat. Prioritas yang sehat berangkat dari kebutuhan, kapasitas, dan risiko nyata."
+        },
+        {
+          "id": "3",
+          "text": "Pekerjaan yang bergengsi umumnya sepadan dengan beban dan risiko yang menyertainya.",
+          "feedback": "Alasan ini mengabaikan penilaian risiko."
+        }
+      ],
+      "reasonKey": "2",
+      "solution": "Buat daftar tiga prioritas, petakan waktu istirahat, batasi konten pemicu perbandingan, dan konsultasikan tawaran kerja.",
+      "values": [
+        "amanah terhadap komitmen",
+        "menjaga kesehatan"
+      ],
+      "halteCard": {
+        "title": "Linimasa milik sendiri",
+        "points": [
+          "Setiap orang punya waktu dan kondisi yang berbeda; linimasa teman bukan ukuran kemajuanmu.",
+          "Keputusan kerja perlu menimbang beban, kesehatan, dan komitmen yang sedang berjalan.",
+          "Rasa malu dan cemas perlu dikenali, tetapi tidak harus menentukan pilihan."
+        ],
+        "prompt": "Coba baca lagi: pilihan mana yang menimbang kondisi nyata, bukan rasa tertinggal?"
+      },
+      "sources": [
+        5,
+        7
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "S2-R2",
+      "title": "Pesan saat emosi memuncak",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": [
+        "mental-emosional"
+      ],
+      "case": "Setelah hari kerja berat, pasangan menuduhnya tidak peduli karena lambat membalas. Ia ingin mengirim pesan kasar, tetapi juga takut kehilangan hubungan.",
+      "question": "Respons yang mendukung pengelolaan konflik adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tidak membalas sama sekali sampai pasangan sadar dan meminta maaf lebih dulu.",
+          "feedback": "Pilihan ini merupakan pola menghukum."
+        },
+        {
+          "id": "B",
+          "text": "Mengakui emosinya, meminta jeda dengan waktu kembali, lalu menyampaikan kebutuhan.",
+          "feedback": "Tepat. Jeda yang disepakati memberi ruang tenang tanpa menghentikan dialog."
+        },
+        {
+          "id": "C",
+          "text": "Langsung menjelaskan panjang lebar saat itu juga agar salah paham cepat selesai.",
+          "feedback": "Setengah benar: niat menyelesaikan masalah itu baik, tetapi saat emosi memuncak penjelasan mudah berubah menjadi serangan.",
+          "halfRight": true
+        },
+        {
+          "id": "D",
+          "text": "Menawarkan kata sandi ponselnya agar pasangan percaya bahwa ia memang sibuk.",
+          "feedback": "Pilihan ini menjadikan pembukaan privasi sebagai bukti kesetiaan dan menormalisasi kontrol."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "Jeda yang disepakati berbeda dari mendiamkan pasangan untuk menghukum. Pembicaraan berlanjut ketika lebih tenang; kedua pihak berhak didengar.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Emosi perlu dikenali lebih dulu sebelum memilih cara merespons pasangan.",
+          "feedback": "Tepat. Mengenali emosi lebih dulu membantu memilih respons yang tidak melukai."
+        },
+        {
+          "id": "2",
+          "text": "Pasangan yang benar-benar setia tidak membutuhkan ruang privasi apa pun.",
+          "feedback": "Alasan ini menormalisasi kontrol."
+        },
+        {
+          "id": "3",
+          "text": "Konflik harus selesai saat itu juga agar tidak menjadi masalah di kemudian hari.",
+          "feedback": "Alasan ini mengabaikan peran jeda dalam meredakan emosi."
+        }
+      ],
+      "reasonKey": "1",
+      "supportActivity": "Susun urutan “kenali emosi → jeda aman → kembali berdialog”. Tersedia alternatif tombol untuk aktivitas susun urutan. Latihan napas opsional, tanpa pemaksaan.",
+      "solution": "Gunakan kalimat “Saya merasa …, saya membutuhkan …”; sepakati waktu membahas masalah. Jika terdapat ancaman atau kekerasan, keselamatan dan bantuan individual lebih utama daripada memaksakan dialog berdua.",
+      "values": [
+        "saling menghormati",
+        "adil"
+      ],
+      "halteCard": {
+        "title": "Saat emosi memuncak",
+        "points": [
+          "Emosi yang kuat wajar dirasakan; mengenalinya membantu memilih cara merespons.",
+          "Diam untuk menghukum berbeda dengan jeda yang disepakati bersama.",
+          "Pembicaraan yang dilanjutkan saat tenang memberi ruang bagi kedua pihak untuk didengar."
+        ],
+        "prompt": "Coba baca lagi: respons mana yang meredakan emosi tanpa memutus dialog?"
+      },
+      "sources": [
+        7
+      ],
+      "reviewedAt": null,
+      "activity": {
+        "type": "sequence",
+        "prompt": "Susun urutan langkah saat emosi memuncak. Pilih langkah satu per satu.",
+        "steps": [
+          {
+            "id": "kenali",
+            "text": "Kenali emosi"
+          },
+          {
+            "id": "jeda",
+            "text": "Jeda aman"
+          },
+          {
+            "id": "dialog",
+            "text": "Kembali berdialog"
+          }
+        ],
+        "correctFeedback": "Tepat. Emosi dikenali dulu, lalu jeda yang disepakati, lalu pembicaraan berlanjut saat lebih tenang.",
+        "retryFeedback": "Belum urut. Coba pikirkan: apa yang perlu disadari sebelum memilih jeda, dan kapan dialog dilanjutkan?"
+      }
+    },
+    {
+      "id": "S2-R3",
+      "title": "Harapan keluarga, prinsip diri",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": [
+        "mental-emosional",
+        "kesetaraan-gender"
+      ],
+      "case": "Pekerja muda mendapat tekanan untuk segera menikah. Ia baru pindah kerja dan belum membicarakan rencana kesehatan, ekonomi, dan pembagian tanggung jawab dengan calon pasangan. Keluarga menganggap penundaan sebagai pembangkangan.",
+      "question": "Langkah yang paling bertanggung jawab adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyampaikan kebutuhan persiapan dengan hormat dan mengajak calon pasangan menyusun rencana.",
+          "feedback": "Tepat. Kamu menghormati keluarga sambil tetap menyiapkan rencana bersama calon pasangan."
+        },
+        {
+          "id": "B",
+          "text": "Menyetujui tanggal yang diusulkan keluarga agar tekanan segera berhenti dan suasana kembali tenang.",
+          "feedback": "Pilihan ini menunda penyelesaian kebutuhan."
+        },
+        {
+          "id": "C",
+          "text": "Menyusun sendiri rencana persiapan yang lengkap, lalu meminta calon pasangan mengikutinya.",
+          "feedback": "Setengah benar: perencanaan itu penting, tetapi calon pasangan kehilangan suara dalam rencana bersama.",
+          "halfRight": true
+        },
+        {
+          "id": "D",
+          "text": "Menghindari pertemuan keluarga untuk sementara sampai mereka berhenti membahas pernikahan.",
+          "feedback": "Pilihan ini menghindari masalah tanpa mencoba komunikasi yang aman, meskipun batas tegas diperlukan bila situasi membahayakan."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "Menghormati keluarga dapat berjalan bersama otonomi dan persiapan. Kesiapan meliputi kesehatan, emosi, ekonomi, relasi, dan tanggung jawab, bukan satu tenggat. Dukungan keluarga tetap dapat diminta tanpa menyerahkan seluruh keputusan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Tekanan dari keluarga berarti seseorang tidak lagi berhak menentukan pilihan.",
+          "feedback": "Alasan ini mengganti pertimbangan pribadi dengan paksaan."
+        },
+        {
+          "id": "2",
+          "text": "Setiap orang sebaiknya menikah pada usia yang sama dengan orang di sekitarnya.",
+          "feedback": "Alasan ini mengganti pertimbangan pribadi dengan paksaan dari lingkungan."
+        },
+        {
+          "id": "3",
+          "text": "Musyawarah menjaga hubungan sekaligus memperjelas kebutuhan dan batas setiap pihak.",
+          "feedback": "Tepat. Musyawarah menjaga hubungan sambil memperjelas kebutuhan setiap pihak."
+        }
+      ],
+      "reasonKey": "3",
+      "solution": "Susun daftar kesiapan, pembagian langkah, dan waktu peninjauan; gunakan mediator tepercaya bila perlu. Tidak wajib menetapkan tanggal menikah untuk menyenangkan orang lain.",
+      "values": [
+        "musyawarah",
+        "tanggung jawab"
+      ],
+      "halteCard": {
+        "title": "Hormat dan tetap bersuara",
+        "points": [
+          "Menghormati keluarga dapat berjalan bersama hak untuk menyiapkan diri.",
+          "Kesiapan menikah mencakup kesehatan, emosi, ekonomi, relasi, dan tanggung jawab, bukan satu tenggat.",
+          "Rencana bersama memberi suara kepada kedua calon pasangan."
+        ],
+        "prompt": "Coba baca lagi: langkah mana yang menghormati keluarga dan melibatkan calon pasangan?"
+      },
+      "sources": [
+        5
+      ],
+      "reviewedAt": null
+    }
+  ]
+}

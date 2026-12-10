@@ -53,6 +53,11 @@ function AppShell() {
       <main id="isi" className="mx-auto max-w-2xl px-4 pt-6 pb-16">
         <Outlet />
       </main>
+      <footer className="mx-auto max-w-2xl px-4 pb-8">
+        <Link to="/privasi" className={buttonClass('quiet', 'px-0 text-sm')}>
+          {t('privacy.link')}
+        </Link>
+      </footer>
     </div>
   )
 }

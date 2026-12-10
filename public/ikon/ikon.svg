@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ikon MARAI: kereta kecil di atas rel">
+  <rect width="512" height="512" rx="96" fill="#fbe3ec"/>
+  <circle cx="392" cy="120" r="44" fill="#fdf1c7" stroke="#1f2433" stroke-width="10"/>
+  <rect x="96" y="176" width="320" height="176" rx="40" fill="#dff0fb" stroke="#1f2433" stroke-width="14"/>
+  <rect x="136" y="212" width="76" height="60" rx="14" fill="#ffffff" stroke="#1f2433" stroke-width="10"/>
+  <rect x="236" y="212" width="76" height="60" rx="14" fill="#ffffff" stroke="#1f2433" stroke-width="10"/>
+  <path d="M336 212h28a14 14 0 0 1 14 14v46h-42z" fill="#ffffff" stroke="#1f2433" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="96" y="300" width="320" height="18" fill="#f59e8b"/>
+  <circle cx="168" cy="368" r="28" fill="#fdf1c7" stroke="#1f2433" stroke-width="12"/>
+  <circle cx="344" cy="368" r="28" fill="#fdf1c7" stroke="#1f2433" stroke-width="12"/>
+  <rect x="64" y="404" width="384" height="16" rx="8" fill="#a8325e"/>
+</svg>
