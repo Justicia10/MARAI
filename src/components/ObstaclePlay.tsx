@@ -96,7 +96,7 @@ export function ObstaclePlay({
       <div className="space-y-6">
         {header}
         <PageHeading>{item.title}</PageHeading>
-        <p className="rounded-2xl border-2 border-blush-deep bg-blush p-4 text-lg">{item.case}</p>
+        <p className="rounded-2xl border-2 border-blush-deep bg-blush ledge-blush p-4 text-lg">{item.case}</p>
         {lastFeedback}
         <Discussion item={item} />
         <div className="flex flex-col gap-3 sm:flex-row">{completedActions}</div>
@@ -142,7 +142,7 @@ export function ObstaclePlay({
     <div className="space-y-6">
       {header}
       <PageHeading>{item.title}</PageHeading>
-      <p className="rounded-2xl border-2 border-blush-deep bg-blush p-4 text-lg">{item.case}</p>
+      <p className="rounded-2xl border-2 border-blush-deep bg-blush ledge-blush p-4 text-lg">{item.case}</p>
       {canSwitchVariant && (
         <button
           type="button"

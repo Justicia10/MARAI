@@ -25,10 +25,14 @@ function Mulai() {
 
   return (
     <div className="space-y-6">
-      <Illustration slot="a2-mulai" className="w-full max-w-sm rounded-3xl" />
-      <PageHeading>Main Bareng Raisa</PageHeading>
-      <p className="text-lg">{t('start.tagline')}</p>
-      <div className="space-y-2 rounded-2xl border-2 border-sky-deep bg-sky p-4">
+      <Illustration slot="a2-mulai" className="w-full max-w-md rounded-3xl ledge-blush" />
+      <div className="space-y-3">
+        <PageHeading className="text-[2.5rem] leading-[1.05] font-extrabold tracking-tight text-berry-dark sm:text-5xl">
+          Main Bareng Raisa
+        </PageHeading>
+        <p className="max-w-[34ch] text-lg sm:text-xl">{t('start.tagline')}</p>
+      </div>
+      <div className="space-y-2 rounded-2xl bg-sky p-4">
         <p>{t('start.notice')}</p>
         <p className="text-sm">{t('start.disclaimer')}</p>
       </div>

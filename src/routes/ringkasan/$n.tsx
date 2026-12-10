@@ -44,7 +44,7 @@ function Ringkasan() {
     <div className="space-y-6">
       <PageHeading>{t('summary.title', { stasiun: place?.stationName ?? '' })}</PageHeading>
 
-      <div className="ticket-edge rounded-2xl bg-butter px-8 py-5">
+      <div className="ticket-edge rounded-2xl bg-butter px-8 py-5 ledge-butter">
         <p className="flex items-center gap-2 text-sm font-bold">
           <Ticket aria-hidden className="size-5" />
           {place?.stationName}
@@ -70,7 +70,7 @@ function Ringkasan() {
         <p className="font-bold">{t('summary.stars', { bintang: summary.stars, total: summary.totalObstacles })}</p>
       </div>
 
-      <section className="space-y-2 rounded-2xl border-2 border-sky-deep p-4">
+      <section className="space-y-2 rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-4">
         <p className="text-lg font-extrabold">{t('summary.points', { poin: summary.points, maks: summary.maxPoints })}</p>
         <p className="text-sm text-ink-soft">{t('summary.note')}</p>
       </section>

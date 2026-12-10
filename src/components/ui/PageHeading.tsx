@@ -10,7 +10,7 @@ export function PageHeading({ children, className }: { children: ReactNode; clas
     ref.current?.focus({ preventScroll: false })
   }, [])
   return (
-    <h1 ref={ref} tabIndex={-1} className={className ?? 'text-[1.75rem] leading-tight font-extrabold sm:text-[2.125rem]'}>
+    <h1 ref={ref} tabIndex={-1} className={className ?? 'text-[1.75rem] leading-[1.15] font-extrabold tracking-tight sm:text-[2.25rem]'}>
       {children}
     </h1>
   )

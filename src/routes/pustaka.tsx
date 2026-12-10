@@ -74,7 +74,7 @@ function Pustaka() {
         </h2>
         <ul className="space-y-2">
           {library.verses.map((v) => (
-            <li key={v.ref} className="rounded-2xl border-2 border-sky-deep p-3">
+            <li key={v.ref} className="rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-3">
               <span className="font-bold">
                 {v.surah} {v.ref}
               </span>

@@ -59,7 +59,7 @@ function Hasil() {
           {rows.map((row) => {
             const related = relatedObstacles(akhirItems, row.domain)
             return (
-              <li key={row.domain} className="rounded-2xl border-2 border-sky-deep p-4">
+              <li key={row.domain} className="rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-4">
                 <h3 className="font-extrabold">{t(domainLabelKey(row.domain))}</h3>
                 <p>
                   {t('results.domainRow', {
@@ -198,7 +198,7 @@ function ObstacleLinks({ ids, label }: { ids: readonly string[]; label?: string 
 /** Pembahasan satu set: jawaban pemain, jawaban tepat, dan umpan baliknya. */
 function Discussion({ title, run, items }: { title: string; run: EvaluationRun; items: readonly EvaluationItem[] }) {
   return (
-    <details className="rounded-2xl border-2 border-sky-deep p-4">
+    <details className="rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-4">
       <summary className="min-h-11 cursor-pointer py-2 text-lg font-extrabold">{title}</summary>
       <ol className="mt-3 space-y-4">
         {run.itemIds.map((id) => {

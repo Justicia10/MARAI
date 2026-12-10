@@ -84,7 +84,7 @@ function Pembuka() {
           .join(' ')}
       />
 
-      <section aria-labelledby="goal" className="rounded-2xl border-2 border-ink p-4">
+      <section aria-labelledby="goal" className="rounded-2xl border-2 border-ink bg-paper p-4 ledge-ink">
         <h2 id="goal" className="font-extrabold">
           {t('station.goal')}
         </h2>

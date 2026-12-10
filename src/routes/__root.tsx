@@ -1,5 +1,6 @@
 import { Link, Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { LifeBuoy, Pause, Settings2 } from 'lucide-react'
+import { BrandMark } from '@/components/BrandMark'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { t } from '@/lib/text'
@@ -20,17 +21,22 @@ function AppShell() {
   const { motionOn } = useSettings()
   const path = useRouterState({ select: (s) => s.location.pathname })
   return (
-    <div className="min-h-dvh bg-paper font-sans text-ink" data-motion={motionOn ? 'on' : 'off'}>
+    <div className="min-h-dvh bg-mist font-sans text-ink" data-motion={motionOn ? 'on' : 'off'}>
       <a
         href="#isi"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
         {t('nav.skip')}
       </a>
-      <p className="bg-butter px-4 py-1.5 text-center text-sm">{t('prototype.banner')}</p>
-      <header className="border-b-2 border-blush">
-        <nav className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2">
-          <Link to="/" aria-label={t('nav.home')} className="min-h-11 content-center text-xl font-extrabold tracking-tight">
+      <p className="bg-butter px-4 py-1 text-center text-sm">{t('prototype.banner')}</p>
+      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm">
+        <nav className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-1.5">
+          <Link
+            to="/"
+            aria-label={t('nav.home')}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full pr-2 text-xl font-extrabold tracking-tight text-berry-dark"
+          >
+            <BrandMark className="size-9" />
             MARAI
           </Link>
           <div className="flex items-center gap-1">
@@ -46,6 +52,7 @@ function AppShell() {
             </Link>
           </div>
         </nav>
+        <div aria-hidden className="track" />
       </header>
       {!storageOk && (
         <p role="alert" className="mx-auto mt-3 max-w-2xl rounded-2xl bg-butter px-4 py-2 text-sm">
@@ -55,7 +62,7 @@ function AppShell() {
       <main id="isi" className="mx-auto max-w-2xl px-4 pt-6 pb-16">
         <Outlet />
       </main>
-      <footer className="mx-auto flex max-w-2xl flex-wrap gap-x-6 px-4 pb-8">
+      <footer className="mx-auto flex max-w-2xl flex-wrap gap-x-6 border-t-2 border-dashed border-sky-deep px-4 pt-3 pb-8">
         <Link to="/pengaturan" className={buttonClass('quiet', 'px-0 text-sm')}>
           <Settings2 aria-hidden className="size-4" />
           {t('settings.link')}

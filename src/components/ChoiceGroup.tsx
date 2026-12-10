@@ -1,4 +1,4 @@
-import { CircleSlash } from 'lucide-react'
+import { Check, CircleSlash } from 'lucide-react'
 import { t } from '@/lib/text'
 import { cn } from '@/lib/utils'
 
@@ -44,10 +44,13 @@ export function ChoiceGroup({
               key={c.id}
               htmlFor={inputId}
               className={cn(
-                'flex h-full min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4',
+                'flex h-full min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-[border-color,background-color,box-shadow,transform] duration-100',
                 'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
-                checked ? 'border-berry bg-blush' : 'border-sky-deep bg-paper hover:border-ink',
-                isTried && 'cursor-not-allowed border-dashed border-ink-soft bg-paper text-ink-soft hover:border-ink-soft',
+                checked
+                  ? 'translate-y-[2px] border-berry bg-blush shadow-[0_2px_0_var(--color-berry)]'
+                  : 'border-sky-deep bg-paper ledge-sky hover:border-ink hover:shadow-[0_4px_0_var(--color-ink)]',
+                isTried &&
+                  'translate-y-0 cursor-not-allowed border-dashed border-ink-soft bg-paper text-ink-soft shadow-none hover:border-ink-soft hover:shadow-none',
                 disabled && !isTried && 'cursor-not-allowed',
               )}
             >
@@ -59,11 +62,22 @@ export function ChoiceGroup({
                 checked={checked}
                 disabled={isDisabled}
                 onChange={() => onChange(c.id)}
-                className="mt-1 size-5 shrink-0 accent-berry"
+                className="peer sr-only"
               />
-              <span className="flex flex-col gap-1">
+              {/* Penanda pilihan: huruf/nomor dalam lingkaran; terisi berry dengan tanda centang saat dipilih (bukan warna saja). */}
+              <span
+                aria-hidden
+                className={cn(
+                  'mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-extrabold',
+                  checked ? 'border-berry bg-berry text-white' : 'border-ink-soft bg-paper text-ink',
+                  isTried && 'border-dashed border-ink-soft bg-paper text-ink-soft',
+                )}
+              >
+                {checked ? <Check className="size-4" strokeWidth={3} /> : showIds ? c.id : null}
+              </span>
+              <span className="flex flex-col gap-1 pt-0.5">
                 <span>
-                  {showIds && <span className="mr-1 font-extrabold">{c.id}.</span>}
+                  {showIds && <span className="sr-only">{c.id}. </span>}
                   {c.text}
                 </span>
                 {isTried && (

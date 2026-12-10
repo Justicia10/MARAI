@@ -98,7 +98,7 @@ function GroupResult({ report, invalid }: { report: GroupReport; invalid: number
           <h3 className="font-extrabold">{t('facilitator.byDomain')}</h3>
           <ul className="space-y-2">
             {report.domains.map((d) => (
-              <li key={d.domain} className="rounded-2xl border-2 border-sky-deep p-3">
+              <li key={d.domain} className="rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-3">
                 <span className="block font-extrabold">{t(domainLabelKey(d.domain))}</span>
                 {t('facilitator.domainRow', {
                   awal: d.awal.correct,
