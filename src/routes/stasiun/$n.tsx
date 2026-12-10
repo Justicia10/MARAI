@@ -2,6 +2,7 @@ import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-ro
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { Illustration } from '@/components/Illustration'
+import { Narrate } from '@/components/Narrate'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames } from '@/content'
 import { currentStoryEvent, enterStation, getStation, isStationUnlocked } from '@/game/journey'
@@ -77,6 +78,11 @@ function Pembuka() {
           )
         })}
       </ul>
+      <Narrate
+        text={content.dialogue
+          .map((line) => `${fillCharacterNames(`{${line.speaker}}`)}: ${fillCharacterNames(line.text)}`)
+          .join(' ')}
+      />
 
       <section aria-labelledby="goal" className="rounded-2xl border-2 border-ink p-4">
         <h2 id="goal" className="font-extrabold">

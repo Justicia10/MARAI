@@ -98,6 +98,8 @@ S3-R2 juga ditambah rujukan 21.
 
 **F10. Ringkasan belajar yang dapat diunduh (Bagian 12).** Tombol di layar Hasil membuat file `ringkasan-belajar-marai.txt` di perangkat. Isinya: hasil per ranah, rintangan terkait, rintangan perjalanan yang layak dibaca ulang, dan kontak bantuan. Pilihan refleksi tidak pernah disertakan.
 
+**F11. Narasi suara opsional (Bagian 10 dan 12).** Dibuat atas permintaan pengembang. Tombol **Dengarkan** ada pada pesan penutup Stasiun Harapan, panel peristiwa cerita, dan dialog pembuka stasiun. Suaranya memakai teks-ke-ucapan bawaan perangkat atau browser (Web Speech API, bahasa Indonesia; suara di perangkat didahulukan), tanpa dependensi baru. Suara tidak pernah diputar otomatis, dan teks selalu tampil. Di Pengaturan, narasi bisa dibuat lebih lambat atau tombolnya disembunyikan. Catatan privasi: sebagian browser memakai layanan suara daring, tetapi yang dibacakan hanya teks aplikasi, tidak pernah jawaban atau refleksi.
+
 ---
 
 ## Masih terbuka (butuh orang, akun, atau persetujuan)
@@ -105,7 +107,7 @@ S3-R2 juga ditambah rujukan 21.
 Hal-hal ini tidak bisa diputuskan dari dokumen atau sumber:
 
 - **Penelaah ahli (E1):** nama atau lembaga untuk lima bidang di Bagian 11D, bila ingin mengisi `reviewedAt`.
-- **F2 Narasi suara:** butuh pengisi suara, dan Bagian 12 menempatkannya setelah konsep diuji. Saat ini semua narasi berupa teks, dan halaman Pengaturan menyebutkan bahwa MARAI tidak memutar suara.
+- **F2 Rekaman suara:** narasi saat ini memakai teks-ke-ucapan perangkat (F11). Bila ingin suara manusia (mis. suara Raisa), butuh pengisi suara dan rekaman.
 - **F3 Laporan fasilitator:** butuh server dan kebijakan data, yang bertentangan dengan prinsip "tanpa backend" di tahap ini.
 - **F4 Penelitian:** butuh persetujuan etik.
 - **F5 Aplikasi Android:** butuh pemilik akun Play Console.

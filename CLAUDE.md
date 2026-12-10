@@ -16,7 +16,7 @@ Game edukasi kesiapan pranikah berbentuk perjalanan kereta di Jawa Barat (Garut 
 | Pedoman penulisan soal | Lampiran B |
 
 ## Tahap saat ini
-**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal (12 kasus), Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (set yang tidak dipakai di Cek Awal; urutan dapat diacak untuk penelitian lewat `config.json`), hasil per ranah, ringkasan belajar yang dapat diunduh, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, diskusi bergiliran, pengaturan gerak (guncangan gempa dan kereta melambat di Halte Jeda), PWA luring, dan halaman privasi. Keputusan konten yang diambil tanpa menunggu pemilik konsep, beserta hal yang masih terbuka, dicatat di `uji/pertanyaan-untuk-raisa.md`. Ilustrasi disusun oleh `scripts/ilustrasi/gen.py`. Isi belum ditelaah ahli (`reviewedAt: null`); jangan mengisi `reviewedAt` tanpa penelaah sungguhan. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
+**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal (12 kasus), Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (set yang tidak dipakai di Cek Awal; urutan dapat diacak untuk penelitian lewat `config.json`), hasil per ranah, ringkasan belajar yang dapat diunduh, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, diskusi bergiliran, pengaturan gerak (guncangan gempa dan kereta melambat di Halte Jeda), narasi suara opsional (tombol Dengarkan lewat Web Speech API browser, tanpa putar otomatis; pesan penutup, peristiwa cerita, dialog pembuka stasiun), PWA luring, dan halaman privasi. Keputusan konten yang diambil tanpa menunggu pemilik konsep, beserta hal yang masih terbuka, dicatat di `uji/pertanyaan-untuk-raisa.md`. Ilustrasi disusun oleh `scripts/ilustrasi/gen.py`. Isi belum ditelaah ahli (`reviewedAt: null`); jangan mengisi `reviewedAt` tanpa penelaah sungguhan. Jangan membangun akun, backend, Android/Capacitor, rekaman suara, atau laporan fasilitator kecuali diminta.
 
 ## Stack dan perintah
 - Vite + React + TypeScript (strict), TanStack Router, Tailwind CSS, shadcn/ui
@@ -60,9 +60,10 @@ src/game/              logika murni (tanpa React): scoring, progress, halteJeda,
 src/game/__tests__/    test logika
 src/lib/storage.ts     pembungkus localStorage (try/catch); satu-satunya akses penyimpanan
 src/lib/learningSummary.ts  teks ringkasan belajar yang diunduh (tanpa refleksi)
+src/lib/speech.ts      narasi suara (Web Speech API, try/catch; hanya teks aplikasi, tidak pernah jawaban)
 src/lib/text.ts        t(): teks UI dari ui-text.json (komponen tidak menulis teks sendiri)
 src/state/journey.tsx  context React: state perjalanan + simpan otomatis (memanggil src/game)
-src/state/settings.tsx context React: pengaturan gerak (kunci marai:settings:v1, terpisah dari kemajuan)
+src/state/settings.tsx context React: pengaturan gerak dan narasi (kunci marai:settings:v1, terpisah dari kemajuan)
 src/routes/__tests__/  test layar (Testing Library)
 .github/workflows/     periksa di setiap PR; deploy GitHub Pages dari main (router memakai hash)
 src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristiwa, ringkasan, latihan, pustaka, bantuan,

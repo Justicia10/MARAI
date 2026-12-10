@@ -3,6 +3,7 @@ import { House, Lightbulb, NotebookPen, TrainFront, UserRound, type LucideIcon }
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { Illustration } from '@/components/Illustration'
+import { Narrate } from '@/components/Narrate'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames, storyEvents } from '@/content'
 import { currentStoryEvent, resolveStoryEvent } from '@/game/journey'
@@ -86,6 +87,7 @@ function Peristiwa() {
         <figcaption className="text-lg">{fillCharacterNames(event.panels[panel]!)}</figcaption>
       </figure>
       {isLast && <p className="rounded-2xl bg-butter p-4 text-lg font-extrabold">{event.message}</p>}
+      <Narrate text={[fillCharacterNames(event.panels[panel]!), ...(isLast ? [event.message] : [])].join(' ')} />
       <div className="flex flex-col gap-3 sm:flex-row">
         {isLast ? (
           <button type="button" className={buttonClass('primary')} onClick={() => close('selesai')}>

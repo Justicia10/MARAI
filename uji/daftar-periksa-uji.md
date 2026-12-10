@@ -51,7 +51,7 @@ Untuk setiap layar, centang bila sesuai dengan yang diharapkan.
 | Hasil | Hasil per ranah terbaca sebagai teks (“Cek Awal 2 dari 2 · Cek Akhir 1 dari 2”), dengan keterangan “Sudah tepat” atau “Materi yang dapat dipelajari kembali”, bukan hanya warna. | [ ] |
 | Hasil → Unduh ringkasan | Setelah menekan tombol, pesan “Ringkasan sudah dibuat…” dibacakan. | [ ] |
 | Pembahasan → Diskusi bergiliran | Setiap langkah yang berganti dibacakan tanpa perlu mencari. | [ ] |
-| Pengaturan | Tiga pilihan gerak terbaca sebagai satu kelompok; status “Animasi sedang menyala/mati” dibacakan setelah memilih. | [ ] |
+| Pengaturan | Pilihan gerak dan pilihan narasi terbaca sebagai dua kelompok; status “Animasi sedang menyala/mati” dibacakan setelah memilih. | [ ] |
 
 ## B. Papan ketik (laptop, tanpa mouse)
 
@@ -111,7 +111,7 @@ Yang masih menunggu orang lain, bukan pengembang:
 
 ### Ditunda dengan sengaja
 
-- **Narasi suara.** Bagian 12 menempatkannya “setelah konsep diuji”, dan CLAUDE.md melarang membangunnya tanpa diminta. Semua narasi tampil sebagai teks; halaman Pengaturan menjelaskan bahwa MARAI tidak memutar suara.
+- **Rekaman suara manusia.** Narasi memakai suara bawaan perangkat (teks-ke-ucapan). Rekaman pengisi suara dapat menggantikannya kelak.
 - **Laporan fasilitator.** Bagian 14B mensyaratkan kebijakan data sebelum ada pengumpulan apa pun, dan laporan agregat memerlukan server.
 - **Aplikasi Android (APK).** Bagian 14A: belum ada APK pada tahap ini.
 - **Video peristiwa cerita.** Opsional (Bagian 12); storyboard statis sudah tersedia.
@@ -123,6 +123,11 @@ Yang masih menunggu orang lain, bukan pengembang:
 - [ ] Pilihan di Pengaturan tetap berlaku setelah browser ditutup dan dibuka lagi, dan tidak mengubah kemajuan perjalanan.
 - [ ] **Diskusi bergiliran** (di bawah pembahasan rintangan): dua orang bisa bergantian di satu ponsel; tidak ada kolom isian.
 - [ ] **Unduh ringkasan (.txt)** di Hasil: file terbuka di ponsel dan laptop, memuat hasil per ranah, rintangan untuk dibaca ulang, dan kontak bantuan, tanpa pilihan refleksi.
+- [ ] **Dengarkan** di Stasiun Harapan, peristiwa cerita, dan pembuka stasiun: suara bahasa Indonesia terdengar hanya setelah tombol ditekan; berhenti saat menekan **Hentikan suara**, berpindah panel, atau meninggalkan layar.
+- [ ] Tidak ada suara yang diputar otomatis di layar mana pun.
+- [ ] **Pengaturan → Narasi lebih lambat** terdengar lebih pelan; **Sembunyikan tombol Dengarkan** menghilangkan tombolnya.
+- [ ] Dengan TalkBack/VoiceOver aktif, tombol Dengarkan tidak bertabrakan dengan pembaca layar (cukup salah satu yang bicara).
+- [ ] Catat perangkat yang belum punya suara bahasa Indonesia (Pengaturan menampilkan pemberitahuan).
 - [ ] Untuk penelitian: dengan `"researchSetOrder": "acak"` di `config.json`, sebagian perjalanan baru dimulai dengan Set B, dan Cek Akhir memakai set yang lain. Bawaannya `"tetap"`.
 
 ## G. PWA (uji di perangkat nyata)
