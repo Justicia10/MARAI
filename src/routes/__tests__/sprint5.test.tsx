@@ -212,6 +212,27 @@ describe('Privasi', () => {
   })
 })
 
+describe('Diskusi bergiliran di satu perangkat (Bagian 12)', () => {
+  it('tiga langkah bergantian, tanpa isian teks dan tanpa mengubah penyimpanan', async () => {
+    const user = userEvent.setup()
+    const r1 = stationContent(1)!.obstacles[0]!
+    const storage = memoryStorage(answer(enterStation(withCekAwalDone(), 1, S1_IDS), r1, ['benar', 'benar']))
+    renderApp('/rintangan/S1-R1', storage)
+    await screen.findByRole('heading', { name: t('turns.title') })
+    const before = storage.data.get(STORAGE_KEY)
+    await user.click(screen.getByRole('button', { name: t('turns.start') }))
+    expect(screen.getByText(t('turns.step1'))).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: t('turns.next') }))
+    expect(screen.getByText(t('turns.step2'))).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: t('turns.next') }))
+    expect(screen.getByText(t('turns.step3'))).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: t('turns.finish') }))
+    expect(screen.getByText(t('turns.done'))).toBeInTheDocument()
+    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(storage.data.get(STORAGE_KEY)).toBe(before)
+  })
+})
+
 describe('Aktivitas pendukung tambahan (F1)', () => {
   it('S1-R1: kartu jurnal dibuka satu per satu tanpa isian dan tanpa mengubah penyimpanan', async () => {
     const user = userEvent.setup()

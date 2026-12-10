@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { BookOpen, CheckCircle2 } from 'lucide-react'
 import { SupportActivity } from '@/components/SupportActivity'
+import { TurnTaking } from '@/components/TurnTaking'
 import { buttonClass } from '@/components/ui/button'
 import { references, type PlayableObstacle } from '@/content'
 import { t } from '@/lib/text'
@@ -63,6 +64,8 @@ export function Discussion({ item }: { item: PlayableObstacle }) {
       )}
 
       <SupportActivity activities={item.activities} description={item.supportActivity} />
+
+      <TurnTaking />
 
       <details className="rounded-2xl bg-sky p-4">
         <summary className="min-h-11 cursor-pointer content-center font-extrabold">{t('obstacle.otherOptions')}</summary>

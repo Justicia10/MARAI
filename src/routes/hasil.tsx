@@ -1,5 +1,5 @@
 import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
-import { Award, BookOpen, CheckCircle2, Lightbulb } from 'lucide-react'
+import { Award, BookOpen, CheckCircle2, Download, Lightbulb } from 'lucide-react'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
@@ -7,9 +7,9 @@ import { evaluationItemsFor } from '@/content'
 import type { EvaluationItem } from '@/content/schema'
 import { STATION_NUMBERS } from '@/game/constants'
 import { compareEvaluations, isCaseCorrect, scoreEvaluation, type EvaluationRun } from '@/game/evaluation'
-import { earnBadge, earnedTickets, getStation, isCekAkhirDone } from '@/game/journey'
-import { stationSummary } from '@/game/summary'
+import { earnBadge, earnedTickets, isCekAkhirDone, type JourneyState } from '@/game/journey'
 import { DOMAINS, domainLabelKey } from '@/lib/domains'
+import { LEARNING_SUMMARY_FILENAME, buildLearningSummary, journeyReread, relatedObstacles } from '@/lib/learningSummary'
 import { findObstacle } from '@/lib/stations'
 import { t, type UiKey } from '@/lib/text'
 import { cn } from '@/lib/utils'
@@ -34,10 +34,7 @@ function Hasil() {
   const awal = scoreEvaluation(journey.cekAwal, awalItems)
   const akhir = scoreEvaluation(journey.cekAkhir, akhirItems)
   const rows = compareEvaluations(DOMAINS, awal, akhir)
-  const reread = STATION_NUMBERS.flatMap((n) => {
-    const s = getStation(journey, n)
-    return s ? stationSummary(s).reread : []
-  })
+  const reread = journeyReread(journey)
 
   return (
     <div className="space-y-8">
@@ -94,6 +91,8 @@ function Hasil() {
         <Discussion title={t('results.discussionAkhir')} run={journey.cekAkhir} items={akhirItems} />
       </section>
 
+      <DownloadSummary journey={journey} />
+
       <Reflection />
 
       <section aria-labelledby="lencana" className="space-y-3 rounded-3xl bg-butter p-6">
@@ -117,10 +116,40 @@ function Hasil() {
   )
 }
 
-/** Rintangan terkait untuk satu ranah, dari butir Cek Akhir (Bagian 11C). */
-function relatedObstacles(items: readonly EvaluationItem[], domain: string): string[] {
-  const ids = items.filter((i) => i.domain === domain).flatMap((i) => i.relatedObstacles)
-  return [...new Set(ids)]
+/** Ringkasan belajar sebagai file teks, dibuat di perangkat (Bagian 12). */
+function DownloadSummary({ journey }: { journey: JourneyState }) {
+  const [status, setStatus] = useState<'idle' | 'done' | 'unavailable'>('idle')
+  const download = () => {
+    try {
+      const blob = new Blob([buildLearningSummary(journey)], { type: 'text/plain;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = LEARNING_SUMMARY_FILENAME
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      setStatus('done')
+    } catch {
+      setStatus('unavailable')
+    }
+  }
+  return (
+    <section aria-labelledby="unduh" className="space-y-3 rounded-2xl bg-sky p-4">
+      <h2 id="unduh" className="flex items-center gap-2 text-xl font-extrabold">
+        <Download aria-hidden className="size-5" />
+        {t('download.title')}
+      </h2>
+      <p>{t('download.body')}</p>
+      <button type="button" className={buttonClass('secondary')} onClick={download}>
+        {t('download.button')}
+      </button>
+      <p role="status" className="text-sm">
+        {status === 'done' ? t('download.done') : status === 'unavailable' ? t('download.unavailable') : ''}
+      </p>
+    </section>
+  )
 }
 
 function ObstacleLinks({ ids, label }: { ids: readonly string[]; label?: string }) {
