@@ -46,6 +46,25 @@ function Pustaka() {
               </li>
             ))}
           </ul>
+          {s.obstacles.some((o) => o.materialCards?.some((c) => c.placement === 'pustaka')) && (
+            <>
+              <h3 className="font-extrabold">{t('library.materialCards')}</h3>
+              {s.obstacles
+                .filter((o) => o.materialCards?.some((c) => c.placement === 'pustaka'))
+                .map((o) => (
+                  <ul key={o.id} id={`kartu-${o.id}`} className="grid scroll-mt-20 gap-3 sm:grid-cols-2">
+                    {o.materialCards!
+                      .filter((c) => c.placement === 'pustaka')
+                      .map((c) => (
+                        <li key={c.title} className="rounded-2xl bg-butter p-4">
+                          <h4 className="font-extrabold">{c.title}</h4>
+                          <p className="mt-1">{c.text}</p>
+                        </li>
+                      ))}
+                  </ul>
+                ))}
+            </>
+          )}
         </section>
       ))}
 

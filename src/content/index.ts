@@ -68,6 +68,11 @@ export interface PlayableObstacle {
   values: string[]
   halteCard: Obstacle['halteCard']
   sources: number[]
+  /** Dipakai bersama kedua varian (tidak bergantung pada kasus). */
+  materialCards: NonNullable<Obstacle['materialCards']>
+  /** Aktivitas pendukung hanya untuk kasus utama, karena isinya merujuk kasus itu. */
+  supportActivity: string | undefined
+  activity: Obstacle['activity']
 }
 
 export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): PlayableObstacle {
@@ -76,6 +81,7 @@ export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): Playa
     values: obstacle.values,
     halteCard: obstacle.halteCard,
     sources: obstacle.sources,
+    materialCards: obstacle.materialCards ?? [],
   }
   if (variant === 'ringan') {
     const v = obstacle.lightVariant
@@ -92,6 +98,8 @@ export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): Playa
       reasonKey: v.reasonKey,
       explanation: v.explanation,
       solution: v.solution ?? obstacle.solution,
+      supportActivity: undefined,
+      activity: undefined,
     }
   }
   return {
@@ -106,6 +114,8 @@ export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): Playa
     reasonKey: obstacle.reasonKey,
     explanation: obstacle.explanation,
     solution: obstacle.solution,
+    supportActivity: obstacle.supportActivity,
+    activity: obstacle.activity,
   }
 }
 

@@ -113,12 +113,21 @@ Semua butir berikut ada di `src/content/`. Setelah diubah, jalankan `npm run che
 | 15 | Teks tiga panel gempa ringan | `story-events.json` | Draf dari storyboard Bagian 8. |
 | 16 | Umpan balik per alasan dan kalimat kunci Set B | `evaluation/set-b.json` | Draf, disusun dari baris “Kunci” Bagian 11 (setara tabel Set A di spesifikasi butir 5). |
 | 17 | Rujukan S3-R3 dan B3–B4 | `stations/s3.json`, `evaluation/set-b.json` | `needsSource: true`. |
+| 19 | Umpan balik aktivitas pendukung S2-R2, S3-R1, S3-R3, S4-R1 | `stations/s2–s4.json` → `activity` | Draf; kunci dari Bagian 7, kalimat umpan balik disusun pengembang. Pilihan “Kasus perceraian viral!” di S4-R1 adalah pengecoh tambahan. |
+| 20 | Pemberitahuan privasi | `ui-text.json` → `privacy.*` | Draf; menjelaskan perilaku aplikasi saat ini. Perlu ditinjau (termasuk aspek hukum untuk pengguna di bawah 18 tahun) sebelum rilis. |
 | 18 | Jumlah kasus Cek Akhir | `config.json` → `cekAkhirItems` | 12 kasus sesuai Bagian 11, sedangkan Cek Awal prototipe 6 kasus. Layar hasil menyebut perbedaan ini; bisa diubah lewat config. |
 
 ### Ditunda dengan sengaja
 
 - **Pengaturan “matikan efek guncangan”.** Adegan gempa ringan (pembuka Stasiun 2) sekarang tersedia sebagai tiga panel statis tanpa animasi guncangan, kilatan, atau suara, sehingga belum ada efek yang perlu dimatikan. Pengaturannya dibuat bila animasi ditambahkan.
-- **Narasi audio pesan penutup, urutan set acak untuk penelitian, laporan fasilitator, aktivitas pendukung (susun urutan, rencana anggaran).** Belum dibangun.
+- **Narasi audio pesan penutup, urutan set acak untuk penelitian, laporan fasilitator.** Belum dibangun.
+- **Aktivitas pendukung tanpa kunci di dokumen** (kartu jurnal S1-R1, dialog dua giliran S3-R2, pembagian tugas S3-R3) masih tampil sebagai teks.
+
+## G. PWA (uji di perangkat nyata)
+
+- [ ] Buka situs di Chrome Android, pilih “Tambahkan ke layar utama”; ikon dan nama MARAI tampil.
+- [ ] Setelah kunjungan pertama, aktifkan mode pesawat: aplikasi tetap terbuka, termasuk Pustaka dan Bantuan.
+- [ ] Setelah rilis baru, buka aplikasi dua kali: versi baru dipakai.
 
 ---
 

@@ -17,6 +17,7 @@ import { Route as HarapanRouteImport } from './routes/harapan'
 import { Route as HasilRouteImport } from './routes/hasil'
 import { Route as PeristiwaRouteImport } from './routes/peristiwa'
 import { Route as PetaRouteImport } from './routes/peta'
+import { Route as PrivasiRouteImport } from './routes/privasi'
 import { Route as PustakaRouteImport } from './routes/pustaka'
 import { Route as LatihanNRouteImport } from './routes/latihan/$n'
 import { Route as RingkasanNRouteImport } from './routes/ringkasan/$n'
@@ -63,6 +64,11 @@ const PetaRoute = PetaRouteImport.update({
   path: '/peta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivasiRoute = PrivasiRouteImport.update({
+  id: '/privasi',
+  path: '/privasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PustakaRoute = PustakaRouteImport.update({
   id: '/pustaka',
   path: '/pustaka',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/privasi': typeof PrivasiRoute
   '/pustaka': typeof PustakaRoute
   '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/privasi': typeof PrivasiRoute
   '/pustaka': typeof PustakaRoute
   '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/privasi': typeof PrivasiRoute
   '/pustaka': typeof PustakaRoute
   '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/hasil'
     | '/peristiwa'
     | '/peta'
+    | '/privasi'
     | '/pustaka'
     | '/latihan/$n'
     | '/ringkasan/$n'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/hasil'
     | '/peristiwa'
     | '/peta'
+    | '/privasi'
     | '/pustaka'
     | '/latihan/$n'
     | '/ringkasan/$n'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/hasil'
     | '/peristiwa'
     | '/peta'
+    | '/privasi'
     | '/pustaka'
     | '/latihan/$n'
     | '/ringkasan/$n'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   HasilRoute: typeof HasilRoute
   PeristiwaRoute: typeof PeristiwaRoute
   PetaRoute: typeof PetaRoute
+  PrivasiRoute: typeof PrivasiRoute
   PustakaRoute: typeof PustakaRoute
   LatihanNRoute: typeof LatihanNRoute
   RingkasanNRoute: typeof RingkasanNRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PetaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privasi': {
+      id: '/privasi'
+      path: '/privasi'
+      fullPath: '/privasi'
+      preLoaderRoute: typeof PrivasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pustaka': {
       id: '/pustaka'
       path: '/pustaka'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   HasilRoute: HasilRoute,
   PeristiwaRoute: PeristiwaRoute,
   PetaRoute: PetaRoute,
+  PrivasiRoute: PrivasiRoute,
   PustakaRoute: PustakaRoute,
   LatihanNRoute: LatihanNRoute,
   RingkasanNRoute: RingkasanNRoute,

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { cekAkhirItems, contentConfig } from '@/content'
 import { answerCekAkhir, currentStoryEvent, departToNext, enterStation, resolveStoryEvent, startCekAkhir, type JourneyState } from '@/game/journey'
 import { S1_IDS, answer, newJourney, withAllStationsDone, withCekAwalDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
-import { findObstacle } from '@/lib/stations'
+import { findObstacle, stationContent } from '@/lib/stations'
 import { t } from '@/lib/text'
 import { memoryStorage, renderApp } from './renderApp'
 
@@ -75,8 +75,20 @@ describe('Audit axe-core per layar', () => {
     ['Cek Akhir', '/cek-akhir', () => startCekAkhir(atHarapan(), contentConfig.cekAkhirItems)],
     ['Hasil dan refleksi', '/hasil', () => cekAkhirDone()],
     ['Gempa ringan', '/peristiwa', () => enterStation(skipAll(departToNext(withStation1Done())), 2, ['S2-R1', 'S2-R2', 'S2-R3'])],
+    ['Pembahasan dengan kartu materi dan aktivitas (S3-R1)', '/rintangan/S3-R1', () => {
+      let j = skipAll(departToNext(withStation1Done()))
+      for (const n of [2, 3] as const) {
+        j = skipAll(enterStation(j, n, stationContent(n)!.obstacles.map((o) => o.id)))
+        if (n === 2) {
+          for (const o of stationContent(2)!.obstacles) j = answer(j, o, ['benar', 'benar'])
+          j = skipAll(departToNext(j))
+        }
+      }
+      return answer(j, stationContent(3)!.obstacles[0]!, ['benar', 'benar'])
+    }],
     ['Pustaka', '/pustaka', () => undefined],
     ['Bantuan', '/bantuan', () => undefined],
+    ['Privasi', '/privasi', () => undefined],
     ['Halaman tidak ditemukan', '/tidak-ada', () => undefined],
   ]
 

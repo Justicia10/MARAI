@@ -118,6 +118,59 @@ export const lightVariantSchema = z.object({
 })
 export type LightVariant = z.infer<typeof lightVariantSchema>
 
+/**
+ * Kartu materi (Bagian 7, Stasiun 3). 'wajib' tampil di pembahasan rintangan;
+ * 'pustaka' hanya di Pustaka dan ditautkan dari pembahasan.
+ */
+export const materialCardSchema = z.object({
+  title: nonEmpty,
+  text: nonEmpty,
+  placement: z.enum(['wajib', 'pustaka']),
+})
+export type MaterialCard = z.infer<typeof materialCardSchema>
+
+const activityChoiceSchema = z.object({ id: nonEmpty, text: nonEmpty, feedback: nonEmpty })
+
+/**
+ * Aktivitas pendukung interaktif. Tidak dinilai, tidak menambah poin utama, dan tidak disimpan
+ * (Bagian 7: “aktivitas ini melatih penerapan tanpa menambah poin utama”).
+ * Semua aktivitas memakai tombol, tanpa seret-lepas (CLAUDE.md › UI).
+ */
+export const activitySchema = z
+  .discriminatedUnion('type', [
+    /** Satu pilihan dengan umpan balik, mis. mini-keputusan S3-R1 dan rencana anggaran S3-R3. */
+    z.object({
+      type: z.literal('choice'),
+      prompt: nonEmpty,
+      options: z.array(activityChoiceSchema).min(2),
+      key: nonEmpty,
+    }),
+    /** Susun urutan; `steps` ditulis dalam urutan yang tepat, layar menampilkannya teracak tetap. */
+    z.object({
+      type: z.literal('sequence'),
+      prompt: nonEmpty,
+      steps: z.array(z.object({ id: nonEmpty, text: nonEmpty })).min(2),
+      correctFeedback: nonEmpty,
+      retryFeedback: nonEmpty,
+    }),
+    /** Sorot bagian yang bermasalah; boleh lebih dari satu. */
+    z.object({
+      type: z.literal('highlight'),
+      prompt: nonEmpty,
+      items: z.array(activityChoiceSchema).min(2),
+      keys: z.array(nonEmpty).min(1),
+      correctFeedback: nonEmpty,
+      retryFeedback: nonEmpty,
+    }),
+  ])
+  .superRefine((a, ctx) => {
+    const ids = a.type === 'sequence' ? a.steps.map((x) => x.id) : a.type === 'choice' ? a.options.map((x) => x.id) : a.items.map((x) => x.id)
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'ID aktivitas ganda' })
+    const keys = a.type === 'choice' ? [a.key] : a.type === 'highlight' ? a.keys : []
+    for (const k of keys) if (!ids.includes(k)) ctx.addIssue({ code: 'custom', path: ['key'], message: `Kunci aktivitas ${k} tidak ada` })
+  })
+export type Activity = z.infer<typeof activitySchema>
+
 /** Rintangan perjalanan (Bagian 7). */
 export const obstacleSchema = z
   .object({
@@ -138,6 +191,10 @@ export const obstacleSchema = z
     lightVariant: lightVariantSchema.optional(),
     /** Aktivitas pendukung (tidak dinilai), mis. kartu jurnal S1-R1. */
     supportActivity: nonEmpty.optional(),
+    /** Versi interaktif aktivitas pendukung, bila kuncinya ada di dokumen. */
+    activity: activitySchema.optional(),
+    /** Kartu materi (Bagian 7). */
+    materialCards: z.array(materialCardSchema).optional(),
   })
   .superRefine((o, ctx) => {
     refinePlayable(o, ctx)

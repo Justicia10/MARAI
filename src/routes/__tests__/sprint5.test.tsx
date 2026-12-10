@@ -43,16 +43,63 @@ describe('Stasiun 2–4 dapat dimainkan', () => {
   })
 
   it('S3-R2 menampilkan pemberitahuan topik dan pilihan versi ringan sebelum kasus', async () => {
-    let j = skipAll(departToNext(withStation1Done()))
-    j = skipAll(enterStation(j, 2, stationContent(2)!.obstacles.map((o) => o.id)))
-    for (const o of stationContent(2)!.obstacles) j = answer(j, o, ['benar', 'benar'])
-    j = skipAll(enterStation(skipAll(departToNext(j)), 3, stationContent(3)!.obstacles.map((o) => o.id)))
-    j = answer(j, stationContent(3)!.obstacles[0]!, ['benar', 'benar'])
+    const j = inStation3AfterR1()
     const s3r2 = stationContent(3)!.obstacles[1]!
     renderApp('/rintangan/S3-R2', memoryStorage(j))
     expect(await screen.findByText(s3r2.topicWarning!)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: t('topic.warning.light') })).toBeInTheDocument()
     expect(screen.queryByText(s3r2.case)).toBeNull()
+  })
+})
+
+/** Stasiun 1–2 selesai, Stasiun 3 dimasuki, S3-R1 selesai. */
+function inStation3AfterR1(): JourneyState {
+  let j = skipAll(departToNext(withStation1Done()))
+  j = skipAll(enterStation(j, 2, stationContent(2)!.obstacles.map((o) => o.id)))
+  for (const o of stationContent(2)!.obstacles) j = answer(j, o, ['benar', 'benar'])
+  j = skipAll(enterStation(skipAll(departToNext(j)), 3, stationContent(3)!.obstacles.map((o) => o.id)))
+  return answer(j, stationContent(3)!.obstacles[0]!, ['benar', 'benar'])
+}
+
+describe('Aktivitas pendukung dan kartu materi (Bagian 7)', () => {
+  it('S2-R2: susun urutan dengan tombol, tanpa mengubah penyimpanan', async () => {
+    const user = userEvent.setup()
+    let j = skipAll(departToNext(withStation1Done()))
+    j = skipAll(enterStation(j, 2, stationContent(2)!.obstacles.map((o) => o.id)))
+    for (const o of stationContent(2)!.obstacles.slice(0, 2)) j = answer(j, o, ['benar', 'benar'])
+    const storage = memoryStorage(j)
+    renderApp('/rintangan/S2-R2', storage)
+    const activity = stationContent(2)!.obstacles[1]!.activity!
+    if (activity.type !== 'sequence') throw new Error('S2-R2 harus aktivitas urutan')
+    await screen.findByRole('heading', { name: t('activity.title') })
+    const before = storage.data.get(STORAGE_KEY)
+    // Urutan keliru dulu.
+    for (const id of ['jeda', 'kenali', 'dialog']) {
+      await user.click(screen.getByRole('button', { name: t('activity.add', { langkah: activity.steps.find((s) => s.id === id)!.text }) }))
+    }
+    await user.click(screen.getByRole('button', { name: t('activity.check') }))
+    expect(screen.getByText(activity.retryFeedback)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: t('activity.reset') }))
+    for (const step of activity.steps) {
+      await user.click(screen.getByRole('button', { name: t('activity.add', { langkah: step.text }) }))
+    }
+    await user.click(screen.getByRole('button', { name: t('activity.check') }))
+    expect(screen.getByText(activity.correctFeedback)).toBeInTheDocument()
+    expect(storage.data.get(STORAGE_KEY)).toBe(before)
+  })
+
+  it('S3-R1: empat kartu materi wajib di pembahasan dan tautan ke Pustaka', async () => {
+    renderApp('/rintangan/S3-R1', memoryStorage(inStation3AfterR1()))
+    const cards = stationContent(3)!.obstacles[0]!.materialCards!
+    await screen.findByRole('heading', { name: t('obstacle.materialCards') })
+    for (const c of cards.filter((c) => c.placement === 'wajib')) expect(screen.getByText(c.title)).toBeInTheDocument()
+    for (const c of cards.filter((c) => c.placement === 'pustaka')) expect(screen.queryByText(c.title)).toBeNull()
+    expect(screen.getByRole('link', { name: t('obstacle.moreInLibrary') })).toBeInTheDocument()
+  })
+
+  it('Pustaka memuat kartu materi tambahan', async () => {
+    renderApp('/pustaka', memoryStorage())
+    expect(await screen.findByText('Tuberkulosis')).toBeInTheDocument()
   })
 })
 
@@ -121,3 +168,12 @@ describe('Stasiun Harapan (aturan 8 dan 9; Bagian 10–11)', () => {
 function escape(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
+
+describe('Privasi', () => {
+  it('dapat dibuka dari tautan di setiap layar', async () => {
+    const user = userEvent.setup()
+    renderApp('/peta', memoryStorage(withStation1Done()))
+    await user.click(await screen.findByRole('link', { name: t('privacy.link') }))
+    expect(await screen.findByRole('heading', { level: 1, name: t('privacy.title') })).toBeInTheDocument()
+  })
+})

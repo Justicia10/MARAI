@@ -4,11 +4,26 @@
   "city": "Cianjur",
   "setting": "Peron Stasiun Cianjur, pagi yang cerah, tidak jauh dari puskesmas dan ruang konseling.",
   "dialogue": [
-    { "speaker": "namaP", "text": "Cianjur! Katanya di selatan sana ada Curug Citambur yang tinggi sekali." },
-    { "speaker": "namaL", "text": "Seru. Kakakku juga baru cerita sedang menyiapkan pernikahan." },
-    { "speaker": "namaP", "text": "Menyiapkan pernikahan itu bukan cuma soal pesta, ya. Ada kesehatan, relasi, dan keuangan." },
-    { "speaker": "namaL", "text": "Betul. Dan semuanya disiapkan berdua, bukan oleh satu pihak saja." },
-    { "speaker": "namaP", "text": "Yuk, kita lihat tiga ruang di stasiun ini. Kamu ikut memilih, ya!" }
+    {
+      "speaker": "namaP",
+      "text": "Cianjur! Katanya di selatan sana ada Curug Citambur yang tinggi sekali."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Seru. Kakakku juga baru cerita sedang menyiapkan pernikahan."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Menyiapkan pernikahan itu bukan cuma soal pesta, ya. Ada kesehatan, relasi, dan keuangan."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Betul. Dan semuanya disiapkan berdua, bukan oleh satu pihak saja."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Yuk, kita lihat tiga ruang di stasiun ini. Kamu ikut memilih, ya!"
+    }
   ],
   "learningGoal": "Di Stasiun Cianjur, kamu berlatih menyiapkan kesehatan bersama, menjaga relasi yang aman, dan menyusun keuangan serta tanggung jawab secara adil.",
   "openingMaterial": [
@@ -21,7 +36,9 @@
       "title": "Periksa bersama, rencanakan bersama",
       "version": 1,
       "format": "multiple-choice",
-      "domains": ["fisik-kesehatan-reproduksi"],
+      "domains": [
+        "fisik-kesehatan-reproduksi"
+      ],
       "case": "Dua calon pasangan berencana menikah dan memiliki anak. Perempuan sering lelah; laki-laki merasa pemeriksaan hanya perlu dilakukan perempuan karena ia tampak sehat. Salah satu memiliki riwayat talasemia dalam keluarga. Mereka ingin membeli suplemen dari iklan tanpa pemeriksaan.",
       "question": "Rencana paling tepat adalah …",
       "options": [
@@ -69,7 +86,11 @@
       "reasonKey": "2",
       "supportActivity": "Mini-keputusan: saat hasil awal abnormal, pilih “konfirmasi dan konsultasi”, bukan “mengobati sendiri”, “melabeli pasangan”, atau “membatalkan rencana hanya karena satu hasil skrining”. Aktivitas ini melatih penerapan tanpa menambah poin utama.",
       "solution": "Buat janji di puskesmas atau fasilitas kesehatan; bawa riwayat keluarga, obat, dan vaksinasi; minta penjelasan hasil dan rencana tindak lanjut; sepakati dukungan tanpa memaksa pengungkapan di luar kebutuhan layanan. Zat besi tidak diberikan sembarangan untuk setiap anemia, terutama bila ada kemungkinan talasemia. Jangan menghentikan obat rutin tanpa konsultasi. Bagi perempuan yang mulai mencoba hamil, WHO merekomendasikan asam folat 400 mikrogram per hari sampai 12 minggu kehamilan; kebutuhan khusus atau dosis tinggi harus dibahas dengan tenaga kesehatan. Dukungan pasangan mencakup akses layanan dan pembagian tanggung jawab, bukan memaksakan kehamilan.",
-      "values": ["amanah", "menjaga kesehatan", "tanggung jawab bersama"],
+      "values": [
+        "amanah",
+        "menjaga kesehatan",
+        "tanggung jawab bersama"
+      ],
       "halteCard": {
         "title": "Kesehatan dua orang",
         "points": [
@@ -79,15 +100,107 @@
         ],
         "prompt": "Coba baca lagi: rencana mana yang melibatkan keduanya dan tenaga kesehatan?"
       },
-      "sources": [1, 2, 3, 4],
-      "reviewedAt": null
+      "sources": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reviewedAt": null,
+      "activity": {
+        "type": "choice",
+        "prompt": "Mini-keputusan: hasil skrining awal salah satu calon pasangan menunjukkan angka yang tidak biasa. Apa langkah berikutnya?",
+        "options": [
+          {
+            "id": "konfirmasi",
+            "text": "Konfirmasi dan konsultasi",
+            "feedback": "Tepat. Hasil awal dikonfirmasi dan dijelaskan tenaga kesehatan, dengan menjaga kerahasiaan dan saling mendukung."
+          },
+          {
+            "id": "obati",
+            "text": "Mengobati sendiri",
+            "feedback": "Pengobatan tanpa penilaian bisa keliru; misalnya, zat besi tidak diberikan sembarangan untuk setiap anemia."
+          },
+          {
+            "id": "label",
+            "text": "Melabeli pasangan",
+            "feedback": "Satu hasil skrining bukan diagnosis dan bukan alasan memberi label pada seseorang."
+          },
+          {
+            "id": "batal",
+            "text": "Membatalkan rencana hanya karena satu hasil skrining",
+            "feedback": "Skrining menemukan kemungkinan masalah; keputusan diambil setelah konfirmasi dan konseling, bukan dari satu hasil."
+          }
+        ],
+        "key": "konfirmasi"
+      },
+      "materialCards": [
+        {
+          "title": "Reproduksi kedua pihak",
+          "text": "Riwayat kesehatan, gejala, paparan infeksi, kebiasaan merokok, obat, serta pertanyaan fungsi reproduksi dibicarakan tanpa stigma.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Anemia dan Hb",
+          "text": "Hb membantu menilai anemia; penyebab harus ditelusuri, bukan selalu kekurangan zat besi.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Talasemia",
+          "text": "Kelainan darah genetik, bukan infeksi; riwayat keluarga dan pemeriksaan lanjutan dapat mengarah pada konseling genetik.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Prakonsepsi",
+          "text": "Rencana kehamilan sukarela, gizi, aktivitas, vaksinasi sesuai penilaian, peninjauan obat dan penyakit, serta konseling.",
+          "placement": "wajib"
+        },
+        {
+          "title": "HIV, sifilis, hepatitis B",
+          "text": "Konseling, pemeriksaan sesuai pedoman, persetujuan, kerahasiaan, konfirmasi dan tindak lanjut; hindari stigma.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "Tuberkulosis",
+          "text": "Penilaian gejala, kontak, risiko, serta pemeriksaan lanjutan bila diperlukan; bukan sekadar tes darah umum.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "Diabetes",
+          "text": "Penilaian risiko dan pemeriksaan gula darah sesuai pedoman; pengendalian sebelum kehamilan penting bila relevan.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "Hipertensi",
+          "text": "Tekanan darah perlu dinilai dan dikonfirmasi sesuai prosedur; satu pengukuran bukan seluruh diagnosis.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "IMT",
+          "text": "Menilai status gizi bersama konteks klinis; bukan ukuran nilai tubuh atau kesuburan.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "LILA",
+          "text": "Indikator risiko kekurangan energi dalam konteks program perempuan usia subur/kehamilan; tidak diterapkan sebagai satu ambang universal bagi semua gender.",
+          "placement": "pustaka"
+        },
+        {
+          "title": "Catatan daftar pemeriksaan",
+          "text": "Daftar pemeriksaan dalam game adalah daftar edukasi yang perlu ditinjau berdasarkan pedoman, risiko, dan ketersediaan; bukan klaim bahwa semua tes selalu wajib atau gratis untuk setiap orang.",
+          "placement": "pustaka"
+        }
+      ]
     },
     {
       "id": "S3-R2",
       "title": "Aman, dihargai, dan didengar",
       "version": 1,
       "format": "multiple-choice",
-      "domains": ["kesetaraan-gender", "mental-emosional"],
+      "domains": [
+        "kesetaraan-gender",
+        "mental-emosional"
+      ],
       "topicWarning": "Rintangan berikutnya membahas kontrol dan kekerasan psikologis dalam relasi. Kamu bisa memilih versi kasus yang lebih ringan dengan pelajaran yang sama. Tiket dan bintangmu tidak terpengaruh.",
       "case": "Calon pasangan berbeda pendapat tentang pekerjaan setelah menikah. Salah satu meremehkan cita-cita, memeriksa ponsel tanpa izin, dan menganggap pengalaman kekerasan psikologis masa lalu tidak perlu dibahas. Yang lain ingin bertahan karena takut dinilai gagal.",
       "question": "Tindakan paling sehat adalah …",
@@ -185,7 +298,12 @@
       },
       "supportActivity": "Dua giliran dialog, masing-masing menyebut satu kebutuhan dan satu batas; pilih kesepakatan yang memberi ruang pada keduanya. Tidak wajib membagikan pengalaman pribadi. Konflik aman dapat dibahas bersama; ancaman atau kekerasan memerlukan prioritas perlindungan dan bantuan individual, bukan keharusan konseling pasangan.",
       "solution": "Bedakan perbedaan pendapat dari penghinaan, ancaman, isolasi, atau kontrol; cari orang tepercaya dan bantuan sesuai kebutuhan. Daftar layanan bantuan ada di halaman Bantuan.",
-      "values": ["kasih sayang", "keadilan", "saling menghormati", "perlindungan dari mudarat"],
+      "values": [
+        "kasih sayang",
+        "keadilan",
+        "saling menghormati",
+        "perlindungan dari mudarat"
+      ],
       "halteCard": {
         "title": "Relasi yang aman",
         "points": [
@@ -195,16 +313,59 @@
         ],
         "prompt": "Coba baca lagi: tindakan mana yang menjaga keselamatan dan memberi ruang mencari dukungan?"
       },
-      "sources": [1, 10],
+      "sources": [
+        1,
+        10
+      ],
       "needsExpertReview": true,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "materialCards": [
+        {
+          "title": "Kematangan emosi",
+          "text": "Mengenali emosi, memilih respons, dan menerima tanggung jawab tanpa harus selalu tenang.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Love",
+          "text": "Kepedulian, rasa aman, dan keterbukaan belajar kesehatan reproduksi; bukan pemaksaan.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Respect",
+          "text": "Menghargai pikiran, batas, cita-cita, dan pilihan pasangan.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Communication",
+          "text": "Mendengarkan, menjelaskan kebutuhan, serta menyepakati cara menangani konflik.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Personality fulfillment",
+          "text": "Ruang untuk berkembang, pendidikan, kerja, pertemanan, dan kebutuhan pribadi yang sehat.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Riwayat keluarga dan kekerasan psikologis",
+          "text": "Dibicarakan secara sukarela, sensitif, tanpa mengharuskan membuka detail trauma.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Tentang kerangka ini",
+          "text": "Istilah love/respect/communication/personality fulfillment dipakai sebagai kerangka pembelajaran yang mudah diingat, bukan instrumen klinis tervalidasi atau diagnosis kesiapan.",
+          "placement": "wajib"
+        }
+      ]
     },
     {
       "id": "S3-R3",
       "title": "Rumah tangga adalah kerja bersama",
       "version": 1,
       "format": "multiple-choice",
-      "domains": ["ekonomi", "tanggung-jawab-rumah-tangga"],
+      "domains": [
+        "ekonomi",
+        "tanggung-jawab-rumah-tangga"
+      ],
       "case": "Penghasilan bersih gabungan fiktif Rp7.000.000 per bulan. Kebutuhan pokok Rp3.500.000, cicilan Rp1.000.000, dukungan keluarga Rp500.000, transportasi/komunikasi Rp700.000, dan anggaran kesehatan Rp300.000. Mereka ingin pesta dengan cicilan tambahan Rp1.500.000. Keduanya bekerja, tetapi seluruh pekerjaan rumah dan pengasuhan kelak dianggap tugas perempuan.",
       "question": "Kesepakatan paling bertanggung jawab adalah …",
       "options": [
@@ -252,7 +413,11 @@
       "reasonKey": "1",
       "supportActivity": "Pilih satu dari tiga rencana anggaran: rencana 1 menyesuaikan pesta dan menyisihkan cadangan, rencana 2 menambah cicilan, atau rencana 3 menghapus anggaran kesehatan. Lalu pilih pembagian tugas berdasarkan jadwal kedua pihak, bukan gender. Aktivitas tugas bersifat diskusi tanpa skor tunggal.",
       "solution": "Susun anggaran, daftar utang, rencana cadangan sesuai kemampuan, dan jadwal tugas; tentukan cara mengambil keputusan besar; evaluasi berkala saat ada perubahan kerja, sakit, atau anak.",
-      "values": ["amanah", "musyawarah", "keadilan"],
+      "values": [
+        "amanah",
+        "musyawarah",
+        "keadilan"
+      ],
       "halteCard": {
         "title": "Kerja bersama",
         "points": [
@@ -264,7 +429,41 @@
       },
       "sources": [],
       "needsSource": true,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "activity": {
+        "type": "choice",
+        "prompt": "Pilih satu rencana anggaran untuk kasus ini.",
+        "options": [
+          {
+            "id": "1",
+            "text": "Rencana 1: menyesuaikan pesta dan menyisihkan cadangan",
+            "feedback": "Tepat. Pengeluaran mengikuti sisa anggaran Rp1.000.000, dan cadangan tetap ada."
+          },
+          {
+            "id": "2",
+            "text": "Rencana 2: menambah cicilan pesta Rp1.500.000",
+            "feedback": "Rencana ini menambah defisit: sisa Rp1.000.000 tidak cukup untuk cicilan Rp1.500.000."
+          },
+          {
+            "id": "3",
+            "text": "Rencana 3: menghapus anggaran kesehatan",
+            "feedback": "Rencana ini mengorbankan kebutuhan penting demi pesta."
+          }
+        ],
+        "key": "1"
+      },
+      "materialCards": [
+        {
+          "title": "Topik keuangan dan tanggung jawab",
+          "text": "Kestabilan pekerjaan dan rencana saat pendapatan turun; pengelolaan uang; kebutuhan rumah tangga; keterbukaan utang; kesepakatan finansial; tanggung jawab ekonomi; pembagian pekerjaan domestik; pengasuhan; beban perencanaan tak terlihat; keputusan keluarga; komunikasi dan penyelesaian konflik; kesetaraan hak dan tanggung jawab suami–istri.",
+          "placement": "wajib"
+        },
+        {
+          "title": "Tentang pembagian adil",
+          "text": "Pembagian adil tidak menghilangkan kewajiban hukum/agama; rumusannya perlu telaah ahli dan tidak dipakai untuk membenarkan dominasi atau ketergantungan paksa.",
+          "placement": "wajib"
+        }
+      ]
     }
   ]
 }
