@@ -1,4 +1,4 @@
-import { Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { Navigate, createFileRoute } from '@tanstack/react-router'
 import { House, Lightbulb, NotebookPen, TrainFront, UserRound, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
@@ -6,7 +6,8 @@ import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames, storyEvents } from '@/content'
 import { currentStoryEvent, resolveStoryEvent } from '@/game/journey'
-import type { StoryEventExit } from '@/game/storyEvents'
+import type { StationNumber } from '@/game/constants'
+import { afterStoryEvent, type StoryEventExit } from '@/game/storyEvents'
 import { t } from '@/lib/text'
 import { useJourney } from '@/state/journey'
 
@@ -24,19 +25,24 @@ const PANEL_ICONS: Record<string, readonly LucideIcon[]> = {
  */
 function Peristiwa() {
   const { journey, save } = useJourney()
-  const navigate = useNavigate()
   const [panel, setPanel] = useState(0)
+  // Tujuan setelah adegan terakhir ditutup; dipakai juga saat layar ini dirender ulang tanpa adegan.
+  const [after, setAfter] = useState<StationNumber | null>(null)
 
   if (!journey) return <Navigate to="/" />
   const eventId = currentStoryEvent(journey)
-  if (!eventId) return <Navigate to="/peta" />
+  if (!eventId) {
+    return after === null ? <Navigate to="/peta" /> : <Navigate to="/stasiun/$n" params={{ n: String(after) }} />
+  }
   const event = storyEvents.find((e) => e.id === eventId)
 
   const close = (exit: StoryEventExit) => {
     const next = resolveStoryEvent(journey, exit)
     save(next)
     setPanel(0)
-    if (!currentStoryEvent(next)) void navigate({ to: '/peta' })
+    if (currentStoryEvent(next)) return
+    const target = afterStoryEvent(eventId)
+    if (target.to === 'station') setAfter(target.station)
   }
 
   if (!event) {

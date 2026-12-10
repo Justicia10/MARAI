@@ -386,6 +386,8 @@ export const placesFileSchema = z
       description: nonEmpty,
       badgeName: nonEmpty,
       provisional: z.boolean(),
+      /** Slot ilustrasi (illustrations.json). */
+      image: nonEmpty.optional(),
     }),
   })
   .superRefine((file, ctx) => {

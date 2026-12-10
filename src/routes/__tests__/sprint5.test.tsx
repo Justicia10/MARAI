@@ -26,6 +26,7 @@ describe('Stasiun 2–4 dapat dimainkan', () => {
     expect(await screen.findByRole('heading', { level: 1, name: gempa.title })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: t('story.skip') }))
     expect(stored(storage).storyEventsSeen).toContain('gempa-ringan')
+    expect(await screen.findByRole('heading', { name: t('station.material') })).toBeInTheDocument()
   })
 
   it('ringkasan Stasiun 4 memakai nama tiketnya dan berangkat ke Stasiun Harapan', async () => {

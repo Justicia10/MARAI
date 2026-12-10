@@ -29,3 +29,12 @@ export function eventsForTrigger(trigger: StoryTrigger, seen: readonly StoryEven
 
 /** 'selesai' setelah adegan ditonton; 'lewati' tanpa konsekuensi (aturan 5). */
 export type StoryEventExit = 'selesai' | 'lewati'
+
+/**
+ * Ke mana pemain diarahkan setelah adegan ditutup: peristiwa 'arrive' adalah pembuka stasiun,
+ * jadi pemain langsung masuk ke stasiun itu; selain itu kembali ke peta.
+ */
+export function afterStoryEvent(id: StoryEventId): { to: 'station'; station: StationNumber } | { to: 'map' } {
+  const trigger = STORY_EVENTS.find((e) => e.id === id)!.trigger
+  return trigger.type === 'arrive' ? { to: 'station', station: trigger.station } : { to: 'map' }
+}

@@ -12,6 +12,19 @@
     { "id": "a11-gangguan-2", "file": "a11-gangguan-2.svg", "alt": "Nala dan Raka beristirahat dan menulis jurnal di rumah masing-masing", "decorative": false, "placeholder": true },
     { "id": "a12-gangguan-3", "file": "a12-gangguan-3.svg", "alt": "Nala dan Raka kembali ke peron dan naik kereta", "decorative": false, "placeholder": true },
     { "id": "a13-tiket", "file": "a13-tiket.svg", "alt": "", "decorative": true, "placeholder": true },
-    { "id": "a14-cek-awal", "file": "a14-cek-awal.svg", "alt": "Nala dan Raka bersiap di loket sebelum berangkat", "decorative": false, "placeholder": true }
+    { "id": "a14-cek-awal", "file": "a14-cek-awal.svg", "alt": "Nala dan Raka bersiap di loket sebelum berangkat", "decorative": false, "placeholder": true },
+    { "id": "b5-bandung-kecil", "file": "b5-bandung-kecil.svg", "alt": "Ilustrasi Stasiun Bandung", "decorative": false, "placeholder": true },
+    { "id": "b6-bandung-besar", "file": "b6-bandung-besar.svg", "alt": "Peron Stasiun Bandung yang cerah, dengan menara jam di atas bangunan stasiun", "decorative": false, "placeholder": true },
+    { "id": "b7-gedung-sate", "file": "b7-gedung-sate.svg", "alt": "Ilustrasi Gedung Sate di Bandung", "decorative": false, "placeholder": true },
+    { "id": "c5-cianjur-kecil", "file": "c5-cianjur-kecil.svg", "alt": "Ilustrasi Stasiun Cianjur", "decorative": false, "placeholder": true },
+    { "id": "c6-cianjur-besar", "file": "c6-cianjur-besar.svg", "alt": "Peron Stasiun Cianjur dengan bangunan stasiun lama beratap tinggi dan perbukitan hijau", "decorative": false, "placeholder": true },
+    { "id": "c7-curug-citambur", "file": "c7-curug-citambur.svg", "alt": "Ilustrasi Curug Citambur di Cianjur", "decorative": false, "placeholder": true },
+    { "id": "d5-sukabumi-kecil", "file": "d5-sukabumi-kecil.svg", "alt": "Ilustrasi Stasiun Sukabumi", "decorative": false, "placeholder": true },
+    { "id": "d6-sukabumi-besar", "file": "d6-sukabumi-besar.svg", "alt": "Peron Stasiun Sukabumi dengan teras beratap di depan bangunan stasiun", "decorative": false, "placeholder": true },
+    { "id": "d7-ciletuh", "file": "d7-ciletuh.svg", "alt": "Ilustrasi tebing dan pantai Geopark Ciletuh di Sukabumi", "decorative": false, "placeholder": true },
+    { "id": "e1-gempa-1", "file": "e1-gempa-1.svg", "alt": "Kereta berhenti perlahan di jalur saat tanah bergetar ringan", "decorative": false, "placeholder": true },
+    { "id": "e2-gempa-2", "file": "e2-gempa-2.svg", "alt": "Nala dan Raka duduk tenang di dalam kereta yang berhenti, dengan lampu darurat menyala lembut", "decorative": false, "placeholder": true },
+    { "id": "e3-gempa-3", "file": "e3-gempa-3.svg", "alt": "Kereta tiba dengan selamat di Stasiun Bandung, dan petugas menyambut penumpang di peron", "decorative": false, "placeholder": true },
+    { "id": "h1-harapan", "file": "h1-harapan.svg", "alt": "Nala dan Raka tiba di Stasiun Harapan bersama keluarga dan teman, di bawah matahari pagi", "decorative": false, "placeholder": true }
   ]
 }
