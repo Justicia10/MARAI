@@ -1,6 +1,7 @@
 import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
+import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames } from '@/content'
 import { currentStoryEvent, enterStation, getStation, isStationUnlocked } from '@/game/journey'
@@ -57,6 +58,7 @@ function Pembuka() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
+        {place?.images?.large && <Illustration slot={place.images.large} className="mb-4 w-full rounded-3xl" />}
         <p className="font-bold text-berry">{place?.stationName}</p>
         <PageHeading>{content.title}</PageHeading>
         <p className="text-ink-soft">{content.setting}</p>

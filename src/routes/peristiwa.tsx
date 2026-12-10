@@ -2,6 +2,7 @@ import { Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { House, NotebookPen, TrainFront, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
+import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames, storyEvents } from '@/content'
 import { currentStoryEvent, resolveStoryEvent } from '@/game/journey'
@@ -59,9 +60,13 @@ function Peristiwa() {
         {t('story.progress', { nomor: panel + 1, total: event.panels.length })}
       </p>
       <figure className="space-y-4 rounded-3xl bg-sky p-6">
-        <span aria-hidden className="grid size-20 place-items-center rounded-full border-3 border-ink bg-paper">
-          <Icon className="size-10" />
-        </span>
+        {event.images?.[panel] ? (
+          <Illustration key={panel} slot={event.images[panel]} className="w-full rounded-2xl border-2 border-ink" />
+        ) : (
+          <span aria-hidden className="grid size-20 place-items-center rounded-full border-3 border-ink bg-paper">
+            <Icon className="size-10" />
+          </span>
+        )}
         <figcaption className="text-lg">{fillCharacterNames(event.panels[panel]!)}</figcaption>
       </figure>
       {isLast && <p className="rounded-2xl bg-butter p-4 text-lg font-extrabold">{event.message}</p>}

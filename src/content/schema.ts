@@ -308,6 +308,10 @@ export const stationPlaceSchema = z.object({
   themeLine: nonEmpty.optional(),
   /** true = draf, menunggu konfirmasi Raisa (Bagian 0, keputusan 5 dan 7). */
   provisional: z.boolean(),
+  /** Slot ilustrasi (illustrations.json); tanpa nilai = belum ada gambar. */
+  images: z
+    .object({ small: nonEmpty.optional(), large: nonEmpty.optional(), iconic: nonEmpty.optional() })
+    .optional(),
 })
 export type StationPlace = z.infer<typeof stationPlaceSchema>
 
@@ -341,6 +345,8 @@ export const storyEventContentSchema = z.object({
   id: z.enum(['gangguan-kereta', 'gempa-ringan']),
   title: nonEmpty,
   panels: z.array(nonEmpty).length(3),
+  /** Slot ilustrasi per panel (illustrations.json), urut sama dengan panels. */
+  images: z.array(nonEmpty).length(3).optional(),
   message: nonEmpty,
   /** true = teks masih draf dan perlu ditinjau Raisa. */
   draft: z.boolean(),
@@ -348,3 +354,24 @@ export const storyEventContentSchema = z.object({
 export type StoryEventContent = z.infer<typeof storyEventContentSchema>
 
 export const storyEventsFileSchema = z.object({ events: z.array(storyEventContentSchema) })
+
+// --- Ilustrasi (brief aset/brief-ilustrasi-sprint4.md) ---------------------------
+
+/**
+ * Slot ilustrasi. File ada di src/assets/ilustrasi/. Gambar informatif wajib punya alt berbahasa
+ * Indonesia; gambar dekoratif memakai alt kosong. placeholder = gambar sementara buatan tim,
+ * diganti saat aset ilustrator datang.
+ */
+export const illustrationSlotSchema = z
+  .object({
+    id: nonEmpty,
+    file: z.string().regex(/^[a-z0-9-]+.(svg|webp|png)$/),
+    alt: z.string(),
+    decorative: z.boolean(),
+    placeholder: z.boolean(),
+  })
+  .refine((s) => s.decorative === (s.alt.trim() === ''), {
+    message: 'Gambar informatif wajib punya alt; gambar dekoratif memakai alt kosong',
+  })
+export type IllustrationSlot = z.infer<typeof illustrationSlotSchema>
+export const illustrationsFileSchema = z.object({ slots: z.array(illustrationSlotSchema) })

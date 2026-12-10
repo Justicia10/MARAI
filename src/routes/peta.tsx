@@ -2,11 +2,13 @@ import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-ro
 import { useEffect, useRef } from 'react'
 import { BookOpen, Lock, MapPin, Ticket, TrainFront } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
+import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { places } from '@/content'
 import { STATION_NUMBERS, type StationNumber } from '@/game/constants'
 import { currentStoryEvent, enterStation, getStation, isCekAwalDone, isHarapanUnlocked, isStationUnlocked } from '@/game/journey'
 import { hasTicket } from '@/game/progress'
+import { illustrationSlot } from '@/lib/illustrations'
 import { stationContent, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
 import { cn } from '@/lib/utils'
@@ -64,13 +66,17 @@ function Peta() {
         </div>
       )}
 
-      <ol className="relative flex flex-col-reverse gap-0 pl-12">
+      <ol
+        className="relative flex flex-col-reverse gap-0 rounded-3xl bg-repeat-y pl-12"
+        style={{ backgroundImage: `url(${illustrationSlot('a3-peta-latar').url})`, backgroundSize: '100% auto' }}
+      >
         <span aria-hidden className="rail absolute top-4 bottom-4 left-[1.1rem] w-1.5 rounded-full" />
         <li className="relative py-3">
           <span aria-hidden className="absolute top-3 -left-12 grid size-10 place-items-center rounded-full border-3 border-ink bg-butter">
             <TrainFront className="size-5" />
           </span>
           <p className="pt-2 text-lg font-extrabold">{t('map.start')}</p>
+          <Illustration slot="a1-kereta" className="mt-2 w-48" />
         </li>
 
         {STATION_NUMBERS.map((n) => {
@@ -83,7 +89,8 @@ function Peta() {
           const status = !unlocked ? t('map.locked') : !available ? t('map.comingSoon') : ticket ? t('map.ticket') : here ? t('map.here') : ''
           return (
             <li key={n} ref={here ? hereRef : undefined} className="relative flex flex-col-reverse gap-3 py-3">
-              <aside className="rounded-2xl border-2 border-dashed border-sky-deep bg-sky/60 p-3 text-sm" aria-label={t('map.routeNote', { stasiun: place.stationName })}>
+              <aside className="flex items-start gap-3 rounded-2xl border-2 border-dashed border-sky-deep bg-sky p-3 text-sm" aria-label={t('map.routeNote', { stasiun: place.stationName })}>
+                {place.images?.iconic && <Illustration slot={place.images.iconic} className="w-16 shrink-0 rounded-lg" />}
                 <p className="flex items-start gap-2">
                   <MapPin aria-hidden className="mt-0.5 size-4 shrink-0" />
                   <span>
@@ -106,6 +113,11 @@ function Peta() {
                 >
                   {!unlocked ? <Lock className="size-4" /> : ticket ? <Ticket className="size-5" /> : <span className="font-extrabold">{n}</span>}
                 </span>
+                {!unlocked ? (
+                  <Illustration slot="a8-terkunci" className="float-right ml-2 w-20" />
+                ) : (
+                  place.images?.small && <Illustration slot={place.images.small} className="float-right ml-2 w-20" />
+                )}
                 <h2 className="text-xl font-extrabold">{place.stationName}</h2>
                 <p>{place.theme}</p>
                 {status && (
@@ -133,7 +145,7 @@ function Peta() {
         })}
 
         <li className="relative py-3">
-          <div className={cn('relative rounded-3xl border-2 p-4', isHarapanUnlocked(journey) ? 'border-ink' : 'border-sky-deep text-ink-soft')}>
+          <div className={cn('relative rounded-3xl border-2 bg-paper p-4', isHarapanUnlocked(journey) ? 'border-ink' : 'border-sky-deep text-ink-soft')}>
             <span aria-hidden className="absolute top-4 -left-[3.25rem] grid size-10 place-items-center rounded-full border-3 border-sky-deep bg-paper">
               <Lock className="size-4" />
             </span>
