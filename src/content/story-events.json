@@ -25,7 +25,12 @@
         "Petugas memberi arahan dengan tenang, dan semua penumpang tetap di tempat sampai keadaan aman. Kereta kemudian melanjutkan perjalanan dan tiba di Stasiun Bandung."
       ],
       "message": "Rasa takut wajar dirasakan. Mengenalinya membantu kita tetap tenang dan mengikuti arahan.",
-      "draft": true
+      "draft": true,
+      "images": [
+        "e1-gempa-1",
+        "e2-gempa-2",
+        "e3-gempa-3"
+      ]
     }
   ]
 }

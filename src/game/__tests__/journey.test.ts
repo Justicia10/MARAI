@@ -18,6 +18,7 @@ import {
   type JourneyState,
 } from '../journey'
 import { createPracticeRun } from '../practice'
+import { afterStoryEvent } from '../storyEvents'
 import { createStationProgress } from '../progress'
 import { cekAwalItems, contentConfig } from '../../content'
 import { r1, r2, r3, solve } from './fixtures'
@@ -114,6 +115,11 @@ describe('Aturan 6 — peristiwa cerita', () => {
     // Masuk lagi setelah gempa dilihat tidak memutarnya ulang.
     j = resolveStoryEvent(j, 'lewati')
     expect(enterStation(j, 2, S2_IDS).storyEventQueue).toEqual([])
+  })
+
+  it('setelah adegan: gempa (pembuka) lanjut ke Stasiun 2, gangguan kereta kembali ke peta', () => {
+    expect(afterStoryEvent('gempa-ringan')).toEqual({ to: 'station', station: 2 })
+    expect(afterStoryEvent('gangguan-kereta')).toEqual({ to: 'map' })
   })
 
   it('peristiwa cerita muncul sekali saja; kembali dan berangkat lagi tidak memutarnya ulang', () => {

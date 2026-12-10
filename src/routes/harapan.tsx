@@ -1,6 +1,7 @@
 import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { Sun } from 'lucide-react'
 import { useState } from 'react'
+import { Illustration } from '@/components/Illustration'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { contentConfig, places } from '@/content'
@@ -39,6 +40,8 @@ function Harapan() {
         <PageHeading>{places.harapan.displayName}</PageHeading>
         <p className="text-ink-soft">{places.harapan.description}</p>
       </div>
+
+      {places.harapan.image && <Illustration slot={places.harapan.image} className="w-full rounded-3xl" />}
 
       <figure className="space-y-3 rounded-3xl bg-butter p-6">
         <span aria-hidden className="grid size-14 place-items-center rounded-full border-3 border-ink bg-paper">

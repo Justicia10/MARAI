@@ -16,7 +16,7 @@ Game edukasi kesiapan pranikah berbentuk perjalanan kereta di Jawa Barat (Garut 
 | Pedoman penulisan soal | Lampiran B |
 
 ## Tahap saat ini
-**Prototipe terbatas:** Cek Awal versi pendek, Stasiun 1 (S1-R1 s.d. S1-R3), peta sederhana, satu Halte Jeda. Jangan membangun Stasiun 2–4, akun, backend, atau fitur di luar tahap ini kecuali diminta. Repo ini dimulai dari nol; prioritas pertama adalah fondasi: skema konten, logika `src/game/` beserta test, dan `check:soal`, sebelum layar dan visual.
+**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal, Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (Set B), hasil per ranah, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, PWA luring, dan halaman privasi. Banyak teks Stasiun 2–4 dan Set B masih **draf** dan ilustrasi Stasiun 2–4/Harapan/gempa masih **sementara**; keputusan yang menunggu Raisa ada di `uji/pertanyaan-untuk-raisa.md`. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
 
 ## Stack dan perintah
 - Vite + React + TypeScript (strict), TanStack Router, Tailwind CSS, shadcn/ui
@@ -46,7 +46,7 @@ src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   config.json          butir Cek Awal yang dipakai
   places.json          kota, stasiun acuan, tempat ikonik, catatan jalur
   illustrations.json   slot ilustrasi: file, alt, dekoratif, sementara (file di src/assets/ilustrasi/)
-  story-events.json     teks panel peristiwa cerita (draf; gempa ringan menyusul bersama Stasiun 2)
+  story-events.json     teks panel peristiwa cerita (draf): gangguan kereta, gempa ringan
   characters.json      nama karakter (token {namaP}/{namaL})
   help-contacts.json   kontak bantuan (ditinjau ulang menjelang rilis)
   ui-text.json         teks UI tetap
@@ -56,14 +56,16 @@ src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   checks.ts            aturan pemeriksaan soal (dipakai check:soal dan test)
   index.ts             loader: memvalidasi dan mengekspor konten
 src/game/              logika murni (tanpa React): scoring, progress, halteJeda, storyEvents,
-                       journey, summary, practice, evaluation, persistence
+                       journey, summary, practice, evaluation, activities, persistence
 src/game/__tests__/    test logika
 src/lib/storage.ts     pembungkus localStorage (try/catch); satu-satunya akses penyimpanan
 src/lib/text.ts        t(): teks UI dari ui-text.json (komponen tidak menulis teks sendiri)
 src/state/journey.tsx  context React: state perjalanan + simpan otomatis (memanggil src/game)
 src/routes/__tests__/  test layar (Testing Library)
 .github/workflows/     periksa di setiap PR; deploy GitHub Pages dari main (router memakai hash)
-src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristiwa, ringkasan, latihan, pustaka, bantuan
+src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristiwa, ringkasan, latihan, pustaka, bantuan,
+                       harapan, cek-akhir, hasil, privasi
+public/                manifest PWA, ikon, sw.js (daftar precache diisi saat build oleh vite.config.ts)
 src/components/        UI; komponen tidak boleh mengandung teks soal
 scripts/check-soal.ts  pemeriksa bank soal
 ```
