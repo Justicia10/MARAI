@@ -1,0 +1,257 @@
+{
+  "station": 1,
+  "title": "Remaja akhir: mengenal diri dan menentukan arah",
+  "city": "Garut",
+  "setting": "Peron Stasiun Garut, pagi hari, dengan Gunung Papandayan terlihat di kejauhan.",
+  "dialogue": [
+    { "speaker": "namaP", "text": "Akhirnya sampai di Garut! Lihat, Papandayan kelihatan jelas dari sini." },
+    { "speaker": "namaL", "text": "Iya. Tapi jujur, aku masih bingung mau ke mana setelah lulus." },
+    { "speaker": "namaP", "text": "Aku juga kadang ragu. Kata guruku, ragu itu bagian dari proses mengenal diri." },
+    { "speaker": "namaL", "text": "Mungkin seperti mendaki, ya. Pelan-pelan, satu langkah dulu." },
+    { "speaker": "namaP", "text": "Yuk, kita coba bareng. Kamu juga ikut bantu kami memilih, ya!" }
+  ],
+  "learningGoal": "Di Stasiun Garut, kamu berlatih mengenali dirimu, menjaga batas pribadi, dan berani meminta bantuan.",
+  "openingMaterial": [
+    "Identitas terbentuk melalui eksplorasi nilai, minat, kemampuan, dan dukungan.",
+    "Keraguan tidak membuat seseorang gagal menjadi dewasa.",
+    "Batas tubuh, privasi, dan keputusan sehat merupakan bagian dari pengenalan diri."
+  ],
+  "obstacles": [
+    {
+      "id": "S1-R1",
+      "title": "Persimpangan masa depan",
+      "version": 2,
+      "format": "multiple-choice",
+      "domains": ["mental-emosional"],
+      "case": "Seorang siswa berusia 18 tahun ingin kuliah kesehatan. Keluarga mengarahkannya langsung bekerja; teman menyarankan menikah agar tidak perlu memikirkan karier. Ia cemas, merasa tidak mampu, dan belum memahami kebutuhan kesehatannya.",
+      "question": "Langkah pertama yang paling membantu menentukan arah adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengikuti saran teman untuk menikah karena mereka paling memahami situasi remaja seusianya.",
+          "feedback": "Pilihan ini menyerahkan arah hidup pada tekanan sebaya dan menjadikan pernikahan jalan keluar dari kebingungan."
+        },
+        {
+          "id": "B",
+          "text": "Menyerahkan keputusan kepada keluarga agar tidak ada konflik, lalu menjalani pilihan mereka.",
+          "feedback": "Pilihan ini menghilangkan suara diri sendiri."
+        },
+        {
+          "id": "C",
+          "text": "Memetakan minat, kemampuan, dan kebutuhannya, lalu membahas pilihan dengan orang tepercaya.",
+          "feedback": "Tepat. Mengenal diri dan berdiskusi dengan orang tepercaya membuat arahmu lebih jelas."
+        },
+        {
+          "id": "D",
+          "text": "Langsung mendaftar kuliah kesehatan diam-diam tanpa membicarakannya dengan keluarga.",
+          "feedback": "Setengah benar: mengikuti minat itu baik, tetapi menghindari musyawarah dan belum memeriksa kemampuan, biaya, serta kebutuhan kesehatan.",
+          "halfRight": true
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "Eksplorasi dan dukungan membantu keputusan yang sesuai kondisi diri. Pendidikan, pekerjaan, kesehatan reproduksi, dan relasi dapat direncanakan tanpa menjadikan pernikahan pelarian.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Keputusan masa depan sebaiknya mengikuti pilihan mayoritas orang di sekitarnya.",
+          "feedback": "Alasan ini mengabaikan perbedaan kebutuhan."
+        },
+        {
+          "id": "2",
+          "text": "Keputusan yang baik sesuai nilai, kemampuan, dan informasi tentang kondisi diri.",
+          "feedback": "Tepat. Keputusan yang baik berangkat dari nilai, kemampuan, dan informasi tentang dirimu."
+        },
+        {
+          "id": "3",
+          "text": "Minat pribadi adalah satu-satunya hal yang perlu dipertimbangkan dalam keputusan.",
+          "feedback": "Alasan ini mengabaikan kemampuan, informasi, dan dukungan."
+        }
+      ],
+      "reasonKey": "2",
+      "supportActivity": "Pilih tiga kartu untuk jurnal: “nilai yang penting”, “hal yang ingin dipelajari”, “dukungan yang tersedia”. Tidak dinilai sebagai benar–salah; berfungsi untuk refleksi.",
+      "solution": "Tulis satu tujuan kecil minggu ini; cari informasi pendidikan/kerja; jadwalkan diskusi dengan konselor atau keluarga yang mendukung; catat pertanyaan kesehatan untuk tenaga kesehatan.",
+      "values": ["musyawarah", "tanggung jawab"],
+      "halteCard": {
+        "title": "Mengenal arah diri",
+        "points": [
+          "Keputusan masa depan dimulai dari mengenal minat, kemampuan, dan kebutuhanmu.",
+          "Masukan orang lain penting, tetapi suaramu sendiri juga perlu ada.",
+          "Musyawarah dengan orang tepercaya membantu melihat pilihan dengan lebih jernih."
+        ],
+        "prompt": "Coba baca lagi kasusnya: langkah mana yang menggabungkan mengenal diri dan berdiskusi?"
+      },
+      "sources": [5, 6],
+      "reviewedAt": null
+    },
+    {
+      "id": "S1-R2",
+      "title": "Batas yang perlu dihormati",
+      "version": 2,
+      "format": "multiple-choice",
+      "domains": ["fisik-kesehatan-reproduksi", "mental-emosional"],
+      "topicWarning": "Rintangan berikutnya membahas tekanan teman, alkohol, dan permintaan foto pribadi. Kamu bisa memilih versi kasus yang lebih ringan dengan pelajaran yang sama. Tiket dan bintangmu tidak terpengaruh.",
+      "case": "Teman mengajak datang ke pesta dan mencoba alkohol. Seseorang yang dekat dengannya meminta foto intim sebagai bukti cinta. Ia takut dikucilkan jika menolak.",
+      "question": "Respons paling aman dan menghormati diri adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menolak dengan jelas, menjaga privasi, mencari teman pendukung, dan pulang bila tak aman.",
+          "feedback": "Tepat. Kamu menjaga batas, privasi, dan keselamatanmu sekaligus."
+        },
+        {
+          "id": "B",
+          "text": "Mengirim satu foto asalkan wajahnya tidak terlihat dan ia sudah berjanji tidak menyebarkannya.",
+          "feedback": "Pilihan ini tetap berisiko karena tubuh atau latar foto dapat dikenali dan foto tidak dapat ditarik kembali."
+        },
+        {
+          "id": "C",
+          "text": "Datang ke pesta tetapi hanya mencoba sedikit agar tetap diterima oleh kelompoknya.",
+          "feedback": "Pilihan ini mengutamakan penerimaan kelompok di atas keselamatan."
+        },
+        {
+          "id": "D",
+          "text": "Menolak permintaan foto, tetapi menuruti ajakan minum agar tidak dikucilkan teman.",
+          "feedback": "Setengah benar: satu batas dijaga, tetapi batas lain dikorbankan karena tekanan.",
+          "halfRight": true
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "Kedekatan tidak memberi hak untuk memaksa. Foto intim berisiko disalahgunakan, dan janji tidak menyebarkan bukan perlindungan. Tekanan sebaya dapat memengaruhi keputusan seksual dan kesehatan reproduksi. Laki-laki maupun perempuan berhak menetapkan batas.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Persetujuan harus selalu bebas dari tekanan, dan setiap batas pribadi berhak dihormati.",
+          "feedback": "Tepat. Persetujuan hanya bermakna bila bebas dari tekanan."
+        },
+        {
+          "id": "2",
+          "text": "Tekanan dari orang terdekat menunjukkan bahwa mereka benar-benar peduli padanya.",
+          "feedback": "Alasan ini menormalisasi pemaksaan."
+        },
+        {
+          "id": "3",
+          "text": "Risiko foto intim lebih kecil jika dikirim kepada orang yang sudah lama dikenal.",
+          "feedback": "Alasan ini keliru karena penyalahgunaan juga dilakukan orang yang dikenal."
+        }
+      ],
+      "reasonKey": "1",
+      "solution": "Latihan kalimat “Saya tidak nyaman dan tidak bersedia”; siapkan cara pulang aman; hubungi orang tepercaya. Jika terjadi paparan seksual berisiko atau kekerasan, segera mencari layanan kesehatan untuk penilaian infeksi, risiko kehamilan bila relevan, dan dukungan, tanpa menyalahkan korban.",
+      "values": ["menghormati", "amanah", "menjaga diri"],
+      "halteCard": {
+        "title": "Batas pribadi",
+        "points": [
+          "Kamu berhak berkata tidak, bahkan kepada orang yang dekat denganmu.",
+          "Menjaga satu batas tetapi melepas batas lain karena tekanan belum menyelesaikan masalah.",
+          "Teman pendukung dan rencana pulang yang aman membantu saat situasi menekan."
+        ],
+        "prompt": "Coba baca lagi: pilihan mana yang menjaga semua batasmu?"
+      },
+      "lightVariant": {
+        "variant": "ringan",
+        "title": "Batas yang perlu dihormati (versi ringan)",
+        "case": "Teman sekelas mendesaknya ikut membolos untuk menonton konser bersama. Seseorang yang dekat dengannya meminta kata sandi akun media sosialnya sebagai bukti sayang. Ia takut dijauhi jika menolak.",
+        "question": "Respons paling aman dan menghormati diri adalah …",
+        "options": [
+          {
+            "id": "A",
+            "text": "Menolak dengan jelas, menjaga privasi akunnya, dan mencari teman yang mendukungnya.",
+            "feedback": "Tepat. Kamu menjaga dua batas sekaligus dan tetap mencari dukungan."
+          },
+          {
+            "id": "B",
+            "text": "Memberikan kata sandi sekali saja asalkan ia berjanji tidak membuka pesan pribadinya.",
+            "feedback": "Kata sandi memberi akses penuh. Janji tidak membuka pesan bukan perlindungan, dan akses itu bisa dipakai untuk mengontrol."
+          },
+          {
+            "id": "C",
+            "text": "Ikut membolos sekali ini saja agar tetap diterima dan tidak dibicarakan kelompoknya.",
+            "feedback": "Pilihan ini mendahulukan penerimaan kelompok di atas tanggung jawab dan keselamatanmu."
+          },
+          {
+            "id": "D",
+            "text": "Menolak memberikan kata sandi, tetapi ikut membolos agar tidak dijauhi teman-temannya.",
+            "feedback": "Setengah benar: satu batas sudah kamu jaga, tetapi batas yang lain kamu lepaskan karena tekanan.",
+            "halfRight": true
+          }
+        ],
+        "answerKey": "A",
+        "explanation": "Kedekatan tidak memberi hak untuk memaksa. Akses penuh ke akun dapat dipakai untuk memantau dan mengontrol, bahkan dalam hubungan yang terasa baik. Tekanan sebaya juga bisa membuat seseorang mengorbankan tanggung jawab dan keselamatannya. Laki-laki maupun perempuan berhak menetapkan batas.",
+        "reasons": [
+          {
+            "id": "1",
+            "text": "Persetujuan harus selalu bebas dari tekanan, dan setiap batas pribadi berhak dihormati.",
+            "feedback": "Tepat. Rasa sayang dan pertemanan tidak memberi hak untuk memaksa."
+          },
+          {
+            "id": "2",
+            "text": "Tekanan dari orang terdekat menunjukkan bahwa mereka benar-benar peduli padanya.",
+            "feedback": "Kepedulian tidak datang bersama paksaan. Tekanan justru mengabaikan pilihanmu."
+          },
+          {
+            "id": "3",
+            "text": "Berbagi kata sandi dengan orang dekat adalah hal yang wajar dan tidak berisiko.",
+            "feedback": "Kata sandi membuka data pribadimu dan data orang lain yang berkirim pesan denganmu, sehingga mudah disalahgunakan."
+          }
+        ],
+        "reasonKey": "1",
+        "solution": "Latih kalimat “Aku tidak nyaman dan tidak bersedia”; tawarkan cara lain untuk menunjukkan kepercayaan, misalnya terbuka tentang perasaan; cari teman atau orang dewasa tepercaya yang mendukung."
+      },
+      "sources": [1],
+      "reviewedAt": null
+    },
+    {
+      "id": "S1-R3",
+      "title": "Tidak harus sempurna",
+      "version": 2,
+      "format": "true-false",
+      "domains": ["mental-emosional", "fisik-kesehatan-reproduksi"],
+      "case": "Nilai ujian menurun. Seorang remaja merasa tidak berguna, menarik diri, tidur berantakan, dan takut mencari informasi kesehatan reproduksi karena khawatir dihakimi.",
+      "question": "“Ia sebaiknya menyembunyikan semua kesulitan dan menunggu sampai benar-benar mampu mengatasinya sendiri sebelum meminta bantuan.”",
+      "options": [
+        {
+          "id": "A",
+          "text": "Benar, ia perlu membuktikan dulu bahwa ia mampu mengatasi masalahnya sendiri.",
+          "feedback": "Pilihan ini menunda pertolongan dan memperkuat isolasi."
+        },
+        {
+          "id": "B",
+          "text": "Salah, ia dapat mulai dari langkah kecil dan mencari bantuan tepercaya sekarang.",
+          "feedback": "Tepat. Langkah kecil dan bantuan sejak awal lebih aman daripada memendam sendiri."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "Nilai ujian tidak menentukan nilai diri. Dukungan dini membantu menghadapi masalah akademik, emosi, dan pertanyaan kesehatan dengan lebih aman.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Meminta bantuan menunjukkan bahwa seseorang gagal menjadi dewasa mandiri.",
+          "feedback": "Alasan ini menstigma bantuan."
+        },
+        {
+          "id": "2",
+          "text": "Layanan kesehatan biasanya menceritakan pertanyaan reproduksi kepada keluarga.",
+          "feedback": "Alasan ini keliru karena layanan kesehatan menjaga kerahasiaan sesuai batas hukumnya."
+        },
+        {
+          "id": "3",
+          "text": "Dukungan dan informasi tepercaya membantu mengambil keputusan yang sehat.",
+          "feedback": "Tepat. Dukungan dan informasi tepercaya membantu keputusan yang sehat."
+        }
+      ],
+      "reasonKey": "3",
+      "solution": "Perbaiki rutinitas tidur secara bertahap, pilih satu tugas kecil, berbicara dengan orang tepercaya, dan gunakan layanan kesehatan untuk pertanyaan reproduksi. Bila kesedihan menetap, mengganggu fungsi, atau muncul pikiran menyakiti diri, cari bantuan profesional; bila ada bahaya segera, cari pertolongan darurat dan jangan sendirian.",
+      "values": ["kasih sayang", "tanggung jawab terhadap diri"],
+      "halteCard": {
+        "title": "Tidak harus sempurna",
+        "points": [
+          "Nilai ujian tidak menentukan nilai dirimu.",
+          "Meminta bantuan lebih awal bukan tanda gagal; itu langkah yang bertanggung jawab.",
+          "Layanan kesehatan dan konselor menjaga kerahasiaan sesuai aturan."
+        ],
+        "prompt": "Coba baca lagi: apakah menunggu sampai “mampu sendiri” membantu atau menunda pertolongan?"
+      },
+      "sources": [7, 1],
+      "reviewedAt": null
+    }
+  ]
+}

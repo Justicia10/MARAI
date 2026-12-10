@@ -1,0 +1,51 @@
+{
+  "contacts": [
+    {
+      "name": "SAPA 129 (KemenPPPA)",
+      "channels": [
+        { "type": "telepon", "value": "129" },
+        { "type": "whatsapp", "value": "08111129129" }
+      ],
+      "scope": "Kekerasan terhadap perempuan dan anak",
+      "audience": "perempuan-dan-anak",
+      "hours": "Perlu dicek",
+      "source": "laporsapa129.kemenpppa.go.id",
+      "needsVerification": true,
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "name": "Healing119 (Kemenkes)",
+      "channels": [
+        { "type": "telepon", "value": "119" },
+        { "type": "whatsapp", "value": "08113855472" },
+        { "type": "web", "value": "healing119.id" }
+      ],
+      "scope": "Pertolongan pertama psikologis, bukan terapi jangka panjang",
+      "audience": "semua",
+      "hours": "Perlu dicek",
+      "source": "Kemenkes, FAQ Healing119.id",
+      "needsVerification": true,
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "name": "Puskesmas terdekat",
+      "channels": [{ "type": "datang-langsung", "value": "Datang langsung" }],
+      "scope": "Kesehatan remaja dan reproduksi, kesehatan jiwa, rujukan",
+      "audience": "semua",
+      "hours": "Jam layanan setempat",
+      "source": null,
+      "needsVerification": false,
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "name": "Darurat",
+      "channels": [{ "type": "telepon", "value": "112" }],
+      "scope": "Keadaan darurat yang mengancam keselamatan",
+      "audience": "semua",
+      "hours": "24 jam; ketersediaan di daerah perlu dicek",
+      "source": null,
+      "needsVerification": true,
+      "reviewedAt": "2026-12-10"
+    }
+  ]
+}

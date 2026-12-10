@@ -1,0 +1,613 @@
+{
+  "set": "A",
+  "title": "Cek Awal",
+  "items": [
+    {
+      "id": "A1.1",
+      "version": 2,
+      "domain": "fisik-kesehatan-reproduksi",
+      "case": "Calon pengantin laki-laki menolak skrining karena merasa sehat, rajin berolahraga, dan tidak punya keluhan.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cukup pihak perempuan yang diperiksa karena ia yang kelak akan menjalani kehamilan.",
+          "feedback": "Pilihan ini membebankan kesehatan pada perempuan."
+        },
+        {
+          "id": "B",
+          "text": "Keduanya berkonsultasi karena kondisi tanpa gejala tetap dapat ditemukan lewat skrining.",
+          "feedback": "Kedua pihak perlu dinilai; tampak sehat belum tentu tanpa masalah."
+        },
+        {
+          "id": "C",
+          "text": "Ia cukup mengukur tekanan darah sendiri di apotek karena itu sudah mewakili kesehatannya.",
+          "feedback": "Memeriksa diri itu baik, tetapi satu pengukuran tidak mewakili penilaian kesehatan menyeluruh."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A membebankan kesehatan pada perempuan; C memeriksa diri itu baik, tetapi satu pengukuran tidak mewakili penilaian kesehatan menyeluruh.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Penampilan sehat tidak menyingkirkan kemungkinan kondisi tanpa gejala.",
+          "feedback": "Kondisi tanpa gejala tetap bisa ada."
+        },
+        {
+          "id": "2",
+          "text": "Kesehatan prakonsepsi hanya berkaitan dengan kondisi tubuh pihak perempuan.",
+          "feedback": "Kesehatan prakonsepsi menyangkut kedua pihak."
+        },
+        {
+          "id": "3",
+          "text": "Satu kali pengukuran sudah cukup untuk menilai kesehatan seseorang.",
+          "feedback": "Satu pengukuran tidak mewakili penilaian menyeluruh."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S3-R1"
+      ],
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A1.2",
+      "version": 2,
+      "domain": "fisik-kesehatan-reproduksi",
+      "case": "Hasil skrining awal salah satu calon pasangan menunjukkan Hb rendah, sementara calon pasangan lain belum diperiksa.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mereka menunda rencana menikah karena hasil itu berarti salah satunya tidak sehat.",
+          "feedback": "Pilihan ini melampaui fungsi skrining dan menstigma."
+        },
+        {
+          "id": "B",
+          "text": "Membeli suplemen zat besi dosis tinggi karena Hb rendah biasanya berarti tubuhnya kurang zat besi.",
+          "feedback": "Pilihan ini mengabaikan penyebab anemia lain, termasuk talasemia, dan risiko pengobatan sendiri."
+        },
+        {
+          "id": "C",
+          "text": "Berkonsultasi untuk mencari penyebab, memeriksa kedua pihak, dan merencanakan tindak lanjut.",
+          "feedback": "Hasil awal perlu ditelusuri penyebabnya dan kedua pihak diperiksa."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A melampaui fungsi skrining dan menstigma; B mengabaikan penyebab anemia lain, termasuk talasemia, dan risiko pengobatan sendiri.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Hb rendah selalu disebabkan kekurangan zat besi sehingga cukup diberi suplemen.",
+          "feedback": "Hb rendah punya banyak penyebab, termasuk talasemia."
+        },
+        {
+          "id": "2",
+          "text": "Hasil skrining yang tidak normal menentukan kelayakan seseorang untuk menikah.",
+          "feedback": "Skrining bukan penentu kelayakan menikah."
+        },
+        {
+          "id": "3",
+          "text": "Hasil skrining awal perlu dikonfirmasi dan ditelusuri penyebabnya oleh tenaga kesehatan.",
+          "feedback": "Konfirmasi dan penelusuran penyebab dilakukan tenaga kesehatan."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S3-R1"
+      ],
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A2.1",
+      "version": 2,
+      "domain": "mental-emosional",
+      "case": "Perdebatan tentang rencana tempat tinggal mulai memanas, tetapi tidak ada ancaman. Keduanya masih ingin saling mendengar.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengambil jeda yang disepakati, menentukan waktu kembali, lalu membahas kebutuhan.",
+          "feedback": "Jeda yang disepakati memberi ruang tenang tanpa menghentikan dialog."
+        },
+        {
+          "id": "B",
+          "text": "Mendiamkan pasangan tanpa batas waktu agar ia menyadari kesalahannya sendiri.",
+          "feedback": "Pilihan ini merupakan pola menghukum."
+        },
+        {
+          "id": "C",
+          "text": "Menyelesaikan perdebatan saat itu juga meskipun keduanya sudah mulai berteriak.",
+          "feedback": "Pilihan ini berniat menyelesaikan masalah, tetapi emosi yang memuncak membuat dialog tidak aman."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B merupakan pola menghukum; C berniat menyelesaikan masalah, tetapi emosi yang memuncak membuat dialog tidak aman. Jika terdapat kekerasan, gunakan pendekatan keselamatan, bukan skenario dialog biasa.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Konflik yang ditunda sebentar cenderung menjadi lebih besar di kemudian hari.",
+          "feedback": "Jeda singkat yang disepakati justru mencegah konflik membesar."
+        },
+        {
+          "id": "2",
+          "text": "Jeda membantu memilih respons dan tetap diikuti dengan pembicaraan lanjutan.",
+          "feedback": "Jeda diikuti pembicaraan lanjutan."
+        },
+        {
+          "id": "3",
+          "text": "Diam tanpa batas waktu adalah cara yang efektif untuk menyelesaikan konflik.",
+          "feedback": "Diam tanpa batas waktu adalah pola menghukum."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S2-R2",
+        "S3-R2"
+      ],
+      "sources": [
+        7
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A2.2",
+      "version": 2,
+      "domain": "mental-emosional",
+      "case": "Banyak teman seangkatan sudah menikah. Ia merasa tertinggal, sulit tidur, dan mulai menarik diri dari pergaulan.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Segera mencari pasangan dan menetapkan tanggal menikah agar tidak tertinggal lagi.",
+          "feedback": "Pilihan ini menjadikan pernikahan jalan keluar dari tekanan."
+        },
+        {
+          "id": "B",
+          "text": "Memendam perasaan itu sendiri karena banyak orang juga pernah merasakan hal yang serupa.",
+          "feedback": "Pilihan ini memperkuat isolasi."
+        },
+        {
+          "id": "C",
+          "text": "Mengenali perasaannya, membatasi pemicu perbandingan, dan bercerita ke orang tepercaya.",
+          "feedback": "Mengenali perasaan dan mencari dukungan membantu menghadapi tekanan."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A menjadikan pernikahan jalan keluar dari tekanan; B memperkuat isolasi. Bila perasaan menetap atau mengganggu fungsi sehari-hari, cari bantuan profesional.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Perasaan tertinggal hilang begitu seseorang mengikuti linimasa teman-temannya.",
+          "feedback": "Mengikuti linimasa orang lain tidak menyelesaikan perasaan tertinggal."
+        },
+        {
+          "id": "2",
+          "text": "Perasaan yang umum dialami banyak orang tidak perlu dibicarakan dengan siapa pun.",
+          "feedback": "Perasaan yang umum tetap layak dibicarakan."
+        },
+        {
+          "id": "3",
+          "text": "Dukungan dan pengelolaan pemicu membantu menghadapi tekanan dengan lebih sehat.",
+          "feedback": "Dukungan dan pengelolaan pemicu membantu."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S2-R1",
+        "S1-R3"
+      ],
+      "sources": [
+        7
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A3.1",
+      "version": 2,
+      "domain": "ekonomi",
+      "case": "Pendapatan salah satu calon pasangan turun sementara, dan ada utang yang belum dibicarakan. Ia ingin menutupinya agar pasangan tidak khawatir.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menambah pinjaman secara diam-diam untuk menutup kekurangan agar pasangan tidak khawatir.",
+          "feedback": "Pilihan ini memperbesar risiko."
+        },
+        {
+          "id": "B",
+          "text": "Membuka pembicaraan soal utang, menyesuaikan anggaran, dan menyepakati rencana bersama.",
+          "feedback": "Keterbukaan membuat rencana keuangan bersama menjadi mungkin."
+        },
+        {
+          "id": "C",
+          "text": "Menunda pembicaraan sampai pendapatan kembali normal agar tidak memicu konflik.",
+          "feedback": "Pilihan ini menghilangkan informasi yang diperlukan untuk kesepakatan bersama."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A memperbesar risiko; C menghilangkan informasi yang diperlukan untuk kesepakatan bersama.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Keterbukaan informasi keuangan diperlukan untuk membuat keputusan bersama.",
+          "feedback": "Keputusan bersama butuh informasi yang jujur."
+        },
+        {
+          "id": "2",
+          "text": "Masalah keuangan sebaiknya diselesaikan sendiri agar pasangan tidak terbebani.",
+          "feedback": "Menyelesaikan sendiri menghilangkan suara pasangan."
+        },
+        {
+          "id": "3",
+          "text": "Pembicaraan soal uang mudah memicu konflik sehingga sebaiknya dihindari.",
+          "feedback": "Konflik bisa dikelola; menghindar menambah risiko."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "A3.2",
+      "version": 2,
+      "domain": "ekonomi",
+      "case": "Penghasilan bersih gabungan fiktif Rp6.000.000 per bulan dan kebutuhan tetap Rp5.200.000. Mereka ingin mengambil cicilan motor baru Rp1.200.000 per bulan.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menunda pembelian atau memilih opsi lebih murah agar anggaran bulanan tidak defisit.",
+          "feedback": "Pengeluaran baru disesuaikan dengan sisa anggaran agar tidak defisit."
+        },
+        {
+          "id": "B",
+          "text": "Mengambil cicilan karena kekurangan Rp400.000 bisa ditutup dengan kartu kredit.",
+          "feedback": "Pilihan ini menutup utang dengan utang."
+        },
+        {
+          "id": "C",
+          "text": "Mengurangi anggaran kesehatan agar cicilan motor tetap bisa dibayar setiap bulan.",
+          "feedback": "Pilihan ini mengorbankan kebutuhan penting."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "Sisa anggaran Rp800.000, sehingga cicilan Rp1.200.000 membuat defisit Rp400.000. B menutup utang dengan utang; C mengorbankan kebutuhan penting.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Kekurangan anggaran bulanan wajar ditutup dengan utang baru yang lebih kecil.",
+          "feedback": "Utang baru untuk menutup kekurangan memperbesar beban."
+        },
+        {
+          "id": "2",
+          "text": "Anggaran kesehatan boleh dihapus karena keduanya masih muda dan sehat.",
+          "feedback": "Anggaran kesehatan tetap penting di usia berapa pun."
+        },
+        {
+          "id": "3",
+          "text": "Pengeluaran baru perlu sesuai sisa anggaran setelah kebutuhan pokok terpenuhi.",
+          "feedback": "Pengeluaran mengikuti sisa anggaran."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "A4.1",
+      "version": 2,
+      "domain": "tanggung-jawab-rumah-tangga",
+      "case": "Salah satu pasangan kini bekerja malam, sementara yang lain sedang sakit. Jadwal tugas lama tidak lagi sesuai.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mempertahankan jadwal lama tanpa perubahan karena sudah pernah disepakati bersama.",
+          "feedback": "Pilihan ini mengabaikan perubahan kondisi."
+        },
+        {
+          "id": "B",
+          "text": "Menyerahkan semua tugas kepada pihak perempuan karena dianggap lebih terampil mengurus rumah.",
+          "feedback": "Pilihan ini menstereotipkan tanggung jawab."
+        },
+        {
+          "id": "C",
+          "text": "Meninjau ulang pembagian tugas sesuai kapasitas saat ini dan mencari dukungan bila perlu.",
+          "feedback": "Pembagian tugas ditinjau ulang saat kondisi berubah."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A mengabaikan perubahan kondisi; B menstereotipkan tanggung jawab.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Kesepakatan yang sudah dibuat tidak boleh diubah dalam kondisi apa pun.",
+          "feedback": "Kesepakatan yang baik dapat disesuaikan."
+        },
+        {
+          "id": "2",
+          "text": "Kesepakatan tugas dapat ditinjau ulang ketika kondisi dan kapasitas berubah.",
+          "feedback": "Kondisi dan kapasitas menentukan pembagian."
+        },
+        {
+          "id": "3",
+          "text": "Keterampilan rumah tangga ditentukan oleh jenis kelamin seseorang sejak lahir.",
+          "feedback": "Keterampilan rumah tangga dipelajari, tidak ditentukan jenis kelamin."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "A4.2",
+      "version": 2,
+      "domain": "tanggung-jawab-rumah-tangga",
+      "case": "Salah satu pasangan selalu mengingat jadwal imunisasi, belanja, dan tagihan, lalu merasa kelelahan. Pasangannya merasa sudah adil karena rutin mencuci piring.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menganggap keluhan itu berlebihan karena pasangannya sudah ikut membantu pekerjaan rumah.",
+          "feedback": "Pilihan ini mengabaikan beban perencanaan."
+        },
+        {
+          "id": "B",
+          "text": "Mendaftar semua tugas, termasuk yang tidak terlihat, lalu membaginya ulang bersama.",
+          "feedback": "Beban yang tidak terlihat juga dihitung dan dibagi."
+        },
+        {
+          "id": "C",
+          "text": "Meminta pihak yang lelah membuat pengingat lebih rapi agar tugasnya terasa lebih ringan.",
+          "feedback": "Pilihan ini membantu sedikit, tetapi beban tetap ditanggung satu pihak."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A mengabaikan beban perencanaan; C membantu sedikit, tetapi beban tetap ditanggung satu pihak.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Merencanakan dan mengingat kebutuhan keluarga juga merupakan beban yang perlu dibagi.",
+          "feedback": "Merencanakan dan mengingat juga pekerjaan."
+        },
+        {
+          "id": "2",
+          "text": "Pekerjaan rumah tangga hanya mencakup tugas fisik yang terlihat oleh orang lain.",
+          "feedback": "Pekerjaan rumah tangga mencakup tugas yang tidak terlihat."
+        },
+        {
+          "id": "3",
+          "text": "Kelelahan mengurus rumah menunjukkan seseorang kurang pandai mengatur waktu.",
+          "feedback": "Kelelahan menunjukkan beban yang tidak seimbang."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "A5.1",
+      "version": 2,
+      "domain": "kesetaraan-gender",
+      "case": "Pihak yang berpenghasilan lebih tinggi ingin menentukan sendiri rencana kesehatan reproduksi dan pilihan kerja pasangannya.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Semua keputusan mengikuti pihak yang menghasilkan uang lebih banyak dalam keluarga.",
+          "feedback": "Pilihan ini menormalisasi dominasi."
+        },
+        {
+          "id": "B",
+          "text": "Pasangan lain sebaiknya diam dan menurut agar tidak terjadi konflik dalam rumah tangga.",
+          "feedback": "Pilihan ini menghilangkan kesempatan menyampaikan kebutuhan."
+        },
+        {
+          "id": "C",
+          "text": "Keduanya bersuara, dan keputusan dibicarakan tanpa menghapus otonomi tubuh atau pilihan.",
+          "feedback": "Keputusan bersama tidak menghapus otonomi tubuh dan pilihan."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A menormalisasi dominasi; B menghilangkan kesempatan menyampaikan kebutuhan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Diam dan menurut adalah cara terbaik untuk menjaga keharmonisan keluarga.",
+          "feedback": "Diam dan menurut menghilangkan suara satu pihak."
+        },
+        {
+          "id": "2",
+          "text": "Pihak yang menafkahi otomatis berhak menentukan semua pilihan pasangannya.",
+          "feedback": "Menafkahi tidak memberi hak menentukan semua pilihan."
+        },
+        {
+          "id": "3",
+          "text": "Pendapatan tidak pernah memberi hak mengontrol tubuh, pilihan, dan martabat pasangan.",
+          "feedback": "Pendapatan tidak memberi hak mengontrol."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S3-R2",
+        "S4-R4"
+      ],
+      "sources": [
+        1
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A5.2",
+      "version": 2,
+      "domain": "kesetaraan-gender",
+      "case": "Seorang ayah ingin mengambil cuti untuk merawat anaknya yang sakit, tetapi malu karena takut dianggap kehilangan wibawa.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengambil cuti bila memungkinkan karena merawat anak adalah tanggung jawab kedua orang tua.",
+          "feedback": "Merawat anak adalah tanggung jawab kedua orang tua."
+        },
+        {
+          "id": "B",
+          "text": "Tetap tidak mengambil cuti karena mengasuh anak bukan tanggung jawab seorang ayah.",
+          "feedback": "Pilihan ini membagi pengasuhan berdasarkan stereotip, bukan kondisi dan kesepakatan."
+        },
+        {
+          "id": "C",
+          "text": "Meminta pasangan yang selalu mengambil cuti karena ia dianggap lebih cocok untuk merawat anak.",
+          "feedback": "Pilihan ini membagi pengasuhan berdasarkan stereotip, bukan kondisi dan kesepakatan."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B dan C membagi pengasuhan berdasarkan stereotip, bukan kondisi dan kesepakatan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Wibawa seorang ayah berkurang ketika ia ikut merawat anak yang sedang sakit.",
+          "feedback": "Terlibat merawat anak tidak mengurangi wibawa."
+        },
+        {
+          "id": "2",
+          "text": "Kedua orang tua memiliki tanggung jawab dan martabat yang sama dalam pengasuhan.",
+          "feedback": "Tanggung jawab dan martabat orang tua setara."
+        },
+        {
+          "id": "3",
+          "text": "Merawat anak lebih cocok dilakukan oleh salah satu jenis kelamin saja.",
+          "feedback": "Merawat anak tidak ditentukan jenis kelamin."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S4-R4"
+      ],
+      "sources": [
+        1
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A6.1",
+      "version": 2,
+      "domain": "literasi-digital-keputusan",
+      "case": "Video populer mengklaim satu suplemen menjamin kesuburan semua orang dan menyarankan berhenti minum obat dari dokter.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memeriksa sumber, bukti, dan iklan; tidak pernah menghentikan obat tanpa konsultasi dokter.",
+          "feedback": "Klaim kesehatan diperiksa dulu; obat tidak dihentikan tanpa konsultasi."
+        },
+        {
+          "id": "B",
+          "text": "Mencoba suplemen itu sambil tetap minum obat dari dokter karena testimoninya sangat banyak.",
+          "feedback": "Pilihan ini tidak menghentikan obat, tetapi tetap percaya pada testimoni tanpa bukti dan tanpa konsultasi."
+        },
+        {
+          "id": "C",
+          "text": "Membagikan video itu dulu, lalu memeriksa kebenarannya jika nanti ada yang protes.",
+          "feedback": "Pilihan ini dapat memperluas informasi berbahaya."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B tidak menghentikan obat, tetapi tetap percaya pada testimoni tanpa bukti dan tanpa konsultasi; C dapat memperluas informasi berbahaya.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Testimoni yang banyak dapat menggantikan bukti ilmiah dan penilaian klinis.",
+          "feedback": "Testimoni tidak menggantikan bukti dan penilaian klinis."
+        },
+        {
+          "id": "2",
+          "text": "Informasi boleh dibagikan dulu selama niatnya baik untuk membantu orang lain.",
+          "feedback": "Niat baik tidak mencegah dampak informasi yang salah."
+        },
+        {
+          "id": "3",
+          "text": "Klaim kesehatan perlu diperiksa sumber dan buktinya sebelum diikuti atau dibagikan.",
+          "feedback": "Periksa sumber dan bukti sebelum mengikuti atau membagikan."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S4-R3",
+        "S3-R1"
+      ],
+      "sources": [
+        8,
+        9
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "A6.2",
+      "version": 2,
+      "domain": "literasi-digital-keputusan",
+      "case": "Grup keluarga meneruskan unggahan “Istri yang menolak permintaan suami pasti durhaka” disertai potongan ayat tanpa konteks.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meneruskan unggahan itu ke grup lain karena isinya memuat potongan ayat yang jelas.",
+          "feedback": "Pilihan ini menyebarkan klaim tanpa tabayyun."
+        },
+        {
+          "id": "B",
+          "text": "Memeriksa konteks dan penjelasan ahli agama yang kompeten sebelum menyimpulkan isinya.",
+          "feedback": "Tabayyun: periksa konteks dan tanyakan kepada ahli yang kompeten."
+        },
+        {
+          "id": "C",
+          "text": "Membalas di grup dengan menyindir pengirimnya agar ia berhenti menyebarkan unggahan serupa.",
+          "feedback": "Pilihan ini menyerang orang, bukan memeriksa informasi."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A menyebarkan klaim tanpa tabayyun; C menyerang orang, bukan memeriksa informasi.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Kutipan agama yang dipotong dari konteks selalu perlu ditelaah sebelum dijadikan rujukan.",
+          "feedback": "Kutipan tanpa konteks perlu ditelaah."
+        },
+        {
+          "id": "2",
+          "text": "Unggahan yang memuat potongan ayat dapat langsung dipercaya tanpa diperiksa lagi.",
+          "feedback": "Potongan ayat dapat disalahgunakan bila konteksnya hilang."
+        },
+        {
+          "id": "3",
+          "text": "Kesalahan informasi paling efektif dilawan dengan mempermalukan penyebarnya.",
+          "feedback": "Mempermalukan orang tidak memperbaiki informasi."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S4-R4",
+        "S4-R1"
+      ],
+      "sources": [
+        8,
+        9
+      ],
+      "reviewedAt": null
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+/**
+ * State perjalanan utuh: Cek Awal, kemajuan stasiun, tiket, posisi, dan peristiwa cerita.
+ * Fungsi murni; penyimpanan ada di persistence.ts (serialisasi) dan src/lib/storage.ts (localStorage).
+ *
+ * Aturan: 3 (tiket), 5–6 (peristiwa cerita), 8 (Stasiun Harapan), 9 (Cek Awal), 11 (jeda/lanjut).
+ * Latihan ulang (practice.ts) sengaja tidak menjadi bagian dari state ini, sehingga tidak pernah disimpan.
+ */
+import { STATION_NUMBERS, TICKETS_FOR_HARAPAN, type StationNumber } from './constants'
+import {
+  answerEvaluationItem,
+  createEvaluationRun,
+  isEvaluationComplete,
+  type EvaluationAnswer,
+  type EvaluationItemRef,
+  type EvaluationRun,
+} from './evaluation'
+import { leaveHalteJeda, type HalteJedaExit } from './halteJeda'
+import { createStationProgress, hasTicket, submitAnswer, type SubmitResult } from './progress'
+import { eventsForTrigger, type StoryEventExit, type StoryEventId } from './storyEvents'
+import type { ScorableItem, StationProgress } from './types'
+
+export const JOURNEY_SCHEMA_VERSION = 1
+
+/** Posisi di peta: salah satu stasiun atau Stasiun Harapan. */
+export type MapPosition = StationNumber | 'harapan'
+
+export interface JourneyState {
+  schemaVersion: typeof JOURNEY_SCHEMA_VERSION
+  cekAwal: EvaluationRun
+  /** Kemajuan stasiun yang sudah pernah dimasuki. */
+  stations: Partial<Record<`${StationNumber}`, StationProgress>>
+  position: MapPosition
+  /** Peristiwa cerita yang sudah muncul (ditonton atau dilewati). */
+  storyEventsSeen: StoryEventId[]
+  /** Peristiwa yang menunggu ditampilkan, berurutan. */
+  storyEventQueue: StoryEventId[]
+}
+
+export function createJourney(cekAwalItemIds: readonly string[]): JourneyState {
+  return {
+    schemaVersion: JOURNEY_SCHEMA_VERSION,
+    cekAwal: createEvaluationRun('cek-awal', 'A', cekAwalItemIds),
+    stations: {},
+    position: 1,
+    storyEventsSeen: [],
+    storyEventQueue: [],
+  }
+}
+
+export function getStation(journey: JourneyState, n: StationNumber): StationProgress | undefined {
+  return journey.stations[`${n}`]
+}
+
+// --- Cek Awal -----------------------------------------------------------------
+
+export function isCekAwalDone(journey: JourneyState): boolean {
+  return isEvaluationComplete(journey.cekAwal)
+}
+
+export function answerCekAwal(journey: JourneyState, item: EvaluationItemRef, answer: EvaluationAnswer): JourneyState {
+  return { ...journey, cekAwal: answerEvaluationItem(journey.cekAwal, item, answer) }
+}
+
+// --- Tiket dan kunci ------------------------------------------------------------
+
+/** Stasiun yang tiketnya sudah didapat (aturan 3). */
+export function earnedTickets(journey: JourneyState): StationNumber[] {
+  return STATION_NUMBERS.filter((n) => {
+    const s = getStation(journey, n)
+    return s !== undefined && hasTicket(s)
+  })
+}
+
+/**
+ * Stasiun 1 terbuka setelah Cek Awal (Bagian 9 butir 1).
+ * Stasiun berikutnya terbuka setelah tiket stasiun sebelumnya (Bagian 9 butir 3).
+ */
+export function isStationUnlocked(journey: JourneyState, n: StationNumber): boolean {
+  if (!isCekAwalDone(journey)) return false
+  if (n === 1) return true
+  const prev = getStation(journey, (n - 1) as StationNumber)
+  return prev !== undefined && hasTicket(prev)
+}
+
+/** Aturan 8: Stasiun Harapan terkunci sampai empat tiket didapat. */
+export function isHarapanUnlocked(journey: JourneyState): boolean {
+  return earnedTickets(journey).length >= TICKETS_FOR_HARAPAN
+}
+
+// --- Stasiun --------------------------------------------------------------------
+
+/**
+ * Memasuki stasiun yang terbuka. Kemajuan yang sudah ada tidak pernah diubah,
+ * sehingga stasiun yang selesai dapat dikunjungi lagi tanpa mengubah tiket atau poin (Bagian 9 butir 7).
+ */
+export function enterStation(journey: JourneyState, n: StationNumber, obstacleIds: readonly string[]): JourneyState {
+  if (!isStationUnlocked(journey, n)) throw new Error(`Stasiun ${n} masih terkunci`)
+  assertNoPendingEvent(journey)
+  const existing = getStation(journey, n)
+  return {
+    ...journey,
+    position: n,
+    stations: existing ? journey.stations : { ...journey.stations, [`${n}`]: createStationProgress(n, obstacleIds) },
+  }
+}
+
+function activeStation(journey: JourneyState): StationProgress {
+  if (journey.position === 'harapan') throw new Error('Tidak ada rintangan di Stasiun Harapan')
+  const s = getStation(journey, journey.position)
+  if (!s) throw new Error(`Stasiun ${journey.position} belum dimasuki`)
+  return s
+}
+
+function withStation(journey: JourneyState, station: StationProgress): JourneyState {
+  return { ...journey, stations: { ...journey.stations, [`${station.station}`]: station } }
+}
+
+/** Mengirim jawaban di stasiun aktif. Jawaban tidak pernah memicu peristiwa cerita (aturan 6). */
+export function submitInJourney(
+  journey: JourneyState,
+  item: ScorableItem,
+  choiceId: string,
+): { journey: JourneyState; result: SubmitResult } {
+  assertNoPendingEvent(journey)
+  const result = submitAnswer(activeStation(journey), item, choiceId)
+  return { journey: withStation(journey, result.state), result }
+}
+
+export function leaveHalteJedaInJourney(journey: JourneyState, exit: HalteJedaExit): JourneyState {
+  return withStation(journey, leaveHalteJeda(activeStation(journey), exit))
+}
+
+// --- Perpindahan dan peristiwa cerita ------------------------------------------
+
+/**
+ * Kereta berangkat ke pemberhentian berikutnya setelah pemain memilih lanjut (Bagian 9 butir 3).
+ * Memasukkan peristiwa cerita yang dipicu keberangkatan dan kedatangan ke antrean.
+ */
+export function departToNext(journey: JourneyState): JourneyState {
+  assertNoPendingEvent(journey)
+  const from = journey.position
+  if (from === 'harapan') throw new Error('Stasiun Harapan adalah pemberhentian terakhir')
+  const station = getStation(journey, from)
+  if (!station || !hasTicket(station)) throw new Error(`Tiket Stasiun ${from} belum didapat`)
+
+  const to: MapPosition = from === 4 ? 'harapan' : ((from + 1) as StationNumber)
+  if (to === 'harapan' && !isHarapanUnlocked(journey)) throw new Error('Stasiun Harapan masih terkunci')
+
+  const seen = journey.storyEventsSeen
+  const departEvents = eventsForTrigger({ type: 'depart', station: from }, seen)
+  const arriveEvents = to === 'harapan' ? [] : eventsForTrigger({ type: 'arrive', station: to }, [...seen, ...departEvents])
+  return { ...journey, position: to, storyEventQueue: [...departEvents, ...arriveEvents] }
+}
+
+/**
+ * Pindah ke stasiun yang sudah terbuka di peta (mis. membaca ulang materi).
+ * Tidak memicu peristiwa cerita.
+ */
+export function visitStation(journey: JourneyState, n: StationNumber): JourneyState {
+  assertNoPendingEvent(journey)
+  if (!isStationUnlocked(journey, n)) throw new Error(`Stasiun ${n} masih terkunci`)
+  if (!getStation(journey, n)) throw new Error(`Stasiun ${n} belum pernah dimasuki`)
+  return { ...journey, position: n }
+}
+
+export function currentStoryEvent(journey: JourneyState): StoryEventId | null {
+  return journey.storyEventQueue[0] ?? null
+}
+
+/**
+ * Menutup peristiwa cerita yang sedang tampil. 'selesai' dan 'lewati' menghasilkan state yang sama:
+ * poin, status, dan posisi tidak berubah (aturan 5).
+ */
+export function resolveStoryEvent(journey: JourneyState, exit: StoryEventExit): JourneyState {
+  void exit
+  const [current, ...rest] = journey.storyEventQueue
+  if (!current) throw new Error('Tidak ada peristiwa cerita yang sedang tampil')
+  return { ...journey, storyEventQueue: rest, storyEventsSeen: [...journey.storyEventsSeen, current] }
+}
+
+function assertNoPendingEvent(journey: JourneyState) {
+  if (journey.storyEventQueue.length > 0) throw new Error('Peristiwa cerita sedang tampil; selesaikan atau lewati dulu')
+}
+
+// --- Perjalanan baru ------------------------------------------------------------
+
+/** Nilai konfirmasi eksplisit dari dialog “Ya, mulai baru” (aturan 11). */
+export const NEW_JOURNEY_CONFIRMATION = 'ya-mulai-baru' as const
+
+/**
+ * Memulai perjalanan baru. Wajib membawa konfirmasi eksplisit agar kemajuan tidak terhapus
+ * secara tidak sengaja (aturan 11; Bagian 9 butir 8).
+ */
+export function startNewJourney(confirmation: string, cekAwalItemIds: readonly string[]): JourneyState {
+  if (confirmation !== NEW_JOURNEY_CONFIRMATION) throw new Error('Memulai perjalanan baru memerlukan konfirmasi')
+  return createJourney(cekAwalItemIds)
+}

@@ -1,0 +1,87 @@
+{
+  "mapTitle": "Jelajah Jawa Barat — Naik Kereta, Temukan Pesonanya!",
+  "routeDisclaimer": "Urutan Garut → Bandung → Cianjur → Sukabumi adalah alur cerita, bukan rute atau jadwal kereta api yang sebenarnya.",
+  "stations": [
+    {
+      "station": 1,
+      "city": "Garut",
+      "stationName": "Stasiun Garut",
+      "theme": "Mengenal diri dan menentukan arah",
+      "ticketName": "Kenal Diri",
+      "environment": "Peron Stasiun Garut, rumah, sekolah, taman; pink dan mint",
+      "buildingReference": "Bangunan utama baru Stasiun Garut di sisi barat; detail bangunan lama di sisi timur dapat menjadi aksen.",
+      "buildingSources": [13, 14],
+      "iconicPlace": {
+        "name": "Gunung Papandayan",
+        "alt": "Ilustrasi Gunung Papandayan di Garut",
+        "alternatives": ["Situ Cangkuang"]
+      },
+      "routeNote": "Garut dikenal dengan Gunung Papandayan, gunung berkawah dengan udara sejuk dan jalur pendakian yang populer.",
+      "themeLine": "Seperti mendaki Papandayan, mengenal diri dilakukan selangkah demi selangkah.",
+      "provisional": true
+    },
+    {
+      "station": 2,
+      "city": "Bandung",
+      "stationName": "Stasiun Bandung",
+      "theme": "Mengelola diri, emosi, tekanan",
+      "ticketName": "Kelola Diri",
+      "environment": "Peron Stasiun Bandung, kampus, kota kerja; biru muda dan kuning",
+      "buildingReference": "Bangunan Stasiun Bandung; satu sisi pintu masuk dipilih sebagai acuan dan dipakai secara konsisten.",
+      "buildingSources": [],
+      "iconicPlace": {
+        "name": "Gedung Sate",
+        "alt": "Ilustrasi Gedung Sate di Bandung",
+        "alternatives": ["Gedung Merdeka"]
+      },
+      "routeNote": "Bandung punya Gedung Sate, bangunan bersejarah yang kini menjadi kantor Gubernur Jawa Barat.",
+      "themeLine": "Di kota kampus dan kota kerja ini, kita belajar mengelola diri dan tekanan.",
+      "provisional": true
+    },
+    {
+      "station": 3,
+      "city": "Cianjur",
+      "stationName": "Stasiun Cianjur",
+      "theme": "Persiapan sehat dan setara",
+      "ticketName": "Siap Bersama",
+      "environment": "Peron Stasiun Cianjur, puskesmas, ruang konseling, rumah; putih dan koral",
+      "buildingReference": "Bangunan Stasiun Cianjur, diresmikan 10 Mei 1883 dan ditetapkan sebagai cagar budaya.",
+      "buildingSources": [15],
+      "iconicPlace": {
+        "name": "Curug Citambur",
+        "alt": "Ilustrasi Curug Citambur di Cianjur",
+        "alternatives": ["Situs Gunung Padang", "kebun teh"]
+      },
+      "routeNote": "Cianjur menyimpan Curug Citambur, air terjun tinggi di Cianjur selatan yang dikelilingi perbukitan hijau.",
+      "themeLine": "Di sini kita menyiapkan bekal sehat untuk hidup bersama.",
+      "provisional": true
+    },
+    {
+      "station": 4,
+      "city": "Sukabumi",
+      "stationName": "Stasiun Sukabumi",
+      "theme": "Menyaring informasi",
+      "ticketName": "Bijak Digital",
+      "environment": "Peron Stasiun Sukabumi dengan papan unggahan digital; biru dan pink",
+      "buildingReference": "Bangunan Stasiun Sukabumi, beroperasi sejak 1882.",
+      "buildingSources": [16],
+      "iconicPlace": {
+        "name": "Geopark Ciletuh-Palabuhanratu",
+        "alt": "Ilustrasi tebing dan pantai Geopark Ciletuh-Palabuhanratu di Sukabumi",
+        "alternatives": ["Jembatan gantung Situ Gunung"]
+      },
+      "routeNote": "Sukabumi memiliki Geopark Ciletuh-Palabuhanratu, taman bumi yang diakui UNESCO dengan tebing, sawah, dan air terjun.",
+      "routeNoteSources": [17],
+      "themeLine": "Seperti membaca lapisan bumi di Ciletuh, kita belajar membaca informasi dengan teliti.",
+      "provisional": true
+    }
+  ],
+  "harapan": {
+    "name": "Stasiun Harapan",
+    "displayName": "Stasiun Harapan — Premarital Readiness",
+    "fictional": true,
+    "description": "Stasiun fiktif di ujung jalur setelah Stasiun Sukabumi, di puncak peta, bergaya stasiun lama Priangan, dengan matahari di depan stasiun dan bendera FINISH.",
+    "badgeName": "Lencana Pelajar MARAI",
+    "provisional": true
+  }
+}

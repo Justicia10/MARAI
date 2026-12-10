@@ -1,0 +1,114 @@
+/**
+ * Titik masuk konten: memuat dan memvalidasi semua file JSON dengan zod.
+ * Komponen dan logika mengambil konten dari sini, bukan langsung dari JSON.
+ */
+import s1Json from './stations/s1.json'
+import setAJson from './evaluation/set-a.json'
+import configJson from './config.json'
+import charactersJson from './characters.json'
+import helpContactsJson from './help-contacts.json'
+import uiTextJson from './ui-text.json'
+import referencesJson from './references.json'
+import libraryJson from './library.json'
+import placesJson from './places.json'
+import {
+  charactersSchema,
+  contentConfigSchema,
+  evaluationSetFileSchema,
+  helpContactsFileSchema,
+  libraryFileSchema,
+  placesFileSchema,
+  referencesFileSchema,
+  stationFileSchema,
+  uiTextSchema,
+  type Characters,
+  type EvaluationItem,
+  type Obstacle,
+} from './schema'
+
+export const stations = [stationFileSchema.parse(s1Json)]
+export const evaluationSetA = evaluationSetFileSchema.parse(setAJson)
+export const contentConfig = contentConfigSchema.parse(configJson)
+export const characters = charactersSchema.parse(charactersJson)
+export const helpContacts = helpContactsFileSchema.parse(helpContactsJson).contacts
+export const uiText = uiTextSchema.parse(uiTextJson)
+export const references = referencesFileSchema.parse(referencesJson).references
+export const library = libraryFileSchema.parse(libraryJson)
+export const places = placesFileSchema.parse(placesJson)
+
+export type Variant = 'utama' | 'ringan'
+
+/** Konten yang dimainkan untuk satu varian rintangan (spesifikasi butir 2). */
+export interface PlayableObstacle {
+  id: string
+  variant: Variant
+  title: string
+  case: string
+  question: string
+  options: Obstacle['options']
+  answerKey: string
+  reasons: Obstacle['reasons']
+  reasonKey: string
+  explanation: string
+  /** Solusi varian ringan bila ada; selain itu solusi rintangan. */
+  solution: string
+  /** Dipakai bersama kedua varian. */
+  values: string[]
+  halteCard: Obstacle['halteCard']
+  sources: number[]
+}
+
+export function getPlayableObstacle(obstacle: Obstacle, variant: Variant): PlayableObstacle {
+  const shared = {
+    id: obstacle.id,
+    values: obstacle.values,
+    halteCard: obstacle.halteCard,
+    sources: obstacle.sources,
+  }
+  if (variant === 'ringan') {
+    const v = obstacle.lightVariant
+    if (!v) throw new Error(`Rintangan ${obstacle.id} tidak punya varian ringan`)
+    return {
+      ...shared,
+      variant,
+      title: v.title,
+      case: v.case,
+      question: v.question,
+      options: v.options,
+      answerKey: v.answerKey,
+      reasons: v.reasons,
+      reasonKey: v.reasonKey,
+      explanation: v.explanation,
+      solution: v.solution ?? obstacle.solution,
+    }
+  }
+  return {
+    ...shared,
+    variant,
+    title: obstacle.title,
+    case: obstacle.case,
+    question: obstacle.question,
+    options: obstacle.options,
+    answerKey: obstacle.answerKey,
+    reasons: obstacle.reasons,
+    reasonKey: obstacle.reasonKey,
+    explanation: obstacle.explanation,
+    solution: obstacle.solution,
+  }
+}
+
+/** Butir Cek Awal yang dipakai, sesuai urutan di config.json (spesifikasi butir 1). */
+export function selectEvaluationItems(items: readonly EvaluationItem[], ids: readonly string[]): EvaluationItem[] {
+  return ids.map((id) => {
+    const item = items.find((i) => i.id === id)
+    if (!item) throw new Error(`Butir evaluasi ${id} tidak ditemukan`)
+    return item
+  })
+}
+
+export const cekAwalItems = selectEvaluationItems(evaluationSetA.items, contentConfig.cekAwalItems)
+
+/** Mengganti token {namaP}/{namaL} dengan nama karakter. */
+export function fillCharacterNames(text: string, names: Characters = characters): string {
+  return text.replace(/\{(namaP|namaL)\}/g, (_, key: 'namaP' | 'namaL') => names[key])
+}
