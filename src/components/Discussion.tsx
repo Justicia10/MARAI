@@ -62,7 +62,7 @@ export function Discussion({ item }: { item: PlayableObstacle }) {
         </Link>
       )}
 
-      <SupportActivity activity={item.activity} description={item.supportActivity} />
+      <SupportActivity activities={item.activities} description={item.supportActivity} />
 
       <details className="rounded-2xl bg-sky p-4">
         <summary className="min-h-11 cursor-pointer content-center font-extrabold">{t('obstacle.otherOptions')}</summary>

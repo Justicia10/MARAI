@@ -34,7 +34,7 @@ function Bantuan() {
                   return (
                     <a key={ch.value} href={`tel:${ch.value}`} className={buttonClass('secondary')}>
                       <Phone aria-hidden className="size-4" />
-                      {t('help.call', { nomor: ch.value })}
+                      {t('help.call', { nomor: ch.label ?? ch.value })}
                     </a>
                   )
                 if (ch.type === 'whatsapp')

@@ -4,11 +4,26 @@
   "city": "Garut",
   "setting": "Peron Stasiun Garut, pagi hari, dengan Gunung Papandayan terlihat di kejauhan.",
   "dialogue": [
-    { "speaker": "namaP", "text": "Akhirnya sampai di Garut! Lihat, Papandayan kelihatan jelas dari sini." },
-    { "speaker": "namaL", "text": "Iya. Tapi jujur, aku masih bingung mau ke mana setelah lulus." },
-    { "speaker": "namaP", "text": "Aku juga kadang ragu. Kata guruku, ragu itu bagian dari proses mengenal diri." },
-    { "speaker": "namaL", "text": "Mungkin seperti mendaki, ya. Pelan-pelan, satu langkah dulu." },
-    { "speaker": "namaP", "text": "Yuk, kita coba bareng. Kamu juga ikut bantu kami memilih, ya!" }
+    {
+      "speaker": "namaP",
+      "text": "Akhirnya sampai di Garut! Lihat, Papandayan kelihatan jelas dari sini."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Iya. Tapi jujur, aku masih bingung mau ke mana setelah lulus."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Aku juga kadang ragu. Kata guruku, ragu itu bagian dari proses mengenal diri."
+    },
+    {
+      "speaker": "namaL",
+      "text": "Mungkin seperti mendaki, ya. Pelan-pelan, satu langkah dulu."
+    },
+    {
+      "speaker": "namaP",
+      "text": "Yuk, kita coba bareng. Kamu juga ikut bantu kami memilih, ya!"
+    }
   ],
   "learningGoal": "Di Stasiun Garut, kamu berlatih mengenali dirimu, menjaga batas pribadi, dan berani meminta bantuan.",
   "openingMaterial": [
@@ -22,7 +37,9 @@
       "title": "Persimpangan masa depan",
       "version": 2,
       "format": "multiple-choice",
-      "domains": ["mental-emosional"],
+      "domains": [
+        "mental-emosional"
+      ],
       "case": "Seorang siswa berusia 18 tahun ingin kuliah kesehatan. Keluarga mengarahkannya langsung bekerja; teman menyarankan menikah agar tidak perlu memikirkan karier. Ia cemas, merasa tidak mampu, dan belum memahami kebutuhan kesehatannya.",
       "question": "Langkah pertama yang paling membantu menentukan arah adalah …",
       "options": [
@@ -39,7 +56,7 @@
         {
           "id": "C",
           "text": "Memetakan minat, kemampuan, dan kebutuhannya, lalu membahas pilihan dengan orang tepercaya.",
-          "feedback": "Tepat. Mengenal diri dan berdiskusi dengan orang tepercaya membuat arahmu lebih jelas."
+          "feedback": "Mengenal diri dan berdiskusi dengan orang tepercaya membuat arahmu lebih jelas."
         },
         {
           "id": "D",
@@ -59,7 +76,7 @@
         {
           "id": "2",
           "text": "Keputusan yang baik sesuai nilai, kemampuan, dan informasi tentang kondisi diri.",
-          "feedback": "Tepat. Keputusan yang baik berangkat dari nilai, kemampuan, dan informasi tentang dirimu."
+          "feedback": "Keputusan yang baik berangkat dari nilai, kemampuan, dan informasi tentang dirimu."
         },
         {
           "id": "3",
@@ -70,7 +87,10 @@
       "reasonKey": "2",
       "supportActivity": "Pilih tiga kartu untuk jurnal: “nilai yang penting”, “hal yang ingin dipelajari”, “dukungan yang tersedia”. Tidak dinilai sebagai benar–salah; berfungsi untuk refleksi.",
       "solution": "Tulis satu tujuan kecil minggu ini; cari informasi pendidikan/kerja; jadwalkan diskusi dengan konselor atau keluarga yang mendukung; catat pertanyaan kesehatan untuk tenaga kesehatan.",
-      "values": ["musyawarah", "tanggung jawab"],
+      "values": [
+        "musyawarah",
+        "tanggung jawab"
+      ],
       "halteCard": {
         "title": "Mengenal arah diri",
         "points": [
@@ -78,17 +98,44 @@
           "Masukan orang lain penting, tetapi suaramu sendiri juga perlu ada.",
           "Musyawarah dengan orang tepercaya membantu melihat pilihan dengan lebih jernih."
         ],
-        "prompt": "Coba baca lagi kasusnya: langkah mana yang menggabungkan mengenal diri dan berdiskusi?"
+        "prompt": "Coba baca lagi kasusnya: apa yang perlu kamu ketahui sebelum menentukan arah?"
       },
-      "sources": [5, 6],
-      "reviewedAt": null
+      "sources": [
+        5,
+        6
+      ],
+      "reviewedAt": null,
+      "activity": {
+        "type": "journal",
+        "prompt": "Buka ketiga kartu jurnal satu per satu, lalu jawab dalam hati atau di buku catatanmu sendiri. Jawabanmu tidak ditulis atau disimpan di sini.",
+        "cards": [
+          {
+            "id": "nilai",
+            "title": "Nilai yang penting",
+            "question": "Nilai apa yang ingin kamu pegang saat menentukan arah, misalnya jujur, mandiri, atau peduli keluarga? Mengapa nilai itu penting bagimu?"
+          },
+          {
+            "id": "belajar",
+            "title": "Hal yang ingin dipelajari",
+            "question": "Pengetahuan atau keterampilan apa yang ingin kamu pelajari dalam satu tahun ke depan? Apa langkah kecil pertamanya?"
+          },
+          {
+            "id": "dukungan",
+            "title": "Dukungan yang tersedia",
+            "question": "Siapa yang bisa kamu ajak berdiskusi tentang rencanamu, misalnya keluarga, guru BK, dosen wali, atau konselor? Kapan kamu bisa menghubunginya?"
+          }
+        ]
+      }
     },
     {
       "id": "S1-R2",
       "title": "Batas yang perlu dihormati",
       "version": 2,
       "format": "multiple-choice",
-      "domains": ["fisik-kesehatan-reproduksi", "mental-emosional"],
+      "domains": [
+        "fisik-kesehatan-reproduksi",
+        "mental-emosional"
+      ],
       "topicWarning": "Rintangan berikutnya membahas tekanan teman, alkohol, dan permintaan foto pribadi. Kamu bisa memilih versi kasus yang lebih ringan dengan pelajaran yang sama. Tiket dan bintangmu tidak terpengaruh.",
       "case": "Teman mengajak datang ke pesta dan mencoba alkohol. Seseorang yang dekat dengannya meminta foto intim sebagai bukti cinta. Ia takut dikucilkan jika menolak.",
       "question": "Respons paling aman dan menghormati diri adalah …",
@@ -96,7 +143,7 @@
         {
           "id": "A",
           "text": "Menolak dengan jelas, menjaga privasi, mencari teman pendukung, dan pulang bila tak aman.",
-          "feedback": "Tepat. Kamu menjaga batas, privasi, dan keselamatanmu sekaligus."
+          "feedback": "Kamu menjaga batas, privasi, dan keselamatanmu sekaligus."
         },
         {
           "id": "B",
@@ -121,7 +168,7 @@
         {
           "id": "1",
           "text": "Persetujuan harus selalu bebas dari tekanan, dan setiap batas pribadi berhak dihormati.",
-          "feedback": "Tepat. Persetujuan hanya bermakna bila bebas dari tekanan."
+          "feedback": "Persetujuan hanya bermakna bila bebas dari tekanan."
         },
         {
           "id": "2",
@@ -136,7 +183,11 @@
       ],
       "reasonKey": "1",
       "solution": "Latihan kalimat “Saya tidak nyaman dan tidak bersedia”; siapkan cara pulang aman; hubungi orang tepercaya. Jika terjadi paparan seksual berisiko atau kekerasan, segera mencari layanan kesehatan untuk penilaian infeksi, risiko kehamilan bila relevan, dan dukungan, tanpa menyalahkan korban.",
-      "values": ["menghormati", "amanah", "menjaga diri"],
+      "values": [
+        "menghormati",
+        "amanah",
+        "menjaga diri"
+      ],
       "halteCard": {
         "title": "Batas pribadi",
         "points": [
@@ -144,7 +195,7 @@
           "Menjaga satu batas tetapi melepas batas lain karena tekanan belum menyelesaikan masalah.",
           "Teman pendukung dan rencana pulang yang aman membantu saat situasi menekan."
         ],
-        "prompt": "Coba baca lagi: pilihan mana yang menjaga semua batasmu?"
+        "prompt": "Coba baca lagi: batas apa saja yang muncul dalam kasus ini?"
       },
       "lightVariant": {
         "variant": "ringan",
@@ -155,7 +206,7 @@
           {
             "id": "A",
             "text": "Menolak dengan jelas, menjaga privasi akunnya, dan mencari teman yang mendukungnya.",
-            "feedback": "Tepat. Kamu menjaga dua batas sekaligus dan tetap mencari dukungan."
+            "feedback": "Kamu menjaga dua batas sekaligus dan tetap mencari dukungan."
           },
           {
             "id": "B",
@@ -180,7 +231,7 @@
           {
             "id": "1",
             "text": "Persetujuan harus selalu bebas dari tekanan, dan setiap batas pribadi berhak dihormati.",
-            "feedback": "Tepat. Rasa sayang dan pertemanan tidak memberi hak untuk memaksa."
+            "feedback": "Rasa sayang dan pertemanan tidak memberi hak untuk memaksa."
           },
           {
             "id": "2",
@@ -196,7 +247,9 @@
         "reasonKey": "1",
         "solution": "Latih kalimat “Aku tidak nyaman dan tidak bersedia”; tawarkan cara lain untuk menunjukkan kepercayaan, misalnya terbuka tentang perasaan; cari teman atau orang dewasa tepercaya yang mendukung."
       },
-      "sources": [1],
+      "sources": [
+        1
+      ],
       "reviewedAt": null
     },
     {
@@ -204,7 +257,10 @@
       "title": "Tidak harus sempurna",
       "version": 2,
       "format": "true-false",
-      "domains": ["mental-emosional", "fisik-kesehatan-reproduksi"],
+      "domains": [
+        "mental-emosional",
+        "fisik-kesehatan-reproduksi"
+      ],
       "case": "Nilai ujian menurun. Seorang remaja merasa tidak berguna, menarik diri, tidur berantakan, dan takut mencari informasi kesehatan reproduksi karena khawatir dihakimi.",
       "question": "“Ia sebaiknya menyembunyikan semua kesulitan dan menunggu sampai benar-benar mampu mengatasinya sendiri sebelum meminta bantuan.”",
       "options": [
@@ -216,7 +272,7 @@
         {
           "id": "B",
           "text": "Salah, ia dapat mulai dari langkah kecil dan mencari bantuan tepercaya sekarang.",
-          "feedback": "Tepat. Langkah kecil dan bantuan sejak awal lebih aman daripada memendam sendiri."
+          "feedback": "Langkah kecil dan bantuan sejak awal lebih aman daripada memendam sendiri."
         }
       ],
       "answerKey": "B",
@@ -235,12 +291,15 @@
         {
           "id": "3",
           "text": "Dukungan dan informasi tepercaya membantu mengambil keputusan yang sehat.",
-          "feedback": "Tepat. Dukungan dan informasi tepercaya membantu keputusan yang sehat."
+          "feedback": "Dukungan dan informasi tepercaya membantu keputusan yang sehat."
         }
       ],
       "reasonKey": "3",
       "solution": "Perbaiki rutinitas tidur secara bertahap, pilih satu tugas kecil, berbicara dengan orang tepercaya, dan gunakan layanan kesehatan untuk pertanyaan reproduksi. Bila kesedihan menetap, mengganggu fungsi, atau muncul pikiran menyakiti diri, cari bantuan profesional; bila ada bahaya segera, cari pertolongan darurat dan jangan sendirian.",
-      "values": ["kasih sayang", "tanggung jawab terhadap diri"],
+      "values": [
+        "kasih sayang",
+        "tanggung jawab terhadap diri"
+      ],
       "halteCard": {
         "title": "Tidak harus sempurna",
         "points": [
@@ -250,7 +309,10 @@
         ],
         "prompt": "Coba baca lagi: apakah menunggu sampai “mampu sendiri” membantu atau menunda pertolongan?"
       },
-      "sources": [7, 1],
+      "sources": [
+        7,
+        1
+      ],
       "reviewedAt": null
     }
   ]

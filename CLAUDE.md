@@ -16,7 +16,7 @@ Game edukasi kesiapan pranikah berbentuk perjalanan kereta di Jawa Barat (Garut 
 | Pedoman penulisan soal | Lampiran B |
 
 ## Tahap saat ini
-**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal, Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (Set B), hasil per ranah, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, PWA luring, dan halaman privasi. Banyak teks Stasiun 2–4 dan Set B masih **draf** dan ilustrasi Stasiun 2–4/Harapan/gempa masih **sementara**; keputusan yang menunggu Raisa ada di `uji/pertanyaan-untuk-raisa.md`. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
+**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal, Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (Set B), hasil per ranah, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, PWA luring, dan halaman privasi. Keputusan konten yang diambil tanpa menunggu pemilik konsep, beserta hal yang masih terbuka, dicatat di `uji/pertanyaan-untuk-raisa.md`. Ilustrasi disusun oleh `scripts/ilustrasi/gen.py`. Isi belum ditelaah ahli (`reviewedAt: null`); jangan mengisi `reviewedAt` tanpa penelaah sungguhan. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
 
 ## Stack dan perintah
 - Vite + React + TypeScript (strict), TanStack Router, Tailwind CSS, shadcn/ui
@@ -68,6 +68,7 @@ src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristi
 public/                manifest PWA, ikon, sw.js (daftar precache diisi saat build oleh vite.config.ts)
 src/components/        UI; komponen tidak boleh mengandung teks soal
 scripts/check-soal.ts  pemeriksa bank soal
+scripts/ilustrasi/gen.py  generator ilustrasi SVG (python3; menulis ke src/assets/ilustrasi/)
 ```
 Logika game di `src/game/` harus berupa fungsi murni dan dapat dites tanpa UI. Komponen hanya membaca state dan memanggil fungsi tersebut.
 

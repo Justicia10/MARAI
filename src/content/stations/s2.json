@@ -63,7 +63,7 @@
         {
           "id": "D",
           "text": "Menimbang beban kerja, kebutuhan, dan prioritas, lalu bernegosiasi atau mencari opsi lain.",
-          "feedback": "Tepat. Keputusanmu berangkat dari kondisi dan prioritas nyata, bukan dari rasa tertinggal."
+          "feedback": "Keputusanmu berangkat dari kondisi dan prioritas nyata, bukan dari rasa tertinggal."
         }
       ],
       "answerKey": "D",
@@ -77,7 +77,7 @@
         {
           "id": "2",
           "text": "Prioritas disusun dari kebutuhan, kapasitas, dan risiko yang nyata dihadapi.",
-          "feedback": "Tepat. Prioritas yang sehat berangkat dari kebutuhan, kapasitas, dan risiko nyata."
+          "feedback": "Prioritas yang sehat berangkat dari kebutuhan, kapasitas, dan risiko nyata."
         },
         {
           "id": "3",
@@ -98,7 +98,7 @@
           "Keputusan kerja perlu menimbang beban, kesehatan, dan komitmen yang sedang berjalan.",
           "Rasa malu dan cemas perlu dikenali, tetapi tidak harus menentukan pilihan."
         ],
-        "prompt": "Coba baca lagi: pilihan mana yang menimbang kondisi nyata, bukan rasa tertinggal?"
+        "prompt": "Coba baca lagi: apa yang sebenarnya mendorong keputusan dalam kasus ini?"
       },
       "sources": [
         5,
@@ -125,7 +125,7 @@
         {
           "id": "B",
           "text": "Mengakui emosinya, meminta jeda dengan waktu kembali, lalu menyampaikan kebutuhan.",
-          "feedback": "Tepat. Jeda yang disepakati memberi ruang tenang tanpa menghentikan dialog."
+          "feedback": "Jeda yang disepakati memberi ruang tenang tanpa menghentikan dialog."
         },
         {
           "id": "C",
@@ -145,7 +145,7 @@
         {
           "id": "1",
           "text": "Emosi perlu dikenali lebih dulu sebelum memilih cara merespons pasangan.",
-          "feedback": "Tepat. Mengenali emosi lebih dulu membantu memilih respons yang tidak melukai."
+          "feedback": "Mengenali emosi lebih dulu membantu memilih respons yang tidak melukai."
         },
         {
           "id": "2",
@@ -172,7 +172,7 @@
           "Diam untuk menghukum berbeda dengan jeda yang disepakati bersama.",
           "Pembicaraan yang dilanjutkan saat tenang memberi ruang bagi kedua pihak untuk didengar."
         ],
-        "prompt": "Coba baca lagi: respons mana yang meredakan emosi tanpa memutus dialog?"
+        "prompt": "Coba baca lagi: apa yang terjadi bila pesan dikirim saat emosi memuncak?"
       },
       "sources": [
         7
@@ -195,7 +195,7 @@
             "text": "Kembali berdialog"
           }
         ],
-        "correctFeedback": "Tepat. Emosi dikenali dulu, lalu jeda yang disepakati, lalu pembicaraan berlanjut saat lebih tenang.",
+        "correctFeedback": "Emosi dikenali dulu, lalu jeda yang disepakati, lalu pembicaraan berlanjut saat lebih tenang.",
         "retryFeedback": "Belum urut. Coba pikirkan: apa yang perlu disadari sebelum memilih jeda, dan kapan dialog dilanjutkan?"
       }
     },
@@ -214,7 +214,7 @@
         {
           "id": "A",
           "text": "Menyampaikan kebutuhan persiapan dengan hormat dan mengajak calon pasangan menyusun rencana.",
-          "feedback": "Tepat. Kamu menghormati keluarga sambil tetap menyiapkan rencana bersama calon pasangan."
+          "feedback": "Kamu menghormati keluarga sambil tetap menyiapkan rencana bersama calon pasangan."
         },
         {
           "id": "B",
@@ -249,7 +249,7 @@
         {
           "id": "3",
           "text": "Musyawarah menjaga hubungan sekaligus memperjelas kebutuhan dan batas setiap pihak.",
-          "feedback": "Tepat. Musyawarah menjaga hubungan sambil memperjelas kebutuhan setiap pihak."
+          "feedback": "Musyawarah menjaga hubungan sambil memperjelas kebutuhan setiap pihak."
         }
       ],
       "reasonKey": "3",
@@ -265,7 +265,7 @@
           "Kesiapan menikah mencakup kesehatan, emosi, ekonomi, relasi, dan tanggung jawab, bukan satu tenggat.",
           "Rencana bersama memberi suara kepada kedua calon pasangan."
         ],
-        "prompt": "Coba baca lagi: langkah mana yang menghormati keluarga dan melibatkan calon pasangan?"
+        "prompt": "Coba baca lagi: siapa saja yang terdampak oleh keputusan ini?"
       },
       "sources": [
         5

@@ -22,7 +22,7 @@
   "topic.warning.light": "Pilih versi ringan",
   "answer.tried": "Sudah dicoba",
   "help.button": "Bantuan",
-  "prototype.banner": "Prototipe untuk ditinjau. Isi kasus belum ditelaah ahli.",
+  "prototype.banner": "Prototipe. Isi disusun dari sumber resmi dan belum ditelaah ahli.",
   "nav.skip": "Langsung ke isi",
   "nav.home": "MARAI, kembali ke awal",
   "nav.pause": "Jeda",
@@ -118,7 +118,7 @@
   "library.opening": "Materi pembuka",
   "library.halte": "Kartu Halte Jeda",
   "library.verses": "Rujukan ayat",
-  "library.versesNote": "Terjemahan ayat akan ditampilkan setelah dipilih bersama penasihat nilai Islami.",
+  "library.versesNote": "Terjemahan dikutip dari Qur’an Kemenag, Kementerian Agama RI. Baca juga ayat sebelum dan sesudahnya serta tafsirnya untuk memahami konteks.",
   "library.references": "Daftar rujukan",
   "map.harapanEnter": "Masuk Stasiun Harapan",
   "map.harapanOpen": "Empat tiket terkumpul. Stasiun Harapan terbuka.",
@@ -194,7 +194,7 @@
   "library.materialCards": "Kartu materi tambahan",
   "privacy.link": "Privasi",
   "privacy.title": "Privasi",
-  "privacy.draft": "Draf untuk prototipe. Perlu ditinjau sebelum rilis.",
+  "privacy.draft": "Terakhir diperbarui 10 Desember 2026.",
   "privacy.stored.title": "Yang disimpan, hanya di perangkat ini",
   "privacy.stored.body": "Kemajuan perjalanan: jawaban Cek Awal dan Cek Akhir, catatan poin, bintang, tiket, posisi di peta, dan lencana. Data ini disimpan di penyimpanan browser perangkatmu agar kamu bisa melanjutkan perjalanan.",
   "privacy.notStored.title": "Yang tidak disimpan",
@@ -204,5 +204,7 @@
   "privacy.delete.title": "Cara menghapus",
   "privacy.delete.body": "Pilih “Mulai perjalanan baru” di halaman awal untuk menghapus kemajuan, atau hapus data situs ini di pengaturan browser untuk menghapus semuanya.",
   "privacy.links.title": "Tautan ke luar",
-  "privacy.links.body": "Rujukan di Pustaka dan kontak di halaman Bantuan dapat membuka situs atau layanan lain. Kebijakan privasi situs tersebut berlaku saat kamu membukanya."
+  "privacy.links.body": "Rujukan di Pustaka dan kontak di halaman Bantuan dapat membuka situs atau layanan lain. Kebijakan privasi situs tersebut berlaku saat kamu membukanya.",
+  "activity.journalOpened": "{jumlah} dari {total} kartu sudah dibuka.",
+  "activity.discuss": "Bahan diskusi"
 }

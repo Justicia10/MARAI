@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { helpContacts, storyEvents } from '@/content'
+import { helpContacts, library, storyEvents } from '@/content'
 import { currentStoryEvent, departToNext } from '@/game/journey'
 import { STORAGE_KEY, parseStoredJourney } from '@/game/persistence'
 import { withStation1Done } from '@/game/__tests__/journeyFixtures'
@@ -103,18 +103,26 @@ describe('Latihan ulang (aturan 2 dan 7; spesifikasi butir 12)', () => {
 })
 
 describe('Pustaka dan Bantuan', () => {
-  it('Pustaka dapat dibuka tanpa perjalanan; ayat tanpa terjemahan', async () => {
+  it('Pustaka dapat dibuka tanpa perjalanan; ayat dengan terjemahan dan sumbernya', async () => {
     renderApp('/pustaka', memoryStorage())
     expect(await screen.findByRole('heading', { level: 1, name: t('library.title') })).toBeInTheDocument()
     expect(screen.getByText(findObstacle('S1-R1')!.obstacle.halteCard.title)).toBeInTheDocument()
     expect(screen.getByText(t('library.versesNote'))).toBeInTheDocument()
+    for (const v of library.verses) expect(screen.getByText(v.translation!)).toBeInTheDocument()
   })
 
   it('layanan perempuan dan anak menyebut layanan untuk laki-laki dewasa (spesifikasi butir 13)', async () => {
     renderApp('/bantuan', memoryStorage())
     await screen.findByRole('heading', { level: 1, name: t('help.title') })
     const names = helpContacts.filter((c) => c.audience === 'semua').map((c) => c.name)
-    const note = screen.getByText(/Laki-laki dewasa dapat menghubungi/)
-    for (const name of names) expect(note.textContent).toContain(name)
+    const notes = screen.getAllByText(/Laki-laki dewasa dapat menghubungi/)
+    expect(notes).toHaveLength(helpContacts.filter((c) => c.audience === 'perempuan-dan-anak').length)
+    for (const note of notes) for (const name of names) expect(note.textContent).toContain(name)
+  })
+
+  it('Healing119 ditampilkan dengan ekstensi 8 dan tautan telepon 119', async () => {
+    renderApp('/bantuan', memoryStorage())
+    const call = await screen.findByRole('link', { name: t('help.call', { nomor: '119 ekstensi 8' }) })
+    expect(call).toHaveAttribute('href', 'tel:119')
   })
 })
