@@ -15,6 +15,7 @@ import { Route as CekAkhirRouteImport } from './routes/cek-akhir'
 import { Route as CekAwalRouteImport } from './routes/cek-awal'
 import { Route as HarapanRouteImport } from './routes/harapan'
 import { Route as HasilRouteImport } from './routes/hasil'
+import { Route as PengaturanRouteImport } from './routes/pengaturan'
 import { Route as PeristiwaRouteImport } from './routes/peristiwa'
 import { Route as PetaRouteImport } from './routes/peta'
 import { Route as PrivasiRouteImport } from './routes/privasi'
@@ -52,6 +53,11 @@ const HarapanRoute = HarapanRouteImport.update({
 const HasilRoute = HasilRouteImport.update({
   id: '/hasil',
   path: '/hasil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanRoute = PengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PeristiwaRoute = PeristiwaRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/cek-awal': typeof CekAwalRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
+  '/pengaturan': typeof PengaturanRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/privasi': typeof PrivasiRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/cek-awal': typeof CekAwalRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
+  '/pengaturan': typeof PengaturanRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/privasi': typeof PrivasiRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/cek-awal': typeof CekAwalRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
+  '/pengaturan': typeof PengaturanRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/privasi': typeof PrivasiRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/cek-awal'
     | '/harapan'
     | '/hasil'
+    | '/pengaturan'
     | '/peristiwa'
     | '/peta'
     | '/privasi'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/cek-awal'
     | '/harapan'
     | '/hasil'
+    | '/pengaturan'
     | '/peristiwa'
     | '/peta'
     | '/privasi'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/cek-awal'
     | '/harapan'
     | '/hasil'
+    | '/pengaturan'
     | '/peristiwa'
     | '/peta'
     | '/privasi'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   CekAwalRoute: typeof CekAwalRoute
   HarapanRoute: typeof HarapanRoute
   HasilRoute: typeof HasilRoute
+  PengaturanRoute: typeof PengaturanRoute
   PeristiwaRoute: typeof PeristiwaRoute
   PetaRoute: typeof PetaRoute
   PrivasiRoute: typeof PrivasiRoute
@@ -254,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/hasil'
       fullPath: '/hasil'
       preLoaderRoute: typeof HasilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan': {
+      id: '/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof PengaturanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/peristiwa': {
@@ -322,6 +342,7 @@ const rootRouteChildren: RootRouteChildren = {
   CekAwalRoute: CekAwalRoute,
   HarapanRoute: HarapanRoute,
   HasilRoute: HasilRoute,
+  PengaturanRoute: PengaturanRoute,
   PeristiwaRoute: PeristiwaRoute,
   PetaRoute: PetaRoute,
   PrivasiRoute: PrivasiRoute,

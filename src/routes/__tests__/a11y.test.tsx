@@ -89,6 +89,7 @@ describe('Audit axe-core per layar', () => {
     ['Pustaka', '/pustaka', () => undefined],
     ['Bantuan', '/bantuan', () => undefined],
     ['Privasi', '/privasi', () => undefined],
+    ['Pengaturan', '/pengaturan', () => undefined],
     ['Halaman tidak ditemukan', '/tidak-ada', () => undefined],
   ]
 

@@ -5,6 +5,7 @@ import type { JourneyState } from '@/game/journey'
 import { STORAGE_KEY, serializeJourney } from '@/game/persistence'
 import type { KeyValueStorage } from '@/lib/storage'
 import { JourneyProvider } from '@/state/journey'
+import { SettingsProvider } from '@/state/settings'
 
 /** Penyimpanan di memori untuk test (tanpa localStorage asli). */
 export function memoryStorage(initial?: JourneyState): KeyValueStorage & { data: Map<string, string> } {
@@ -22,9 +23,11 @@ export function memoryStorage(initial?: JourneyState): KeyValueStorage & { data:
 export function renderApp(path: string, storage: KeyValueStorage) {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [path] }) })
   const utils = render(
-    <JourneyProvider storage={storage}>
-      <RouterProvider router={router} />
-    </JourneyProvider>,
+    <SettingsProvider storage={storage}>
+      <JourneyProvider storage={storage}>
+        <RouterProvider router={router} />
+      </JourneyProvider>
+    </SettingsProvider>,
   )
   return { ...utils, router }
 }

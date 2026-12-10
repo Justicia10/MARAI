@@ -196,7 +196,7 @@
   "privacy.title": "Privasi",
   "privacy.draft": "Terakhir diperbarui 10 Desember 2026.",
   "privacy.stored.title": "Yang disimpan, hanya di perangkat ini",
-  "privacy.stored.body": "Kemajuan perjalanan: jawaban Cek Awal dan Cek Akhir, catatan poin, bintang, tiket, posisi di peta, dan lencana. Data ini disimpan di penyimpanan browser perangkatmu agar kamu bisa melanjutkan perjalanan.",
+  "privacy.stored.body": "Kemajuan perjalanan: jawaban Cek Awal dan Cek Akhir, catatan poin, bintang, tiket, posisi di peta, dan lencana. Data ini disimpan di penyimpanan browser perangkatmu agar kamu bisa melanjutkan perjalanan. Pilihan di halaman Pengaturan (animasi nyala atau mati) juga disimpan di perangkat ini.",
   "privacy.notStored.title": "Yang tidak disimpan",
   "privacy.notStored.body": "Pilihan refleksi pribadi dan jawaban latihan ulang hanya ada selama halaman terbuka. MARAI tidak meminta nama, kontak, data kesehatan, pengalaman pribadi, pendapatan, atau identitas pasangan.",
   "privacy.noServer.title": "Tanpa akun dan tanpa server",
@@ -206,5 +206,18 @@
   "privacy.links.title": "Tautan ke luar",
   "privacy.links.body": "Rujukan di Pustaka dan kontak di halaman Bantuan dapat membuka situs atau layanan lain. Kebijakan privasi situs tersebut berlaku saat kamu membukanya.",
   "activity.journalOpened": "{jumlah} dari {total} kartu sudah dibuka.",
-  "activity.discuss": "Bahan diskusi"
+  "activity.discuss": "Bahan diskusi",
+  "settings.link": "Pengaturan",
+  "settings.title": "Pengaturan",
+  "settings.motion.title": "Gerak dan guncangan",
+  "settings.motion.body": "Mengatur animasi ringan, seperti guncangan saat peristiwa gempa dan kereta yang melambat di Halte Jeda. Tanpa animasi, setiap adegan tampil sebagai panel diam dengan isi yang sama.",
+  "settings.motion.device": "Ikuti pengaturan perangkat",
+  "settings.motion.on": "Nyalakan animasi",
+  "settings.motion.off": "Matikan animasi",
+  "settings.motion.nowOn": "Animasi sedang menyala.",
+  "settings.motion.nowOff": "Animasi sedang mati.",
+  "settings.motion.deviceReduced": "Perangkatmu meminta gerak dikurangi.",
+  "settings.sound.title": "Suara dan narasi",
+  "settings.sound.body": "MARAI tidak memutar suara apa pun. Semua narasi, termasuk pesan penutup dan peristiwa cerita, tampil sebagai teks yang bisa dibaca sesuai kecepatanmu atau dibacakan oleh pembaca layar.",
+  "settings.stored": "Pilihan ini disimpan di perangkatmu, terpisah dari kemajuan perjalanan, dan tidak dikirim ke mana pun."
 }

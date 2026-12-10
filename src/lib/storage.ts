@@ -1,10 +1,11 @@
 /**
- * Pembungkus localStorage untuk kemajuan perjalanan. Semua akses dibungkus try/catch:
+ * Pembungkus localStorage untuk kemajuan perjalanan dan pengaturan. Semua akses dibungkus try/catch:
  * penyimpanan bisa tidak tersedia (mode privat, kuota penuh, WebView tertentu).
  * Tidak ada data yang dikirim ke server.
  */
 import { NEW_JOURNEY_CONFIRMATION, type JourneyState } from '@/game/journey'
 import { STORAGE_KEY, parseStoredJourney, serializeJourney } from '@/game/persistence'
+import { DEFAULT_SETTINGS, SETTINGS_KEY, parseSettings, serializeSettings, type Settings } from '@/game/settings'
 
 /** Bagian Storage yang dipakai; memudahkan test tanpa localStorage asli. */
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -44,6 +45,26 @@ export function clearJourney(confirmation: string, storage: KeyValueStorage | nu
   if (!storage) return false
   try {
     storage.removeItem(STORAGE_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Pengaturan kenyamanan (gerak). Bukan data pribadi; kunci terpisah dari kemajuan. */
+export function loadSettings(storage: KeyValueStorage | null = defaultStorage()): Settings {
+  if (!storage) return DEFAULT_SETTINGS
+  try {
+    return parseSettings(storage.getItem(SETTINGS_KEY))
+  } catch {
+    return DEFAULT_SETTINGS
+  }
+}
+
+export function saveSettings(settings: Settings, storage: KeyValueStorage | null = defaultStorage()): boolean {
+  if (!storage) return false
+  try {
+    storage.setItem(SETTINGS_KEY, serializeSettings(settings))
     return true
   } catch {
     return false

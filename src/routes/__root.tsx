@@ -1,9 +1,10 @@
 import { Link, Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
-import { LifeBuoy, Pause } from 'lucide-react'
+import { LifeBuoy, Pause, Settings2 } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { t } from '@/lib/text'
 import { useJourney } from '@/state/journey'
+import { useSettings } from '@/state/settings'
 
 export const Route = createRootRoute({
   component: AppShell,
@@ -16,9 +17,10 @@ export const Route = createRootRoute({
  */
 function AppShell() {
   const { journey, storageOk } = useJourney()
+  const { motionOn } = useSettings()
   const path = useRouterState({ select: (s) => s.location.pathname })
   return (
-    <div className="min-h-dvh bg-paper font-sans text-ink">
+    <div className="min-h-dvh bg-paper font-sans text-ink" data-motion={motionOn ? 'on' : 'off'}>
       <a
         href="#isi"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
@@ -53,7 +55,11 @@ function AppShell() {
       <main id="isi" className="mx-auto max-w-2xl px-4 pt-6 pb-16">
         <Outlet />
       </main>
-      <footer className="mx-auto max-w-2xl px-4 pb-8">
+      <footer className="mx-auto flex max-w-2xl flex-wrap gap-x-6 px-4 pb-8">
+        <Link to="/pengaturan" className={buttonClass('quiet', 'px-0 text-sm')}>
+          <Settings2 aria-hidden className="size-4" />
+          {t('settings.link')}
+        </Link>
         <Link to="/privasi" className={buttonClass('quiet', 'px-0 text-sm')}>
           {t('privacy.link')}
         </Link>

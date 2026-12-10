@@ -15,9 +15,12 @@ export function HalteJeda({ card, onRetry, onSkip }: { card: HalteCard; onRetry:
         </span>
         <PageHeading className="text-2xl font-extrabold">{t('halte.title')}</PageHeading>
       </div>
-      <Illustration slot="a9-halte" className="w-full rounded-2xl" />
+      {/* Storyboard (Bagian 8): kereta melambat dan berhenti → kartu materi. Tanpa animasi: satu panel statis. */}
+      <div className="overflow-hidden rounded-2xl">
+        <Illustration slot="a9-halte" className="motion-arrive w-full rounded-2xl" />
+      </div>
       <p>{t('halte.message')}</p>
-      <section aria-labelledby="halte-card" className="rounded-2xl bg-paper p-4">
+      <section aria-labelledby="halte-card" className="motion-appear rounded-2xl bg-paper p-4">
         <h2 id="halte-card" className="font-extrabold">
           {card.title}
         </h2>
