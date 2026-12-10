@@ -2,6 +2,7 @@ import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-ro
 import { Sun } from 'lucide-react'
 import { useState } from 'react'
 import { Illustration } from '@/components/Illustration'
+import { Narrate } from '@/components/Narrate'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { evaluationItemIds, places } from '@/content'
@@ -51,6 +52,7 @@ function Harapan() {
           {t('harapan.progress', { nomor: part + 1, total: CLOSING.length })}
         </p>
         <blockquote className="text-lg">{t(CLOSING[part]!)}</blockquote>
+        <Narrate text={t(CLOSING[part]!)} />
       </figure>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

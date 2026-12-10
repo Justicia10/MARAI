@@ -38,7 +38,7 @@ describe('Pengaturan gerak', () => {
     await user.click(screen.getByRole('radio', { name: t('settings.motion.off') }))
     expect(shell(container).getAttribute('data-motion')).toBe('off')
     expect(screen.getByRole('status')).toHaveTextContent(t('settings.motion.nowOff'))
-    expect(storage.data.get(SETTINGS_KEY)).toBe('{"motion":"mati"}')
+    expect(storage.data.get(SETTINGS_KEY)).toBe('{"motion":"mati","narration":"normal"}')
     expect(storage.data.get(STORAGE_KEY)).toBe(before)
   })
 
