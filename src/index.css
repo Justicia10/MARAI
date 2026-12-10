@@ -17,6 +17,8 @@
   --color-sky: #dff0fb;
   --color-sky-deep: #b9dcf3;
   --color-butter: #fdf1c7;
+  --color-butter-deep: #efd98a;
+  --color-mist: #f5fafd;
   --color-coral: #f59e8b;
   --color-berry: #a8325e;
   --color-berry-dark: #87264b;
@@ -27,10 +29,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Kepala halaman menempel di atas; ruang ini menjaga isi yang di-scroll atau difokus tidak tertutup. */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-mist);
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -41,6 +45,51 @@ body {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/*
+ * Judul halaman menerima fokus lewat skrip saat halaman berganti (PageHeading) agar pembaca layar
+ * mengumumkannya. Judul bukan elemen interaktif, jadi bingkai fokusnya tidak ditampilkan;
+ * fokus papan ketik pada tombol, tautan, dan isian tetap terlihat.
+ */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+/*
+ * Gaya 2.5D kartun: benda yang dapat ditekan atau menjadi isi utama "timbul" dengan bayangan padat
+ * di bawahnya. Catatan dan pemberitahuan tetap datar, sehingga ketinggian juga menjadi penanda hierarki.
+ */
+@utility ledge-sky {
+  box-shadow: 0 4px 0 var(--color-sky-deep);
+}
+@utility ledge-blush {
+  box-shadow: 0 4px 0 var(--color-blush-deep);
+}
+@utility ledge-berry {
+  box-shadow: 0 4px 0 var(--color-berry);
+}
+@utility ledge-ink {
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+@utility ledge-butter {
+  box-shadow: 0 4px 0 var(--color-butter-deep);
+}
+
+/* Rel di bawah kepala halaman: dua batang rel dan bantalan, motif perjalanan kereta MARAI. */
+.track {
+  height: 10px;
+  background-image:
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)),
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)),
+    repeating-linear-gradient(to right, var(--color-coral) 0 6px, transparent 6px 16px);
+  background-size: 100% 2px, 100% 2px, 100% 100%;
+  background-position: 0 1px, 0 7px, 0 0;
+  background-repeat: no-repeat;
 }
 
 /* Rel kereta di peta: bantalan rel sebagai garis putus-putus vertikal. */
@@ -54,8 +103,8 @@ body {
 
 /* Tepi karcis berlubang pada tiket. */
 .ticket-edge {
-  background-image: radial-gradient(circle at 0 50%, var(--color-paper) 7px, transparent 7.5px),
-    radial-gradient(circle at 100% 50%, var(--color-paper) 7px, transparent 7.5px);
+  background-image: radial-gradient(circle at 0 50%, var(--color-mist) 7px, transparent 7.5px),
+    radial-gradient(circle at 100% 50%, var(--color-mist) 7px, transparent 7.5px);
 }
 
 /*

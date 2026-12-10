@@ -24,7 +24,7 @@ function Bantuan() {
       <p>{t('help.intro')}</p>
       <ul className="space-y-4">
         {helpContacts.map((c) => (
-          <li key={c.name} className="space-y-2 rounded-2xl border-2 border-sky-deep p-4">
+          <li key={c.name} className="space-y-2 rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-4">
             <h2 className="text-lg font-extrabold">{c.name}</h2>
             <p>{c.scope}</p>
             {c.audience === 'perempuan-dan-anak' && <p className="text-sm">{t('help.womenChildren', { layanan: forEveryone })}</p>}

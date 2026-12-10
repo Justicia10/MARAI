@@ -96,7 +96,7 @@ function JournalActivity({ activity }: { activity: Of<"journal"> }) {
           return (
             <li
               key={c.id}
-              className="rounded-2xl border-2 border-sky-deep bg-paper p-3"
+              className="rounded-2xl border-2 border-sky-deep bg-paper ledge-sky p-3"
             >
               <button
                 type="button"

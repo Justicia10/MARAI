@@ -15,7 +15,7 @@ export function Discussion({ item }: { item: PlayableObstacle }) {
   const keyReason = item.reasons.find((r) => r.id === item.reasonKey)!
   const sources = item.sources.map((n) => references.find((r) => r.ref === n)).filter((r) => r !== undefined)
   return (
-    <section aria-labelledby="pembahasan" className="space-y-5 rounded-3xl border-2 border-ink p-5">
+    <section aria-labelledby="pembahasan" className="space-y-5 rounded-3xl border-2 border-ink bg-paper p-5 ledge-ink">
       <h2 id="pembahasan" className="text-xl font-extrabold">
         {t('obstacle.discussion')}
       </h2>

@@ -58,7 +58,7 @@ export function EvaluationCase({
       </div>
       {intro && <p className="rounded-2xl bg-sky p-4">{intro}</p>}
 
-      <p className="rounded-2xl border-2 border-blush-deep bg-blush p-4 text-lg">{item.case}</p>
+      <p className="rounded-2xl border-2 border-blush-deep bg-blush ledge-blush p-4 text-lg">{item.case}</p>
 
       <form
         className="space-y-6"

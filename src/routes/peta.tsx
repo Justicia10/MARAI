@@ -65,7 +65,7 @@ function Peta() {
       <div className="space-y-2">
         <PageHeading>{t('map.title')}</PageHeading>
         <p className="font-bold">{places.mapTitle}</p>
-        <p className="inline-flex items-center gap-1.5 font-bold">
+        <p className="flex items-center gap-1.5 font-bold">
           <Ticket aria-hidden className="size-4" />
           {t('map.tickets', { jumlah: earnedTickets(journey).length, total: STATION_NUMBERS.length })}
         </p>
@@ -119,7 +119,7 @@ function Peta() {
               <div
                 className={cn(
                   'relative rounded-3xl border-2 p-4',
-                  here ? 'border-berry bg-blush' : unlocked ? 'border-ink bg-paper' : 'border-sky-deep bg-paper text-ink-soft',
+                  here ? 'border-berry bg-blush ledge-berry' : unlocked ? 'border-ink bg-paper ledge-ink' : 'border-sky-deep bg-paper text-ink-soft',
                 )}
               >
                 <span
@@ -171,7 +171,7 @@ function Peta() {
           <div
             className={cn(
               'relative rounded-3xl border-2 p-4',
-              journey.position === 'harapan' ? 'border-berry bg-blush' : harapanOpen ? 'border-ink bg-paper' : 'border-sky-deep bg-paper text-ink-soft',
+              journey.position === 'harapan' ? 'border-berry bg-blush ledge-berry' : harapanOpen ? 'border-ink bg-paper ledge-ink' : 'border-sky-deep bg-paper text-ink-soft',
             )}
           >
             <span
