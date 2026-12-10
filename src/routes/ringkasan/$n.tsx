@@ -1,0 +1,86 @@
+import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
+import { BookOpen, Star, Ticket } from 'lucide-react'
+import { buttonClass } from '@/components/ui/button'
+import { PageHeading } from '@/components/ui/PageHeading'
+import { getStation } from '@/game/journey'
+import { stationSummary } from '@/game/summary'
+import { findObstacle, parseStationNumber, stationPlace } from '@/lib/stations'
+import { t } from '@/lib/text'
+import { useJourney } from '@/state/journey'
+
+export const Route = createFileRoute('/ringkasan/$n')({ component: Ringkasan })
+
+/** Ringkasan stasiun dan tiket (aturan 3 dan 10; Bagian 8). */
+function Ringkasan() {
+  const { n: raw } = Route.useParams()
+  const { journey } = useJourney()
+  const n = parseStationNumber(raw)
+  if (!journey) return <Navigate to="/" />
+  if (n === null) return <Navigate to="/peta" />
+  const station = getStation(journey, n)
+  if (!station) return <Navigate to="/peta" />
+  const summary = stationSummary(station)
+  if (!summary.ticket) {
+    return station.activeObstacleId ? (
+      <Navigate to="/rintangan/$id" params={{ id: station.activeObstacleId }} />
+    ) : (
+      <Navigate to="/peta" />
+    )
+  }
+  const place = stationPlace(n)
+
+  return (
+    <div className="space-y-6">
+      <PageHeading>{t('summary.title')}</PageHeading>
+
+      <div className="ticket-edge rounded-2xl bg-butter px-8 py-5">
+        <p className="flex items-center gap-2 text-sm font-bold">
+          <Ticket aria-hidden className="size-5" />
+          {place?.stationName}
+        </p>
+        <p className="mt-1 text-2xl font-extrabold">{t('ticket.s1')}</p>
+        <p className="mt-2">{t('ticket.earned')}</p>
+      </div>
+
+      <div className="space-y-1">
+        <p className="flex items-center gap-1" aria-label={t('summary.stars', { bintang: summary.stars, total: summary.totalObstacles })}>
+          {Array.from({ length: summary.totalObstacles }, (_, i) => (
+            <Star
+              key={i}
+              aria-hidden
+              className={i < summary.stars ? 'size-7 fill-coral stroke-ink' : 'size-7 stroke-ink-soft'}
+            />
+          ))}
+        </p>
+        <p className="font-bold">{t('summary.stars', { bintang: summary.stars, total: summary.totalObstacles })}</p>
+      </div>
+
+      <section className="space-y-2 rounded-2xl border-2 border-sky-deep p-4">
+        <p className="text-lg font-extrabold">{t('summary.points', { poin: summary.points, maks: summary.maxPoints })}</p>
+        <p className="text-sm text-ink-soft">{t('summary.note')}</p>
+      </section>
+
+      {summary.allClear ? (
+        <p className="rounded-2xl bg-sky p-4">{t('summary.allClear')}</p>
+      ) : (
+        <section className="space-y-3 rounded-2xl bg-blush p-4">
+          <p className="font-bold">{t('summary.reread', { daftarRintangan: summary.reread.join(', ') })}</p>
+          <ul className="space-y-2">
+            {summary.reread.map((id) => (
+              <li key={id}>
+                <Link to="/rintangan/$id" params={{ id }} className={buttonClass('quiet', 'justify-start px-0')}>
+                  <BookOpen aria-hidden className="size-4" />
+                  {t('summary.rereadLink', { rintangan: `${id}, ${findObstacle(id)?.obstacle.title ?? ''}` })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Link to="/peta" className={buttonClass('primary')}>
+        {t('summary.toMap')}
+      </Link>
+    </div>
+  )
+}

@@ -1,0 +1,147 @@
+import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useEffect, useRef } from 'react'
+import { Lock, MapPin, Ticket, TrainFront } from 'lucide-react'
+import { buttonClass } from '@/components/ui/button'
+import { PageHeading } from '@/components/ui/PageHeading'
+import { places } from '@/content'
+import { STATION_NUMBERS, type StationNumber } from '@/game/constants'
+import { enterStation, getStation, isCekAwalDone, isHarapanUnlocked, isStationUnlocked } from '@/game/journey'
+import { hasTicket } from '@/game/progress'
+import { stationContent, stationPlace } from '@/lib/stations'
+import { t } from '@/lib/text'
+import { cn } from '@/lib/utils'
+import { useJourney } from '@/state/journey'
+
+export const Route = createFileRoute('/peta')({ component: Peta })
+
+/**
+ * Peta vertikal (Bagian 6; CLAUDE.md › Visual): START di bawah, Stasiun Harapan di puncak.
+ * Urutan DOM mengikuti perjalanan (START dulu) agar pembaca layar membacanya berurutan;
+ * tampilannya dibalik dengan flex-col-reverse.
+ */
+function Peta() {
+  const { journey, save } = useJourney()
+  const navigate = useNavigate()
+  const hereRef = useRef<HTMLLIElement>(null)
+  // Peta dimulai dari bawah: gulir ke stasiun aktif agar tidak perlu mencarinya.
+  // Ditunda satu frame karena router mengatur posisi gulir setelah halaman dirender.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => hereRef.current?.scrollIntoView?.({ block: 'center' }))
+    return () => cancelAnimationFrame(id)
+  }, [])
+  if (!journey) return <Navigate to="/" />
+
+  const cekAwalDone = isCekAwalDone(journey)
+
+  const open = (n: StationNumber) => {
+    const content = stationContent(n)
+    if (!content) {
+      void navigate({ to: '/stasiun/$n', params: { n: String(n) } })
+      return
+    }
+    if (!getStation(journey, n)) save(enterStation(journey, n, content.obstacles.map((o) => o.id)))
+    void navigate({ to: '/stasiun/$n', params: { n: String(n) } })
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <PageHeading>{t('map.title')}</PageHeading>
+        <p className="font-bold">{places.mapTitle}</p>
+      </div>
+
+      {!cekAwalDone && (
+        <div className="space-y-3 rounded-2xl bg-butter p-4">
+          <p>{t('map.needCekAwal')}</p>
+          <Link to="/cek-awal" className={buttonClass('primary')}>
+            {t('map.doCekAwal')}
+          </Link>
+        </div>
+      )}
+
+      <ol className="relative flex flex-col-reverse gap-0 pl-12">
+        <span aria-hidden className="rail absolute top-4 bottom-4 left-[1.1rem] w-1.5 rounded-full" />
+        <li className="relative py-3">
+          <span aria-hidden className="absolute top-3 -left-12 grid size-10 place-items-center rounded-full border-3 border-ink bg-butter">
+            <TrainFront className="size-5" />
+          </span>
+          <p className="pt-2 text-lg font-extrabold">{t('map.start')}</p>
+        </li>
+
+        {STATION_NUMBERS.map((n) => {
+          const place = stationPlace(n)!
+          const progress = getStation(journey, n)
+          const unlocked = isStationUnlocked(journey, n)
+          const ticket = progress !== undefined && hasTicket(progress)
+          const here = journey.position === n && unlocked
+          const available = stationContent(n) !== undefined
+          const status = !unlocked ? t('map.locked') : !available ? t('map.comingSoon') : ticket ? t('map.ticket') : here ? t('map.here') : ''
+          return (
+            <li key={n} ref={here ? hereRef : undefined} className="relative flex flex-col-reverse gap-3 py-3">
+              <aside className="rounded-2xl border-2 border-dashed border-sky-deep bg-sky/60 p-3 text-sm" aria-label={t('map.routeNote', { stasiun: place.stationName })}>
+                <p className="flex items-start gap-2">
+                  <MapPin aria-hidden className="mt-0.5 size-4 shrink-0" />
+                  <span>
+                    <span className="font-bold">{place.iconicPlace.name}.</span> {place.routeNote}
+                  </span>
+                </p>
+              </aside>
+              <div
+                className={cn(
+                  'relative rounded-3xl border-2 p-4',
+                  here ? 'border-berry bg-blush' : unlocked ? 'border-ink bg-paper' : 'border-sky-deep bg-paper text-ink-soft',
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    'absolute top-4 -left-[3.25rem] grid size-10 place-items-center rounded-full border-3',
+                    here ? 'border-berry bg-berry text-white' : unlocked ? 'border-ink bg-paper' : 'border-sky-deep bg-paper',
+                  )}
+                >
+                  {!unlocked ? <Lock className="size-4" /> : ticket ? <Ticket className="size-5" /> : <span className="font-extrabold">{n}</span>}
+                </span>
+                <h2 className="text-xl font-extrabold">{place.stationName}</h2>
+                <p>{place.theme}</p>
+                {status && (
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold">
+                    {!unlocked && <Lock aria-hidden className="size-4" />}
+                    {ticket && <Ticket aria-hidden className="size-4" />}
+                    {status}
+                  </p>
+                )}
+                {unlocked && available && (
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <button type="button" className={buttonClass(ticket ? 'secondary' : 'primary')} onClick={() => open(n)}>
+                      {progress && !ticket ? t('map.continue', { stasiun: place.city }) : t('map.enter', { stasiun: place.stationName })}
+                    </button>
+                    {ticket && (
+                      <Link to="/ringkasan/$n" params={{ n: String(n) }} className={buttonClass('quiet')}>
+                        {t('map.summary', { stasiun: place.city })}
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
+            </li>
+          )
+        })}
+
+        <li className="relative py-3">
+          <div className={cn('relative rounded-3xl border-2 p-4', isHarapanUnlocked(journey) ? 'border-ink' : 'border-sky-deep text-ink-soft')}>
+            <span aria-hidden className="absolute top-4 -left-[3.25rem] grid size-10 place-items-center rounded-full border-3 border-sky-deep bg-paper">
+              <Lock className="size-4" />
+            </span>
+            <h2 className="text-xl font-extrabold">{places.harapan.name}</h2>
+            <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold">
+              <Lock aria-hidden className="size-4" />
+              {t('map.harapanLocked')}
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <p className="text-sm text-ink-soft">{places.routeDisclaimer}</p>
+    </div>
+  )
+}

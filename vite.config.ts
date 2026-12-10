@@ -7,8 +7,10 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 // SPA statis sepenuhnya di sisi klien: tanpa SSR dan tanpa fungsi server.
 export default defineConfig({
+  // Base relatif: build yang sama berjalan di GitHub Pages (/MARAI/) maupun di root domain.
+  base: './',
   plugins: [
-    tanstackRouter({ target: 'react', autoCodeSplitting: true }),
+    tanstackRouter({ target: 'react', autoCodeSplitting: true, routeFileIgnorePattern: '__tests__' }),
     react(),
     tailwindcss(),
   ],
