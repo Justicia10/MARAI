@@ -10,11 +10,13 @@ export type ResumeTarget =
   | { to: '/peta' }
   | { to: '/peristiwa' }
   | { to: '/rintangan/$id'; id: string }
+  | { to: '/harapan' }
 
 export function resumeTarget(journey: JourneyState): ResumeTarget {
   if (!isCekAwalDone(journey)) return { to: '/cek-awal' }
   if (currentStoryEvent(journey)) return { to: '/peristiwa' }
-  if (journey.position !== 'harapan') {
+  if (journey.position === 'harapan') return { to: '/harapan' }
+  {
     const station = getStation(journey, journey.position)
     if (station && !hasTicket(station) && station.activeObstacleId) {
       return { to: '/rintangan/$id', id: station.activeObstacleId }

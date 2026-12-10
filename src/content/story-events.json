@@ -15,6 +15,17 @@
         "a11-gangguan-2",
         "a12-gangguan-3"
       ]
+    },
+    {
+      "id": "gempa-ringan",
+      "title": "Guncangan di dekat Bandung",
+      "panels": [
+        "Saat kereta mendekati Bandung, terasa guncangan ringan. Kereta berhenti perlahan, dan lampu padam sebentar.",
+        "Lampu darurat menyala. Beberapa penumpang cemas. {namaP} dan {namaL} saling menenangkan, menarik napas, dan mengakui bahwa mereka juga merasa takut.",
+        "Petugas memberi arahan dengan tenang, dan semua penumpang tetap di tempat sampai keadaan aman. Kereta kemudian melanjutkan perjalanan dan tiba di Stasiun Bandung."
+      ],
+      "message": "Rasa takut wajar dirasakan. Mengenalinya membantu kita tetap tenang dan mengikuti arahan.",
+      "draft": true
     }
   ]
 }

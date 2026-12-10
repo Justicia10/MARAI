@@ -19,7 +19,7 @@ import { createStationProgress, hasTicket, submitAnswer, type SubmitResult } fro
 import { eventsForTrigger, type StoryEventExit, type StoryEventId } from './storyEvents'
 import type { ScorableItem, StationProgress } from './types'
 
-export const JOURNEY_SCHEMA_VERSION = 1
+export const JOURNEY_SCHEMA_VERSION = 2
 
 /** Posisi di peta: salah satu stasiun atau Stasiun Harapan. */
 export type MapPosition = StationNumber | 'harapan'
@@ -34,6 +34,10 @@ export interface JourneyState {
   storyEventsSeen: StoryEventId[]
   /** Peristiwa yang menunggu ditampilkan, berurutan. */
   storyEventQueue: StoryEventId[]
+  /** Cek Akhir di Stasiun Harapan; null sampai dimulai (Bagian 10–11). */
+  cekAkhir: EvaluationRun | null
+  /** Lencana Pelajar MARAI: setelah Cek Akhir selesai dan hasilnya ditinjau (Bagian 8 › Reward). */
+  badgeEarned: boolean
 }
 
 export function createJourney(cekAwalItemIds: readonly string[]): JourneyState {
@@ -44,6 +48,8 @@ export function createJourney(cekAwalItemIds: readonly string[]): JourneyState {
     position: 1,
     storyEventsSeen: [],
     storyEventQueue: [],
+    cekAkhir: null,
+    badgeEarned: false,
   }
 }
 
@@ -178,6 +184,44 @@ export function resolveStoryEvent(journey: JourneyState, exit: StoryEventExit): 
   const [current, ...rest] = journey.storyEventQueue
   if (!current) throw new Error('Tidak ada peristiwa cerita yang sedang tampil')
   return { ...journey, storyEventQueue: rest, storyEventsSeen: [...journey.storyEventsSeen, current] }
+}
+
+// --- Stasiun Harapan (aturan 8 dan 9; Bagian 10–11) ------------------------------
+
+/** Pindah ke Stasiun Harapan dari peta. Hanya bila empat tiket sudah didapat (aturan 8). */
+export function enterHarapan(journey: JourneyState): JourneyState {
+  assertNoPendingEvent(journey)
+  if (!isHarapanUnlocked(journey)) throw new Error('Stasiun Harapan masih terkunci')
+  return { ...journey, position: 'harapan' }
+}
+
+/**
+ * Memulai Cek Akhir di Stasiun Harapan (setelah pesan penutup). Bila sudah dimulai,
+ * state tidak berubah: jawaban pertama tetap tersimpan dan tidak pernah diulang.
+ */
+export function startCekAkhir(journey: JourneyState, itemIds: readonly string[]): JourneyState {
+  if (journey.position !== 'harapan') throw new Error('Cek Akhir hanya di Stasiun Harapan')
+  if (!isHarapanUnlocked(journey)) throw new Error('Stasiun Harapan masih terkunci')
+  if (journey.cekAkhir) return journey
+  return { ...journey, cekAkhir: createEvaluationRun('cek-akhir', 'B', itemIds) }
+}
+
+export function answerCekAkhir(journey: JourneyState, item: EvaluationItemRef, answer: EvaluationAnswer): JourneyState {
+  if (!journey.cekAkhir) throw new Error('Cek Akhir belum dimulai')
+  return { ...journey, cekAkhir: answerEvaluationItem(journey.cekAkhir, item, answer) }
+}
+
+export function isCekAkhirDone(journey: JourneyState): boolean {
+  return journey.cekAkhir !== null && isEvaluationComplete(journey.cekAkhir)
+}
+
+/**
+ * Lencana diberikan setelah Cek Akhir selesai dan hasilnya ditinjau, bukan karena skor minimum
+ * (Bagian 8 › Reward; Bagian 11C).
+ */
+export function earnBadge(journey: JourneyState): JourneyState {
+  if (!isCekAkhirDone(journey)) throw new Error('Selesaikan Cek Akhir dulu')
+  return journey.badgeEarned ? journey : { ...journey, badgeEarned: true }
 }
 
 function assertNoPendingEvent(journey: JourneyState) {

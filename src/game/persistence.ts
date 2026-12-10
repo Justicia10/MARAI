@@ -58,6 +58,8 @@ export const journeyStateSchema = z.strictObject({
   position: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal('harapan')]),
   storyEventsSeen: z.array(storyEventId),
   storyEventQueue: z.array(storyEventId),
+  cekAkhir: evaluationRunSchema.nullable(),
+  badgeEarned: z.boolean(),
 })
 
 /** Ubah state menjadi teks JSON. Melempar galat bila state memuat data di luar skema. */
@@ -67,9 +69,12 @@ export function serializeJourney(journey: JourneyState): string {
 
 /**
  * Migrasi per versi skema. Kunci: versi asal; nilai: fungsi ke versi berikutnya.
- * Belum ada versi lama; tambahkan entri di sini saat JOURNEY_SCHEMA_VERSION naik.
+ * Tambahkan entri di sini setiap kali JOURNEY_SCHEMA_VERSION naik.
  */
-const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<string, unknown>> = {}
+const MIGRATIONS: Record<number, (data: Record<string, unknown>) => Record<string, unknown>> = {
+  // v1 → v2: Stasiun Harapan (Cek Akhir dan lencana). Kemajuan lama tetap utuh.
+  1: (data) => ({ ...data, schemaVersion: 2, cekAkhir: null, badgeEarned: false }),
+}
 
 /**
  * Baca teks tersimpan menjadi state yang valid, termasuk menjalankan migrasi.

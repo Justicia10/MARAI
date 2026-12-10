@@ -1,0 +1,282 @@
+{
+  "station": 4,
+  "title": "Asupan media sosial: menyaring informasi",
+  "city": "Sukabumi",
+  "setting": "Peron Stasiun Sukabumi dengan papan unggahan digital yang terus berganti.",
+  "dialogue": [
+    { "speaker": "namaL", "text": "Lihat papan itu, unggahannya ganti terus. Ada yang bilang semua pernikahan pasti gagal." },
+    { "speaker": "namaP", "text": "Judulnya bikin kaget, ya. Tapi sumbernya dari mana?" },
+    { "speaker": "namaL", "text": "Nah, itu. Aku sering langsung percaya kalau yang menyukai banyak." },
+    { "speaker": "namaP", "text": "Seperti membaca lapisan bumi di Ciletuh, kita baca pelan-pelan dan teliti." },
+    { "speaker": "namaL", "text": "Setuju. Ini stasiun terakhir sebelum Harapan. Bantu kami menyaring, ya!" }
+  ],
+  "learningGoal": "Di Stasiun Sukabumi, kamu berlatih membedakan fakta, opini, dan iklan, memeriksa sumber, serta menjaga martabat orang lain di media sosial.",
+  "openingMaterial": [
+    "Bedakan fakta, opini, iklan, dan pengalaman pribadi.",
+    "Periksa sumber, kredibilitas, ketepatan, konteks, serta tujuan informasi.",
+    "Tabayyun tidak berarti menunda perlindungan korban sambil menuntut mereka membuktikan semua pengalaman kepada publik."
+  ],
+  "obstacles": [
+    {
+      "id": "S4-R1",
+      "title": "Ketika kekerasan menjadi berita viral",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": ["literasi-digital-keputusan"],
+      "case": "Unggahan fiktif: “Kasus perceraian viral! Semua pernikahan pasti berakhir buruk.” Komentar: “Korban pasti tidak cukup patuh.” Tautan hanya berupa potongan video tanpa konteks.",
+      "question": "Respons paling tepat adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membagikan video beserta identitas korban agar publik dapat menilai kasusnya sendiri.",
+          "feedback": "Pilihan ini dapat membahayakan privasi dan keselamatan."
+        },
+        {
+          "id": "B",
+          "text": "Menyimpulkan bahwa pernikahan memang berisiko dan sebaiknya dihindari oleh siapa pun.",
+          "feedback": "Pilihan ini mengubah satu kasus menjadi kesimpulan universal."
+        },
+        {
+          "id": "C",
+          "text": "Melaporkan unggahan, lalu membalas komentar itu dengan kata-kata kasar kepada penulisnya.",
+          "feedback": "Setengah benar: melaporkan unggahan itu tepat, tetapi membalas dengan hinaan memperpanjang serangan dan tidak membantu korban.",
+          "halfRight": true
+        },
+        {
+          "id": "D",
+          "text": "Memeriksa sumber dan konteks, selalu menolak menyalahkan korban, dan berbagi info bantuan.",
+          "feedback": "Tepat. Kamu memeriksa informasi sambil tetap melindungi korban."
+        }
+      ],
+      "answerKey": "D",
+      "explanation": "Kasus perlu ditanggapi serius tanpa generalisasi. Kekerasan merupakan tanggung jawab pelaku. Popularitas komentar bukan bukti kebenaran. Privasi korban dijaga.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Komentar yang banyak disukai umumnya mencerminkan pendapat yang akurat.",
+          "feedback": "Alasan ini keliru menilai kredibilitas."
+        },
+        {
+          "id": "2",
+          "text": "Verifikasi informasi dan perlindungan korban dapat berjalan secara bersamaan.",
+          "feedback": "Tepat. Memeriksa informasi tidak perlu menunda perlindungan korban."
+        },
+        {
+          "id": "3",
+          "text": "Identitas korban perlu diketahui publik agar kasus serupa tidak terulang lagi.",
+          "feedback": "Alasan ini merugikan korban."
+        }
+      ],
+      "reasonKey": "2",
+      "supportActivity": "Sorot dua masalah dalam unggahan: generalisasi “semua” dan komentar yang menyalahkan korban. Pembahasan menjelaskan perbedaan kritik informasi dengan serangan kepada korban.",
+      "solution": "Jangan menyebarkan data pribadi; cari sumber tepercaya dan informasi bantuan; hindari spekulasi. Pengalaman kekerasan tidak dijadikan hiburan.",
+      "values": ["tabayyun", "amanah", "keadilan"],
+      "halteCard": {
+        "title": "Membaca kabar viral",
+        "points": [
+          "Satu kasus perlu ditanggapi serius, tetapi tidak menjadi kesimpulan untuk semua orang.",
+          "Banyaknya suka pada sebuah komentar bukan bukti kebenaran.",
+          "Kekerasan adalah tanggung jawab pelaku, dan privasi korban perlu dijaga."
+        ],
+        "prompt": "Coba baca lagi: respons mana yang memeriksa informasi sekaligus melindungi korban?"
+      },
+      "sources": [8, 9],
+      "reviewedAt": null
+    },
+    {
+      "id": "S4-R2",
+      "title": "Konten “bukti cinta” dalam hubungan serius",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": ["literasi-digital-keputusan", "mental-emosional"],
+      "case": "Unggahan fiktif: “Pasangan serius harus memberikan semua kata sandi. Kalau menolak, berarti menyembunyikan sesuatu.” Pemain sedang mempertimbangkan hubungan serius dan merasa takut berkomitmen setelah melihat banyak konten perselingkuhan.",
+      "question": "Respons paling sehat adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan semua kata sandi kepada pasangan nanti agar tidak pernah dicurigai.",
+          "feedback": "Pilihan ini mengorbankan batas untuk meredakan tuduhan."
+        },
+        {
+          "id": "B",
+          "text": "Menghindari hubungan serius karena konten itu menunjukkan semua pasangan berkhianat.",
+          "feedback": "Pilihan ini menggeneralisasi ketakutan."
+        },
+        {
+          "id": "C",
+          "text": "Membicarakan kepercayaan, privasi, dan batas, tanpa menjadikan kontrol bukti cinta.",
+          "feedback": "Tepat. Kepercayaan dibangun lewat komunikasi, bukan lewat pengawasan."
+        },
+        {
+          "id": "D",
+          "text": "Sepakat saling berbagi lokasi setiap saat agar keduanya merasa aman dan tidak curiga.",
+          "feedback": "Setengah benar: kesepakatan bersama terasa adil, tetapi pengawasan terus-menerus menjadikan kontrol sebagai dasar rasa aman, bukan kepercayaan.",
+          "halfRight": true
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "Kepercayaan dibangun melalui perilaku konsisten dan komunikasi, bukan pengawasan paksa. Kekhawatiran dapat dibahas tanpa menyimpulkan bahwa semua hubungan sama.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Komitmen yang sehat tetap menghormati otonomi dan ruang pribadi setiap pihak.",
+          "feedback": "Tepat. Komitmen yang sehat tetap memberi ruang pribadi bagi setiap pihak."
+        },
+        {
+          "id": "2",
+          "text": "Menjaga privasi dalam hubungan serius sama artinya dengan menyembunyikan sesuatu.",
+          "feedback": "Alasan ini salah menyamakan batas dengan ketidakjujuran."
+        },
+        {
+          "id": "3",
+          "text": "Rasa takut berkomitmen sebaiknya diabaikan sepenuhnya agar tidak mengganggu.",
+          "feedback": "Alasan ini menghindari refleksi."
+        }
+      ],
+      "reasonKey": "1",
+      "solution": "Diskusikan ekspektasi komunikasi; kenali perilaku mengontrol; kurangi konten pemicu; mencari konseling jika ketakutan mengganggu fungsi atau keputusan. Rasa takut berkomitmen bukan label diagnosis yang diberikan game.",
+      "values": ["saling menghormati", "amanah"],
+      "halteCard": {
+        "title": "Percaya tanpa mengawasi",
+        "points": [
+          "Kepercayaan tumbuh dari perilaku yang konsisten dan komunikasi yang jujur.",
+          "Menjaga ruang pribadi tidak sama dengan menyembunyikan sesuatu.",
+          "Konten tentang beberapa hubungan tidak mewakili semua hubungan."
+        ],
+        "prompt": "Coba baca lagi: respons mana yang membahas kekhawatiran tanpa menjadikan kontrol sebagai bukti cinta?"
+      },
+      "sources": [8, 9],
+      "reviewedAt": null
+    },
+    {
+      "id": "S4-R3",
+      "title": "Tekanan “harus segera menikah”",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": ["literasi-digital-keputusan", "ekonomi"],
+      "case": "Unggahan fiktif: “Usia 25 belum menikah berarti gagal. Beli kelas ini: dijamin siap menikah dalam tujuh hari.” Komentar keluarga menyarankan segera mendaftar.",
+      "question": "Respons yang menunjukkan literasi digital dan pertimbangan sehat adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memeriksa bukti klaim dan kepentingan penjual, lalu menimbang kesiapan dan kebutuhannya.",
+          "feedback": "Tepat. Kamu memeriksa klaim dan kepentingan penjual sebelum memutuskan."
+        },
+        {
+          "id": "B",
+          "text": "Membeli kelas tersebut karena takut tertinggal dan keluarga sudah ikut menyarankannya.",
+          "feedback": "Pilihan ini mengikuti manipulasi rasa takut."
+        },
+        {
+          "id": "C",
+          "text": "Mencari kelas lain yang pengikutnya lebih banyak karena itu tanda kualitas yang lebih baik.",
+          "feedback": "Setengah benar: mencari pembanding itu baik, tetapi jumlah pengikut bukan ukuran kualitas atau bukti klaim.",
+          "halfRight": true
+        },
+        {
+          "id": "D",
+          "text": "Menganggap semua edukasi pranikah sebagai penipuan sehingga tidak perlu belajar.",
+          "feedback": "Pilihan ini menggeneralisasi dan menutup akses pengetahuan yang bermanfaat."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "Tenggat sosial dan janji komersial tidak menggantikan proses belajar serta penilaian kondisi. Edukasi yang baik tidak menjamin kesiapan semua orang dalam waktu tertentu.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Kelas yang terjual banyak membuktikan bahwa klaim di dalamnya memang benar.",
+          "feedback": "Alasan ini mengabaikan kredibilitas."
+        },
+        {
+          "id": "2",
+          "text": "Orang yang berusia sama pasti memiliki kebutuhan persiapan pernikahan yang sama.",
+          "feedback": "Alasan ini mengabaikan perbedaan kondisi."
+        },
+        {
+          "id": "3",
+          "text": "Keputusan perlu didasarkan pada bukti, kebutuhan, dan kebebasan dari tekanan.",
+          "feedback": "Tepat. Keputusan yang sehat berangkat dari bukti dan kebutuhan, bukan tekanan."
+        }
+      ],
+      "reasonKey": "3",
+      "solution": "Cek latar narasumber, sumber ilmiah, transparansi iklan, dan klaim jaminan; pilih pendidikan tepercaya; bicarakan batas terhadap komentar sosial.",
+      "values": ["tanggung jawab", "tabayyun"],
+      "halteCard": {
+        "title": "Janji yang terlalu cepat",
+        "points": [
+          "Iklan bisa memakai rasa takut tertinggal untuk mendorong pembelian.",
+          "Jumlah pembeli atau pengikut bukan bukti bahwa sebuah klaim benar.",
+          "Kesiapan dibangun lewat belajar dan menilai kondisi diri, bukan lewat tenggat orang lain."
+        ],
+        "prompt": "Coba baca lagi: respons mana yang memeriksa klaim sebelum memutuskan?"
+      },
+      "sources": [8, 9],
+      "reviewedAt": null
+    },
+    {
+      "id": "S4-R4",
+      "title": "Setara bukan saling mengalahkan",
+      "version": 1,
+      "format": "multiple-choice",
+      "domains": ["kesetaraan-gender", "tanggung-jawab-rumah-tangga"],
+      "case": "Unggahan fiktif: “Suami yang mengasuh anak kehilangan wibawa. Istri yang bekerja tidak peduli keluarga.” Unggahan lain menunjukkan pasangan menyusun jadwal pengasuhan bersama, tetapi komentar menganggap keadilan harus selalu berarti pembagian identik.",
+      "question": "Perspektif paling tepat adalah …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pembagian tugas mengikuti peran gender tradisional tanpa melihat kondisi keluarga.",
+          "feedback": "Pilihan ini menstereotipkan."
+        },
+        {
+          "id": "B",
+          "text": "Keduanya bersuara setara; tugas disepakati sesuai kapasitas dan waktu, lalu ditinjau.",
+          "feedback": "Tepat. Keduanya bersuara, dan pembagian tugas mengikuti kondisi nyata."
+        },
+        {
+          "id": "C",
+          "text": "Pihak yang berpenghasilan lebih tinggi berhak mengatur keputusan penting keluarga.",
+          "feedback": "Pilihan ini menyamakan uang dengan hak mendominasi."
+        },
+        {
+          "id": "D",
+          "text": "Keadilan tercapai jika setiap tugas rumah tangga selalu dibagi persis sama rata.",
+          "feedback": "Setengah benar: niat membagi beban itu tepat, tetapi pembagian identik mengabaikan perubahan kebutuhan dan kapasitas.",
+          "halfRight": true
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "Kesetaraan bukan perebutan kuasa. Pengasuhan, pekerjaan domestik, dan keputusan keluarga memerlukan tanggung jawab bersama. Adil tidak harus identik dalam setiap keadaan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Beban nyata, persetujuan tanpa paksaan, dan hak kedua pihak perlu diperhatikan.",
+          "feedback": "Tepat. Keadilan memperhatikan beban nyata, persetujuan, dan hak kedua pihak."
+        },
+        {
+          "id": "2",
+          "text": "Pendapat salah satu pihak tidak perlu didengar jika ia jarang berada di rumah.",
+          "feedback": "Alasan ini tidak adil."
+        },
+        {
+          "id": "3",
+          "text": "Konten yang banyak disukai warganet tentu sudah sesuai dengan nilai Islami.",
+          "feedback": "Alasan ini menjadikan popularitas sebagai dasar nilai."
+        }
+      ],
+      "reasonKey": "1",
+      "solution": "Pilih konten yang memberi konteks dan menghormati martabat; bandingkan dengan sumber kesehatan serta penjelasan agama yang kompeten; diskusikan jadwal tugas; hindari konten yang membenarkan pemaksaan dan kekerasan. Konten positif tetap diperiksa kredibilitasnya, bukan langsung dipercaya karena terasa menyenangkan.",
+      "values": ["musyawarah", "keadilan", "saling menghormati"],
+      "halteCard": {
+        "title": "Setara dan adil",
+        "points": [
+          "Kesetaraan bukan perebutan kuasa; keduanya punya suara dalam keputusan keluarga.",
+          "Adil tidak selalu berarti identik, karena kebutuhan dan kapasitas bisa berubah.",
+          "Penghasilan atau peran tradisional tidak memberi hak untuk mendominasi."
+        ],
+        "prompt": "Coba baca lagi: perspektif mana yang memberi suara kepada keduanya dan bisa ditinjau ulang?"
+      },
+      "sources": [8, 9],
+      "reviewedAt": null
+    }
+  ]
+}

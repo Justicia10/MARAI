@@ -3,7 +3,11 @@
  * Komponen dan logika mengambil konten dari sini, bukan langsung dari JSON.
  */
 import s1Json from './stations/s1.json'
+import s2Json from './stations/s2.json'
+import s3Json from './stations/s3.json'
+import s4Json from './stations/s4.json'
 import setAJson from './evaluation/set-a.json'
+import setBJson from './evaluation/set-b.json'
 import configJson from './config.json'
 import charactersJson from './characters.json'
 import helpContactsJson from './help-contacts.json'
@@ -30,8 +34,9 @@ import {
   type Obstacle,
 } from './schema'
 
-export const stations = [stationFileSchema.parse(s1Json)]
+export const stations = [s1Json, s2Json, s3Json, s4Json].map((s) => stationFileSchema.parse(s))
 export const evaluationSetA = evaluationSetFileSchema.parse(setAJson)
+export const evaluationSetB = evaluationSetFileSchema.parse(setBJson)
 export const contentConfig = contentConfigSchema.parse(configJson)
 export const characters = charactersSchema.parse(charactersJson)
 export const helpContacts = helpContactsFileSchema.parse(helpContactsJson).contacts
@@ -114,6 +119,7 @@ export function selectEvaluationItems(items: readonly EvaluationItem[], ids: rea
 }
 
 export const cekAwalItems = selectEvaluationItems(evaluationSetA.items, contentConfig.cekAwalItems)
+export const cekAkhirItems = selectEvaluationItems(evaluationSetB.items, contentConfig.cekAkhirItems)
 
 /** Mengganti token {namaP}/{namaL} dengan nama karakter. */
 export function fillCharacterNames(text: string, names: Characters = characters): string {

@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BantuanRouteImport } from './routes/bantuan'
+import { Route as CekAkhirRouteImport } from './routes/cek-akhir'
 import { Route as CekAwalRouteImport } from './routes/cek-awal'
+import { Route as HarapanRouteImport } from './routes/harapan'
+import { Route as HasilRouteImport } from './routes/hasil'
 import { Route as PeristiwaRouteImport } from './routes/peristiwa'
 import { Route as PetaRouteImport } from './routes/peta'
 import { Route as PustakaRouteImport } from './routes/pustaka'
@@ -30,9 +33,24 @@ const BantuanRoute = BantuanRouteImport.update({
   path: '/bantuan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CekAkhirRoute = CekAkhirRouteImport.update({
+  id: '/cek-akhir',
+  path: '/cek-akhir',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CekAwalRoute = CekAwalRouteImport.update({
   id: '/cek-awal',
   path: '/cek-awal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HarapanRoute = HarapanRouteImport.update({
+  id: '/harapan',
+  path: '/harapan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HasilRoute = HasilRouteImport.update({
+  id: '/hasil',
+  path: '/hasil',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PeristiwaRoute = PeristiwaRouteImport.update({
@@ -74,7 +92,10 @@ const StasiunNRoute = StasiunNRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
+  '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/harapan': typeof HarapanRoute
+  '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/pustaka': typeof PustakaRoute
@@ -86,7 +107,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
+  '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/harapan': typeof HarapanRoute
+  '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/pustaka': typeof PustakaRoute
@@ -99,7 +123,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
+  '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/harapan': typeof HarapanRoute
+  '/hasil': typeof HasilRoute
   '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
   '/pustaka': typeof PustakaRoute
@@ -113,7 +140,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bantuan'
+    | '/cek-akhir'
     | '/cek-awal'
+    | '/harapan'
+    | '/hasil'
     | '/peristiwa'
     | '/peta'
     | '/pustaka'
@@ -125,7 +155,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bantuan'
+    | '/cek-akhir'
     | '/cek-awal'
+    | '/harapan'
+    | '/hasil'
     | '/peristiwa'
     | '/peta'
     | '/pustaka'
@@ -137,7 +170,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/bantuan'
+    | '/cek-akhir'
     | '/cek-awal'
+    | '/harapan'
+    | '/hasil'
     | '/peristiwa'
     | '/peta'
     | '/pustaka'
@@ -150,7 +186,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BantuanRoute: typeof BantuanRoute
+  CekAkhirRoute: typeof CekAkhirRoute
   CekAwalRoute: typeof CekAwalRoute
+  HarapanRoute: typeof HarapanRoute
+  HasilRoute: typeof HasilRoute
   PeristiwaRoute: typeof PeristiwaRoute
   PetaRoute: typeof PetaRoute
   PustakaRoute: typeof PustakaRoute
@@ -176,11 +215,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BantuanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cek-akhir': {
+      id: '/cek-akhir'
+      path: '/cek-akhir'
+      fullPath: '/cek-akhir'
+      preLoaderRoute: typeof CekAkhirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cek-awal': {
       id: '/cek-awal'
       path: '/cek-awal'
       fullPath: '/cek-awal'
       preLoaderRoute: typeof CekAwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/harapan': {
+      id: '/harapan'
+      path: '/harapan'
+      fullPath: '/harapan'
+      preLoaderRoute: typeof HarapanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hasil': {
+      id: '/hasil'
+      path: '/hasil'
+      fullPath: '/hasil'
+      preLoaderRoute: typeof HasilRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/peristiwa': {
@@ -238,7 +298,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BantuanRoute: BantuanRoute,
+  CekAkhirRoute: CekAkhirRoute,
   CekAwalRoute: CekAwalRoute,
+  HarapanRoute: HarapanRoute,
+  HasilRoute: HasilRoute,
   PeristiwaRoute: PeristiwaRoute,
   PetaRoute: PetaRoute,
   PustakaRoute: PustakaRoute,

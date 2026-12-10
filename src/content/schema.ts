@@ -224,6 +224,8 @@ export type EvaluationSetFile = z.infer<typeof evaluationSetFileSchema>
 /** src/content/config.json — konfigurasi konten prototipe (spesifikasi butir 1). */
 export const contentConfigSchema = z.object({
   cekAwalItems: z.array(evaluationIdSchema).min(1),
+  /** Butir Cek Akhir di Stasiun Harapan (Bagian 11: Set B, 12 kasus). */
+  cekAkhirItems: z.array(evaluationIdSchema).min(1),
 })
 export type ContentConfig = z.infer<typeof contentConfigSchema>
 

@@ -1,0 +1,612 @@
+{
+  "set": "B",
+  "title": "Cek Akhir",
+  "items": [
+    {
+      "id": "B1.1",
+      "version": 1,
+      "domain": "fisik-kesehatan-reproduksi",
+      "case": "Calon pengantin perempuan merasa belum perlu diperiksa karena belum berencana hamil dalam waktu dekat. Pasangannya sudah diperiksa.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ia tidak perlu diperiksa sampai benar-benar berencana hamil dalam waktu dekat.",
+          "feedback": "Pilihan ini menunda penilaian yang berguna untuk kesehatannya sendiri."
+        },
+        {
+          "id": "B",
+          "text": "Pemeriksaan pasangannya sudah cukup untuk mewakili kondisi kesehatan mereka berdua.",
+          "feedback": "Hasil pemeriksaan satu orang tidak mewakili kondisi orang lain."
+        },
+        {
+          "id": "C",
+          "text": "Ia tetap berkonsultasi karena kesehatan prakonsepsi penting bagi kedua pihak.",
+          "feedback": "Kesehatan prakonsepsi menyangkut kedua pihak, apa pun rencana waktunya."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A menunda penilaian yang berguna untuk kesehatannya sendiri; B keliru karena hasil satu orang tidak mewakili orang lain.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Hasil pemeriksaan satu pihak dapat mewakili kondisi kedua calon pasangan.",
+          "feedback": "Hasil satu orang tidak mewakili orang lain."
+        },
+        {
+          "id": "2",
+          "text": "Pemeriksaan kesehatan baru berguna ketika seseorang sudah dalam kondisi hamil.",
+          "feedback": "Penilaian sebelum hamil justru membantu perencanaan."
+        },
+        {
+          "id": "3",
+          "text": "Kesehatan diri tetap penting dinilai, terlepas dari waktu rencana kehamilan.",
+          "feedback": "Kesehatan diri penting dinilai kapan pun rencana kehamilannya."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S3-R1"
+      ],
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B1.2",
+      "version": 1,
+      "domain": "fisik-kesehatan-reproduksi",
+      "case": "Salah satu calon pasangan memiliki riwayat talasemia dalam keluarga, dan hasil awal menunjukkan kemungkinan pembawa sifat.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menjalani pemeriksaan lanjutan dan konseling genetik bersama untuk memahami pilihannya.",
+          "feedback": "Hasil awal dikonfirmasi, dan konseling membantu memahami risiko serta pilihan."
+        },
+        {
+          "id": "B",
+          "text": "Membatalkan rencana menikah karena talasemia berisiko menurun kepada anak-anak mereka.",
+          "feedback": "Pilihan ini mengambil keputusan dari hasil awal tanpa konfirmasi dan konseling."
+        },
+        {
+          "id": "C",
+          "text": "Mencari obat herbal untuk menghilangkan sifat pembawa talasemia sebelum menikah.",
+          "feedback": "Sifat pembawa genetik tidak dapat dihilangkan dengan obat."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B mengambil keputusan dari hasil awal tanpa konfirmasi dan konseling; C keliru karena sifat pembawa genetik tidak dapat dihilangkan dengan obat.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Talasemia adalah penyakit menular sehingga perlu dihindari sebelum menikah.",
+          "feedback": "Talasemia adalah kelainan darah genetik, bukan infeksi."
+        },
+        {
+          "id": "2",
+          "text": "Hasil awal perlu dikonfirmasi, dan konseling membantu memahami risiko serta pilihan.",
+          "feedback": "Konfirmasi dan konseling membantu memahami risiko serta pilihan."
+        },
+        {
+          "id": "3",
+          "text": "Sifat pembawa talasemia dapat dihilangkan dengan pengobatan sebelum menikah.",
+          "feedback": "Sifat pembawa genetik tidak dapat dihilangkan dengan obat."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S3-R1"
+      ],
+      "sources": [
+        1,
+        3,
+        4
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B2.1",
+      "version": 1,
+      "domain": "mental-emosional",
+      "case": "Saat membahas rencana pindah kota, salah satu mulai sangat marah dan ingin membanting pintu. Tidak ada ancaman, dan keduanya masih ingin berdiskusi.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membanting pintu agar pasangan tahu seberapa besar kemarahannya pada saat itu juga.",
+          "feedback": "Pilihan ini mengekspresikan marah dengan cara yang menakutkan."
+        },
+        {
+          "id": "B",
+          "text": "Mengatakan butuh waktu sebentar, menenangkan diri, lalu kembali di waktu yang disepakati.",
+          "feedback": "Jeda yang disepakati memberi ruang tenang tanpa menghentikan dialog."
+        },
+        {
+          "id": "C",
+          "text": "Menyetujui semua usulan pasangan agar perdebatan segera berhenti dan suasana kembali tenang.",
+          "feedback": "Pilihan ini meredakan konflik sesaat, tetapi kebutuhan sendiri tidak tersampaikan."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A mengekspresikan marah dengan cara yang menakutkan; C meredakan konflik sesaat, tetapi kebutuhan sendiri tidak tersampaikan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Mengalah pada semua usulan adalah cara terbaik menjaga hubungan tetap sehat.",
+          "feedback": "Mengalah terus membuat kebutuhan satu pihak hilang."
+        },
+        {
+          "id": "2",
+          "text": "Kemarahan perlu ditunjukkan secara keras agar pasangan memahami perasaan kita.",
+          "feedback": "Cara yang keras membuat pasangan takut, bukan memahami."
+        },
+        {
+          "id": "3",
+          "text": "Mengenali emosi dan mengambil jeda membantu kembali berdialog dengan lebih tenang.",
+          "feedback": "Mengenali emosi dan jeda membantu dialog berlanjut dengan tenang."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S2-R2"
+      ],
+      "sources": [
+        7
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B2.2",
+      "version": 1,
+      "domain": "mental-emosional",
+      "case": "Setelah gagal seleksi kerja untuk ketiga kalinya, ia merasa tidak berguna dan berhenti bertemu teman-temannya.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menutup diri sampai ia diterima kerja agar tidak perlu menjelaskan keadaannya kepada orang lain.",
+          "feedback": "Pilihan ini memperkuat isolasi."
+        },
+        {
+          "id": "B",
+          "text": "Menerima pekerjaan apa saja secepatnya agar perasaan tidak berguna itu segera hilang.",
+          "feedback": "Pilihan ini mengambil keputusan besar untuk menghindari perasaan, bukan berdasarkan kebutuhan."
+        },
+        {
+          "id": "C",
+          "text": "Mengakui rasa kecewa, menyusun langkah kecil, dan meminta dukungan orang tepercaya.",
+          "feedback": "Mengakui perasaan, melangkah kecil, dan mencari dukungan membantu pemulihan."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A memperkuat isolasi; B mengambil keputusan besar untuk menghindari perasaan, bukan berdasarkan kebutuhan. Bila perasaan menetap atau muncul pikiran menyakiti diri, cari bantuan profesional.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Langkah kecil dan dukungan membantu memulihkan diri tanpa menyangkal perasaan.",
+          "feedback": "Langkah kecil dan dukungan membantu pulih tanpa menyangkal perasaan."
+        },
+        {
+          "id": "2",
+          "text": "Hasil seleksi kerja menentukan nilai diri seseorang secara keseluruhan.",
+          "feedback": "Hasil seleksi kerja tidak menentukan nilai diri."
+        },
+        {
+          "id": "3",
+          "text": "Perasaan kecewa sebaiknya ditekan agar tidak mengganggu orang lain.",
+          "feedback": "Perasaan yang ditekan tidak hilang; perasaan itu perlu dikenali."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S1-R3",
+        "S2-R1"
+      ],
+      "sources": [
+        7
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B3.1",
+      "version": 1,
+      "domain": "ekonomi",
+      "case": "Salah satu calon pasangan baru mengetahui bahwa pasangannya memiliki cicilan paylater yang cukup besar.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membatalkan rencana bersama karena utang menunjukkan pasangan tidak bertanggung jawab.",
+          "feedback": "Pilihan ini menyimpulkan tanpa pembicaraan."
+        },
+        {
+          "id": "B",
+          "text": "Pura-pura tidak tahu agar pasangan tidak malu dan hubungan tetap terasa nyaman.",
+          "feedback": "Pilihan ini menjaga perasaan, tetapi menghilangkan informasi yang diperlukan."
+        },
+        {
+          "id": "C",
+          "text": "Membahas jumlah, jadwal pelunasan, dan dampaknya terhadap rencana keuangan bersama.",
+          "feedback": "Keterbukaan membuat rencana keuangan bersama menjadi mungkin."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A menyimpulkan tanpa pembicaraan; B menjaga perasaan, tetapi menghilangkan informasi yang diperlukan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Utang dalam jumlah apa pun membuktikan seseorang tidak siap berkeluarga.",
+          "feedback": "Utang perlu dibicarakan, bukan dijadikan vonis."
+        },
+        {
+          "id": "2",
+          "text": "Utang yang memengaruhi rencana bersama perlu dibicarakan secara terbuka dan tenang.",
+          "feedback": "Keputusan bersama butuh informasi yang jujur."
+        },
+        {
+          "id": "3",
+          "text": "Menjaga perasaan pasangan lebih penting daripada kejelasan kondisi keuangan.",
+          "feedback": "Perasaan bisa dijaga sambil tetap membicarakan kondisi keuangan."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "B3.2",
+      "version": 1,
+      "domain": "ekonomi",
+      "case": "Penghasilan bersih gabungan fiktif Rp8.000.000 per bulan dan kebutuhan tetap Rp6.500.000. Mereka ingin pesta dengan cicilan Rp2.000.000 per bulan.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyesuaikan skala pesta agar cicilan tidak melebihi sisa anggaran dan cadangan tetap ada.",
+          "feedback": "Pengeluaran baru disesuaikan dengan sisa anggaran agar tidak defisit."
+        },
+        {
+          "id": "B",
+          "text": "Mengambil cicilan pesta karena hadiah dari tamu diperkirakan cukup untuk menutup kekurangannya.",
+          "feedback": "Pilihan ini mengandalkan pemasukan yang belum pasti."
+        },
+        {
+          "id": "C",
+          "text": "Memakai tabungan darurat agar cicilan pesta tetap terbayar tanpa mengubah rencana.",
+          "feedback": "Pilihan ini menutup defisit, tetapi menghabiskan perlindungan untuk keadaan darurat."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "Sisa anggaran Rp1.500.000, sehingga cicilan Rp2.000.000 membuat defisit Rp500.000. B mengandalkan pemasukan yang belum pasti; C menutup defisit, tetapi menghabiskan perlindungan untuk keadaan darurat.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Perkiraan pemasukan yang belum pasti boleh dijadikan dasar untuk berutang.",
+          "feedback": "Pemasukan yang belum pasti tidak aman dijadikan dasar utang."
+        },
+        {
+          "id": "2",
+          "text": "Dana darurat tidak diperlukan selama keduanya masih memiliki pekerjaan tetap.",
+          "feedback": "Keadaan darurat bisa terjadi pada siapa pun, termasuk pekerja tetap."
+        },
+        {
+          "id": "3",
+          "text": "Rencana pengeluaran perlu disesuaikan dengan sisa anggaran dan dana cadangan.",
+          "feedback": "Pengeluaran mengikuti sisa anggaran dan cadangan."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "B4.1",
+      "version": 1,
+      "domain": "tanggung-jawab-rumah-tangga",
+      "case": "Anak pertama lahir. Salah satu orang tua sedang cuti, sementara yang lain kembali bekerja dan menganggap urusan bayi sepenuhnya tugas pihak yang cuti.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pihak yang cuti mengurus sebagian besar urusan bayi karena ia sedang tidak bekerja di kantor.",
+          "feedback": "Pihak yang cuti, terutama setelah melahirkan, juga sedang memulihkan diri."
+        },
+        {
+          "id": "B",
+          "text": "Keduanya membagi pengasuhan, termasuk malam hari, sesuai jadwal dan kondisi masing-masing.",
+          "feedback": "Pengasuhan adalah tanggung jawab kedua orang tua, dibagi sesuai kondisi."
+        },
+        {
+          "id": "C",
+          "text": "Pengasuhan diserahkan kepada nenek setiap hari agar keduanya tetap bisa beristirahat.",
+          "feedback": "Dukungan keluarga boleh diminta, tetapi tanggung jawab tetap pada kedua orang tua."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A mengabaikan bahwa pihak yang cuti, terutama setelah melahirkan, juga sedang memulihkan diri; C dukungan keluarga boleh diminta, tetapi tanggung jawab tetap pada kedua orang tua.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Pengasuhan selalu menjadi tanggung jawab bersama yang dibagi sesuai waktu dan kondisi.",
+          "feedback": "Pengasuhan adalah tanggung jawab bersama."
+        },
+        {
+          "id": "2",
+          "text": "Cuti melahirkan berarti satu pihak bertanggung jawab penuh atas pengasuhan.",
+          "feedback": "Cuti juga masa pemulihan, bukan pengalihan seluruh tanggung jawab."
+        },
+        {
+          "id": "3",
+          "text": "Pengasuhan sebaiknya diserahkan kepada kakek dan nenek sejak bayi baru lahir.",
+          "feedback": "Bantuan keluarga tidak menggantikan tanggung jawab orang tua."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S3-R3",
+        "S4-R4"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "B4.2",
+      "version": 1,
+      "domain": "tanggung-jawab-rumah-tangga",
+      "case": "Pasangan merasa adil karena masing-masing mengerjakan tiga tugas rumah. Namun, salah satunya juga selalu mengatur keuangan bulanan dan janji dokter keluarga.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menghitung ulang beban, termasuk tugas perencanaan, lalu menyepakati pembagian baru.",
+          "feedback": "Beban yang tidak terlihat juga dihitung dan dibagi."
+        },
+        {
+          "id": "B",
+          "text": "Pembagian itu sudah adil karena jumlah tugas rumah yang dikerjakan masing-masing sama.",
+          "feedback": "Pilihan ini mengukur adil dari jumlah, bukan beban."
+        },
+        {
+          "id": "C",
+          "text": "Pihak yang mengatur keuangan cukup diberi uang saku tambahan sebagai imbalannya.",
+          "feedback": "Pilihan ini menghargai beban dengan uang, tetapi tidak meringankannya."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B mengukur adil dari jumlah, bukan beban; C menghargai beban dengan uang, tetapi tidak meringankannya.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Keadilan cukup diukur dari jumlah tugas tanpa melihat berat dan waktunya.",
+          "feedback": "Jumlah tugas tidak sama dengan beratnya beban."
+        },
+        {
+          "id": "2",
+          "text": "Keadilan mempertimbangkan beban nyata, termasuk tugas yang tidak terlihat.",
+          "feedback": "Merencanakan dan mengingat juga pekerjaan."
+        },
+        {
+          "id": "3",
+          "text": "Beban perencanaan dapat diganti dengan imbalan uang sehingga tidak perlu dibagi.",
+          "feedback": "Imbalan tidak mengurangi beban yang ditanggung."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S3-R3"
+      ],
+      "sources": [],
+      "needsSource": true,
+      "reviewedAt": null
+    },
+    {
+      "id": "B5.1",
+      "version": 1,
+      "domain": "kesetaraan-gender",
+      "case": "Salah satu calon pasangan meminta yang lain berhenti kuliah setelah menikah tanpa membicarakannya lebih dulu, dengan alasan “sudah kodratnya”.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menurut saja karena permintaan itu menunjukkan ia peduli pada masa depan keluarga.",
+          "feedback": "Pilihan ini menyerahkan pilihan hidup tanpa musyawarah."
+        },
+        {
+          "id": "B",
+          "text": "Membicarakan rencana pendidikan dan keluarga bersama, termasuk kebutuhan keduanya.",
+          "feedback": "Keputusan yang memengaruhi keduanya dibicarakan bersama."
+        },
+        {
+          "id": "C",
+          "text": "Menikah dulu, lalu diam-diam tetap kuliah tanpa memberi tahu calon pasangannya.",
+          "feedback": "Pilihan ini mempertahankan pilihan, tetapi dengan menyembunyikan keputusan penting."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A menyerahkan pilihan hidup tanpa musyawarah; C mempertahankan pilihan, tetapi dengan menyembunyikan keputusan penting.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Pilihan pendidikan setelah menikah ditentukan sepenuhnya oleh pasangan.",
+          "feedback": "Menikah tidak menghapus hak menentukan pilihan pendidikan."
+        },
+        {
+          "id": "2",
+          "text": "Keputusan yang memengaruhi kedua pihak dibicarakan bersama tanpa paksaan.",
+          "feedback": "Musyawarah tanpa paksaan menjaga suara kedua pihak."
+        },
+        {
+          "id": "3",
+          "text": "Menyembunyikan keputusan penting dari pasangan adalah cara aman menghindari konflik.",
+          "feedback": "Menyembunyikan keputusan merusak kepercayaan."
+        }
+      ],
+      "reasonKey": "2",
+      "relatedObstacles": [
+        "S3-R2",
+        "S4-R4"
+      ],
+      "sources": [
+        1
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B5.2",
+      "version": 1,
+      "domain": "kesetaraan-gender",
+      "case": "Kerabat menganggap istri yang bekerja tidak peduli keluarga, lalu meminta suaminya “menertibkan” istrinya.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Suami melarang istrinya bekerja agar para kerabat berhenti membicarakan keluarga mereka.",
+          "feedback": "Pilihan ini membiarkan stereotip dari luar menggantikan kesepakatan keluarga."
+        },
+        {
+          "id": "B",
+          "text": "Istri berhenti bekerja meski keuangan keluarga membutuhkan, demi menjaga nama baik.",
+          "feedback": "Pilihan ini membiarkan stereotip dari luar menggantikan kebutuhan keluarga."
+        },
+        {
+          "id": "C",
+          "text": "Keduanya membahas rencana kerja dan keluarga bersama, lalu menyampaikan sikap mereka.",
+          "feedback": "Keputusan keluarga dibuat bersama oleh pasangan, bukan oleh tekanan kerabat."
+        }
+      ],
+      "answerKey": "C",
+      "explanation": "A dan B membiarkan stereotip dari luar menggantikan kesepakatan dan kebutuhan keluarga.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Keputusan bekerja dibuat bersama berdasarkan kebutuhan keluarga, bukan stereotip.",
+          "feedback": "Kebutuhan dan kesepakatan keluarga menjadi dasar keputusan."
+        },
+        {
+          "id": "2",
+          "text": "Penilaian kerabat lebih penting daripada kesepakatan yang dibuat pasangan sendiri.",
+          "feedback": "Masukan kerabat boleh didengar, tetapi keputusan tetap milik pasangan."
+        },
+        {
+          "id": "3",
+          "text": "Perempuan yang bekerja cenderung mengabaikan tanggung jawabnya kepada keluarga.",
+          "feedback": "Ini stereotip; bekerja tidak berarti mengabaikan keluarga."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S4-R4"
+      ],
+      "sources": [
+        1
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B6.1",
+      "version": 1,
+      "domain": "literasi-digital-keputusan",
+      "case": "Akun populer mengklaim cek kesehatan pranikah tidak berguna dan hanya “proyek” rumah sakit.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membatalkan rencana pemeriksaan karena akun itu memiliki jutaan pengikut setia.",
+          "feedback": "Pilihan ini menjadikan popularitas ukuran kebenaran."
+        },
+        {
+          "id": "B",
+          "text": "Memeriksa latar dan sumber klaim, lalu menanyakannya langsung kepada tenaga kesehatan.",
+          "feedback": "Klaim kesehatan diperiksa dulu dan dikonfirmasi kepada tenaga kesehatan."
+        },
+        {
+          "id": "C",
+          "text": "Membagikan unggahan itu agar teman-teman juga ikut waspada terhadap biaya di rumah sakit.",
+          "feedback": "Pilihan ini menyebarkan klaim yang belum diperiksa."
+        }
+      ],
+      "answerKey": "B",
+      "explanation": "A menjadikan popularitas ukuran kebenaran; C menyebarkan klaim yang belum diperiksa. Pertanyaan tentang biaya tetap wajar ditanyakan ke fasilitas kesehatan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Jumlah pengikut menunjukkan seberapa akurat informasi kesehatan yang dibagikan.",
+          "feedback": "Popularitas bukan ukuran ketepatan informasi."
+        },
+        {
+          "id": "2",
+          "text": "Kecurigaan terhadap biaya cukup menjadi alasan untuk menolak pemeriksaan pranikah.",
+          "feedback": "Pertanyaan biaya bisa ditanyakan langsung ke fasilitas kesehatan."
+        },
+        {
+          "id": "3",
+          "text": "Kredibilitas sumber dan konfirmasi ke ahli lebih kuat daripada popularitas akun.",
+          "feedback": "Periksa sumber dan konfirmasi kepada ahli."
+        }
+      ],
+      "reasonKey": "3",
+      "relatedObstacles": [
+        "S4-R3",
+        "S3-R1"
+      ],
+      "sources": [
+        8,
+        9
+      ],
+      "reviewedAt": null
+    },
+    {
+      "id": "B6.2",
+      "version": 1,
+      "domain": "literasi-digital-keputusan",
+      "case": "Video viral menampilkan potongan pertengkaran sebuah pasangan dengan judul “Bukti semua laki-laki kasar”.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menghindari generalisasi, menjaga privasi semua pihak terkait, dan mencari sumber tepercaya.",
+          "feedback": "Satu kasus ditanggapi serius tanpa digeneralisasi, dan privasi dijaga."
+        },
+        {
+          "id": "B",
+          "text": "Menyimpulkan bahwa semua laki-laki berbahaya sehingga sebaiknya tidak mudah dipercaya.",
+          "feedback": "Pilihan ini mengubah satu kasus menjadi kesimpulan tentang satu kelompok."
+        },
+        {
+          "id": "C",
+          "text": "Mencari tahu identitas pasangan itu agar warganet bisa ikut menilai kasusnya.",
+          "feedback": "Pilihan ini membahayakan privasi dan keselamatan."
+        }
+      ],
+      "answerKey": "A",
+      "explanation": "B mengubah satu kasus menjadi kesimpulan tentang satu kelompok; C membahayakan privasi dan keselamatan.",
+      "reasons": [
+        {
+          "id": "1",
+          "text": "Satu kasus perlu ditanggapi serius tanpa digeneralisasi ke seluruh kelompok.",
+          "feedback": "Tanggapi serius tanpa menggeneralisasi."
+        },
+        {
+          "id": "2",
+          "text": "Satu video viral cukup untuk menarik kesimpulan tentang satu kelompok.",
+          "feedback": "Satu potongan video tidak mewakili satu kelompok."
+        },
+        {
+          "id": "3",
+          "text": "Identitas pihak dalam video perlu diungkap agar kebenarannya terbukti.",
+          "feedback": "Mengungkap identitas membahayakan privasi dan keselamatan."
+        }
+      ],
+      "reasonKey": "1",
+      "relatedObstacles": [
+        "S4-R1"
+      ],
+      "sources": [
+        8,
+        9
+      ],
+      "reviewedAt": null
+    }
+  ]
+}

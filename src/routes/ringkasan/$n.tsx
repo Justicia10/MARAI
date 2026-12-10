@@ -2,7 +2,8 @@ import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-ro
 import { BookOpen, Repeat, Star, Ticket, TrainFront } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { currentStoryEvent, departToNext, getStation } from '@/game/journey'
+import { places } from '@/content'
+import { currentStoryEvent, departToNext, getStation, isHarapanUnlocked } from '@/game/journey'
 import { stationSummary } from '@/game/summary'
 import { findObstacle, parseStationNumber, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
@@ -31,24 +32,29 @@ function Ringkasan() {
   }
   const place = stationPlace(n)
   // Berangkat hanya dari stasiun tempat pemain berada (Bagian 9 butir 3); kembali ke stasiun lama tidak memicu keberangkatan.
-  const nextPlace = journey.position === n && n < 4 ? stationPlace(n + 1) : undefined
+  const nextName =
+    journey.position !== n ? undefined : n < 4 ? stationPlace(n + 1)?.city : isHarapanUnlocked(journey) ? places.harapan.name : undefined
   const depart = () => {
     const next = departToNext(journey)
     save(next)
-    void navigate({ to: currentStoryEvent(next) ? '/peristiwa' : '/peta' })
+    void navigate({ to: currentStoryEvent(next) ? '/peristiwa' : next.position === 'harapan' ? '/harapan' : '/peta' })
   }
 
   return (
     <div className="space-y-6">
-      <PageHeading>{t('summary.title')}</PageHeading>
+      <PageHeading>{t('summary.title', { stasiun: place?.stationName ?? '' })}</PageHeading>
 
       <div className="ticket-edge rounded-2xl bg-butter px-8 py-5">
         <p className="flex items-center gap-2 text-sm font-bold">
           <Ticket aria-hidden className="size-5" />
           {place?.stationName}
         </p>
-        <p className="mt-1 text-2xl font-extrabold">{t('ticket.s1')}</p>
-        <p className="mt-2">{t('ticket.earned')}</p>
+        <p className="mt-1 text-2xl font-extrabold">{t('ticket.name', { tiket: place?.ticketName ?? '' })}</p>
+        <p className="mt-2">
+          {n < 4
+            ? t('ticket.earned', { tiket: place?.ticketName ?? '', stasiun: stationPlace(n + 1)?.city ?? '' })
+            : t('ticket.earnedLast', { tiket: place?.ticketName ?? '' })}
+        </p>
       </div>
 
       <div className="space-y-1">
@@ -88,10 +94,10 @@ function Ringkasan() {
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {nextPlace ? (
+        {nextName ? (
           <button type="button" className={buttonClass('primary')} onClick={depart}>
             <TrainFront aria-hidden className="size-5" />
-            {t('summary.depart', { stasiun: nextPlace.city })}
+            {t('summary.depart', { stasiun: nextName })}
           </button>
         ) : (
           <Link to="/peta" className={buttonClass('primary')}>
@@ -102,7 +108,7 @@ function Ringkasan() {
           <Repeat aria-hidden className="size-4" />
           {t('summary.practice')}
         </Link>
-        {nextPlace && (
+        {nextName && (
           <Link to="/peta" className={buttonClass('quiet')}>
             {t('summary.toMap')}
           </Link>

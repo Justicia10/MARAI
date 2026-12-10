@@ -1,5 +1,6 @@
-import { cekAwalItems, contentConfig } from '../../content'
-import { answerCekAwal, createJourney, enterStation, submitInJourney, type JourneyState } from '../journey'
+import { cekAwalItems, contentConfig, stations } from '../../content'
+import { answerCekAwal, createJourney, departToNext, enterStation, submitInJourney, type JourneyState } from '../journey'
+import type { StationNumber } from '../constants'
 import { currentStage, triedChoices } from '../progress'
 import type { ScorableItem } from '../types'
 import { r1, r2, r3, s1 } from './fixtures'
@@ -16,7 +17,8 @@ export function withCekAwalDone(j: JourneyState = newJourney()): JourneyState {
 }
 
 function choice(j: JourneyState, item: ScorableItem, ok: boolean): string {
-  const st = j.stations['1']!.obstacles[item.id]!
+  const pos = j.position === 'harapan' ? 1 : j.position
+  const st = j.stations[`${pos}`]!.obstacles[item.id]!
   const part = currentStage(st)
   if (part === 'done') throw new Error('selesai')
   const key = part === 'action' ? item.answerKey : item.reasonKey
@@ -33,5 +35,24 @@ export function answer(j: JourneyState, item: ScorableItem, steps: ('benar' | 'k
 export function withStation1Done(): JourneyState {
   let j = enterStation(withCekAwalDone(), 1, S1_IDS)
   for (const item of [r1, r2, r3]) j = answer(j, item, ['benar', 'benar'])
+  return j
+}
+
+/**
+ * Keempat stasiun dituntaskan berurutan lewat peta dan keberangkatan kereta.
+ * `pattern(id)` menentukan langkah per rintangan (bawaan: benar sejak awal).
+ * Peristiwa cerita diselesaikan sepanjang jalan. Posisi akhir: Stasiun Harapan.
+ */
+export function withAllStationsDone(
+  pattern: (id: string) => ('benar' | 'keliru')[] = () => ['benar', 'benar'],
+  resolve: (j: JourneyState) => JourneyState = (j) => j,
+): JourneyState {
+  let j = withCekAwalDone()
+  for (const content of stations) {
+    const n = content.station as StationNumber
+    j = resolve(enterStation(j, n, content.obstacles.map((o) => o.id)))
+    for (const o of content.obstacles) j = answer(j, o, pattern(o.id))
+    j = resolve(departToNext(j))
+  }
   return j
 }
