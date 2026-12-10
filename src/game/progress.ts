@@ -131,6 +131,12 @@ function nextActiveObstacle(
   return null
 }
 
+/** Indikator peta (Bagian 9): rintangan selesai dari total rintangan stasiun. */
+export function obstacleProgressCount(station: StationProgress): { done: number; total: number } {
+  const done = station.obstacleOrder.filter((id) => station.obstacles[id]?.completed === true).length
+  return { done, total: station.obstacleOrder.length }
+}
+
 /** Aturan 3: tiket diberikan setelah semua rintangan stasiun selesai, tanpa skor minimum. */
 export function hasTicket(station: StationProgress): boolean {
   return station.mode === 'journey' && station.obstacleOrder.every((id) => station.obstacles[id]?.completed === true)

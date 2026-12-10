@@ -175,6 +175,30 @@ describe('Stasiun Harapan (aturan 8 dan 9; Bagian 10–11)', () => {
   })
 })
 
+describe('Indikator perjalanan dan kenangan tiket (Bagian 9, 10, 13)', () => {
+  it('layar Mulai menyebut bahwa MARAI bukan alat diagnosis dan kasusnya fiktif', async () => {
+    renderApp('/', memoryStorage())
+    expect(await screen.findByText(t('start.disclaimer'))).toBeInTheDocument()
+  })
+
+  it('peta menampilkan tiket terkumpul dan rintangan selesai per stasiun', async () => {
+    const r1 = stationContent(1)!.obstacles[0]!
+    const j = answer(enterStation(withCekAwalDone(), 1, S1_IDS), r1, ['benar', 'benar'])
+    renderApp('/peta', memoryStorage(j))
+    expect(await screen.findByText(t('map.tickets', { jumlah: 0, total: 4 }))).toBeInTheDocument()
+    expect(screen.getByText(t('map.obstacles', { selesai: 1, total: 3 }))).toBeInTheDocument()
+  })
+
+  it('Stasiun Harapan menampilkan empat tiket sebagai kenangan perjalanan', async () => {
+    renderApp('/harapan', memoryStorage(withAllStationsDone(undefined, skipAll)))
+    const section = await screen.findByRole('region', { name: t('harapan.ticketsTitle') })
+    expect(within(section).getAllByRole('listitem')).toHaveLength(4)
+    for (const name of places.stations.map((s) => s.ticketName)) {
+      expect(within(section).getByText(t('ticket.name', { tiket: name }))).toBeInTheDocument()
+    }
+  })
+})
+
 describe('Simpanan lama dengan Cek Awal 6 kasus', () => {
   it('hasil memakai daftar kasus tersimpan dan menjelaskan perbedaan jumlah', async () => {
     const shortIds = ['A1.1', 'A2.1', 'A3.1', 'A4.1', 'A5.1', 'A6.1']

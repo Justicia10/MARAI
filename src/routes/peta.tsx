@@ -14,8 +14,9 @@ import {
   isCekAwalDone,
   isHarapanUnlocked,
   isStationUnlocked,
+  earnedTickets,
 } from '@/game/journey'
-import { hasTicket } from '@/game/progress'
+import { hasTicket, obstacleProgressCount } from '@/game/progress'
 import { illustrationSlot } from '@/lib/illustrations'
 import { stationContent, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
@@ -64,6 +65,10 @@ function Peta() {
       <div className="space-y-2">
         <PageHeading>{t('map.title')}</PageHeading>
         <p className="font-bold">{places.mapTitle}</p>
+        <p className="inline-flex items-center gap-1.5 font-bold">
+          <Ticket aria-hidden className="size-4" />
+          {t('map.tickets', { jumlah: earnedTickets(journey).length, total: STATION_NUMBERS.length })}
+        </p>
         <Link to="/pustaka" className={buttonClass('quiet', 'px-0')}>
           <BookOpen aria-hidden className="size-4" />
           {t('nav.library')}
@@ -138,6 +143,11 @@ function Peta() {
                     {!unlocked && <Lock aria-hidden className="size-4" />}
                     {ticket && <Ticket aria-hidden className="size-4" />}
                     {status}
+                  </p>
+                )}
+                {progress && (
+                  <p className="mt-1 text-sm">
+                    {t('map.obstacles', { selesai: obstacleProgressCount(progress).done, total: obstacleProgressCount(progress).total })}
                   </p>
                 )}
                 {unlocked && available && (

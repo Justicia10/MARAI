@@ -28,7 +28,10 @@ function Mulai() {
       <Illustration slot="a2-mulai" className="w-full max-w-sm rounded-3xl" />
       <PageHeading>Main Bareng Raisa</PageHeading>
       <p className="text-lg">{t('start.tagline')}</p>
-      <p className="rounded-2xl border-2 border-sky-deep bg-sky p-4">{t('start.notice')}</p>
+      <div className="space-y-2 rounded-2xl border-2 border-sky-deep bg-sky p-4">
+        <p>{t('start.notice')}</p>
+        <p className="text-sm">{t('start.disclaimer')}</p>
+      </div>
 
       {journey ? (
         <div className="space-y-3">

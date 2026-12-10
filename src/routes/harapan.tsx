@@ -1,12 +1,13 @@
 import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { Sun } from 'lucide-react'
+import { Sun, Ticket } from 'lucide-react'
 import { useState } from 'react'
 import { Illustration } from '@/components/Illustration'
 import { Narrate } from '@/components/Narrate'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { evaluationItemIds, places } from '@/content'
-import { cekAkhirSet, currentStoryEvent, isCekAkhirDone, isHarapanUnlocked, startCekAkhir } from '@/game/journey'
+import { cekAkhirSet, currentStoryEvent, earnedTickets, isCekAkhirDone, isHarapanUnlocked, startCekAkhir } from '@/game/journey'
+import { stationPlace } from '@/lib/stations'
 import { t, type UiKey } from '@/lib/text'
 import { useJourney } from '@/state/journey'
 
@@ -43,6 +44,21 @@ function Harapan() {
       </div>
 
       {places.harapan.image && <Illustration slot={places.harapan.image} className="w-full rounded-3xl" />}
+
+      <section aria-labelledby="kenangan" className="space-y-2 rounded-3xl bg-sky p-4">
+        <h2 id="kenangan" className="text-lg font-extrabold">
+          {t('harapan.ticketsTitle')}
+        </h2>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {earnedTickets(journey).map((n) => (
+            <li key={n} className="ticket-edge flex items-center gap-2 rounded-xl bg-butter px-4 py-2 font-bold">
+              <Ticket aria-hidden className="size-5 shrink-0" />
+              {t('ticket.name', { tiket: stationPlace(n)?.ticketName ?? '' })}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm">{t('harapan.ticketsNote')}</p>
+      </section>
 
       <figure className="space-y-3 rounded-3xl bg-butter p-6">
         <span aria-hidden className="grid size-14 place-items-center rounded-full border-3 border-ink bg-paper">
