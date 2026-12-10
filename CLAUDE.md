@@ -37,6 +37,8 @@ Jika ada skrip di atas yang belum ada di `package.json`, tambahkan dengan nama y
 ## Struktur
 ```
 uji/                   daftar periksa uji manual (pembaca layar, perangkat) + butir draf untuk Raisa
+aset/                  brief ilustrasi untuk ilustrator (Sprint 4)
+.github/ISSUE_TEMPLATE/ formulir laporan: temuan uji, sesi uji pengguna, keputusan konten
 docs/                  konsep-marai-v1.2.md, spesifikasi-prototipe-s1.md (jangan diubah tanpa diminta)
 src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   stations/s1.json …   rintangan per stasiun (+ pembuka, dialog, kartu Halte Jeda, varian ringan)

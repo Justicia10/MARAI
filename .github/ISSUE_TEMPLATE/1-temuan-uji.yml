@@ -1,0 +1,105 @@
+name: Temuan uji
+description: Laporkan masalah saat mencoba prototipe (tampilan, papan ketik, pembaca layar, alur, atau teks).
+title: "[Temuan] "
+labels: ["temuan-uji"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah menguji MARAI. Satu Issue untuk satu temuan.
+
+        **Issue di repositori ini bersifat publik.** Jangan menulis data pribadi: nama asli, kondisi kesehatan, pengalaman pribadi, atau identitas siapa pun. Tangkapan layar boleh dilampirkan bila tidak memuat data pribadi.
+  - type: dropdown
+    id: layar
+    attributes:
+      label: Layar
+      options:
+        - Mulai
+        - Cek Awal
+        - Peta
+        - Pembuka stasiun
+        - Rintangan
+        - Pemberitahuan topik / versi ringan
+        - Halte Jeda
+        - Pembahasan
+        - Ringkasan stasiun dan tiket
+        - Peristiwa cerita (gangguan kereta)
+        - Latihan ulang
+        - Pustaka
+        - Bantuan
+        - Semua layar / tidak yakin
+    validations:
+      required: true
+  - type: dropdown
+    id: jenis
+    attributes:
+      label: Jenis temuan
+      options:
+        - Tidak bisa melanjutkan / macet
+        - Pembaca layar
+        - Papan ketik
+        - Tampilan atau tata letak
+        - Teks membingungkan atau kurang tepat
+        - Terasa tidak nyaman atau menghakimi
+        - Lainnya
+    validations:
+      required: true
+  - type: dropdown
+    id: dampak
+    attributes:
+      label: Seberapa mengganggu?
+      options:
+        - Berat — tidak bisa melanjutkan permainan
+        - Sedang — bisa lanjut, tetapi sulit atau membingungkan
+        - Ringan — perbaikan kecil
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Perangkat dan browser
+      placeholder: "Contoh: Android 14, Chrome; atau Windows 11, Firefox"
+    validations:
+      required: true
+  - type: dropdown
+    id: pembaca-layar
+    attributes:
+      label: Teknologi bantu yang dipakai
+      options:
+        - Tidak ada
+        - TalkBack
+        - NVDA
+        - VoiceOver
+        - Perbesaran layar / huruf besar
+        - Lainnya
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Langkah yang dilakukan
+      placeholder: |
+        1. Buka Peta
+        2. Tekan "Masuk Stasiun Garut"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: terjadi
+    attributes:
+      label: Yang terjadi
+    validations:
+      required: true
+  - type: textarea
+    id: harapan
+    attributes:
+      label: Yang diharapkan
+    validations:
+      required: true
+  - type: checkboxes
+    id: privasi
+    attributes:
+      label: Privasi
+      options:
+        - label: Laporan dan lampiran ini tidak memuat data pribadi siapa pun.
+          required: true

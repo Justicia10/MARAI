@@ -115,4 +115,12 @@ Semua butir berikut ada di `src/content/`. Setelah diubah, jalankan `npm run che
 
 ## Cara melaporkan temuan
 
-Tulis per temuan: perangkat dan browser, layar, langkah yang dilakukan, apa yang terjadi, dan apa yang diharapkan. Laporan bisa dikirim lewat Issues di repositori GitHub (https://github.com/Justicia10/MARAI/issues) atau dikumpulkan dalam satu dokumen. Jangan sertakan data pribadi peserta.
+Buka https://github.com/Justicia10/MARAI/issues/new/choose dan pilih formulir yang sesuai:
+
+- **Temuan uji:** satu masalah per laporan (bagian A–D).
+- **Ringkasan sesi uji pengguna:** satu laporan per sesi (bagian E), tanpa identitas peserta.
+- **Keputusan konten (Raisa):** satu keputusan per laporan (bagian F).
+
+Membuat laporan memerlukan akun GitHub. Penguji yang tidak punya akun dapat mengirim catatan ke Raisa dengan isi yang sama: perangkat dan browser, layar, langkah, yang terjadi, dan yang diharapkan.
+
+**Issue di repositori ini dapat dibaca publik.** Jangan menulis data pribadi peserta.
