@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { fillCharacterNames } from '@/content'
-import { enterStation, getStation, isStationUnlocked } from '@/game/journey'
+import { currentStoryEvent, enterStation, getStation, isStationUnlocked } from '@/game/journey'
 import { hasTicket } from '@/game/progress'
 import { parseStationNumber, stationContent, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
@@ -21,6 +21,7 @@ function Pembuka() {
   const n = parseStationNumber(raw)
   if (!journey) return <Navigate to="/" />
   if (n === null) return <Navigate to="/peta" />
+  if (currentStoryEvent(journey)) return <Navigate to="/peristiwa" />
 
   const place = stationPlace(n)
   const content = stationContent(n)

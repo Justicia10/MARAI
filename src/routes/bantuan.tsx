@@ -8,8 +8,16 @@ import { t } from '@/lib/text'
 export const Route = createFileRoute('/bantuan')({ component: Bantuan })
 
 /** Halaman bantuan: dapat dibuka dari mana saja tanpa syarat poin (CLAUDE.md › UI). */
+/** “A, B, dan C” */
+function listNames(names: readonly string[]): string {
+  if (names.length <= 1) return names.join('')
+  return `${names.slice(0, -1).join(', ')}, dan ${names.at(-1)}`
+}
+
 function Bantuan() {
   const router = useRouter()
+  // Spesifikasi butir 13: korban laki-laki dewasa diarahkan ke layanan untuk semua orang.
+  const forEveryone = listNames(helpContacts.filter((c) => c.audience === 'semua').map((c) => c.name))
   return (
     <div className="space-y-6">
       <PageHeading>{t('help.title')}</PageHeading>
@@ -19,7 +27,7 @@ function Bantuan() {
           <li key={c.name} className="space-y-2 rounded-2xl border-2 border-sky-deep p-4">
             <h2 className="text-lg font-extrabold">{c.name}</h2>
             <p>{c.scope}</p>
-            {c.audience === 'perempuan-dan-anak' && <p className="text-sm">{t('help.womenChildren')}</p>}
+            {c.audience === 'perempuan-dan-anak' && <p className="text-sm">{t('help.womenChildren', { layanan: forEveryone })}</p>}
             <div className="flex flex-wrap gap-2">
               {c.channels.map((ch) => {
                 if (ch.type === 'telepon')

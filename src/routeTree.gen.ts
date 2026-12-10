@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BantuanRouteImport } from './routes/bantuan'
 import { Route as CekAwalRouteImport } from './routes/cek-awal'
+import { Route as PeristiwaRouteImport } from './routes/peristiwa'
 import { Route as PetaRouteImport } from './routes/peta'
+import { Route as PustakaRouteImport } from './routes/pustaka'
+import { Route as LatihanNRouteImport } from './routes/latihan/$n'
 import { Route as RingkasanNRouteImport } from './routes/ringkasan/$n'
 import { Route as RintanganIdRouteImport } from './routes/rintangan/$id'
 import { Route as StasiunNRouteImport } from './routes/stasiun/$n'
@@ -32,9 +35,24 @@ const CekAwalRoute = CekAwalRouteImport.update({
   path: '/cek-awal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PeristiwaRoute = PeristiwaRouteImport.update({
+  id: '/peristiwa',
+  path: '/peristiwa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PetaRoute = PetaRouteImport.update({
   id: '/peta',
   path: '/peta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PustakaRoute = PustakaRouteImport.update({
+  id: '/pustaka',
+  path: '/pustaka',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LatihanNRoute = LatihanNRouteImport.update({
+  id: '/latihan/$n',
+  path: '/latihan/$n',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RingkasanNRoute = RingkasanNRouteImport.update({
@@ -57,7 +75,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
   '/cek-awal': typeof CekAwalRoute
+  '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/pustaka': typeof PustakaRoute
+  '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
   '/rintangan/$id': typeof RintanganIdRoute
   '/stasiun/$n': typeof StasiunNRoute
@@ -66,7 +87,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
   '/cek-awal': typeof CekAwalRoute
+  '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/pustaka': typeof PustakaRoute
+  '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
   '/rintangan/$id': typeof RintanganIdRoute
   '/stasiun/$n': typeof StasiunNRoute
@@ -76,7 +100,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bantuan': typeof BantuanRoute
   '/cek-awal': typeof CekAwalRoute
+  '/peristiwa': typeof PeristiwaRoute
   '/peta': typeof PetaRoute
+  '/pustaka': typeof PustakaRoute
+  '/latihan/$n': typeof LatihanNRoute
   '/ringkasan/$n': typeof RingkasanNRoute
   '/rintangan/$id': typeof RintanganIdRoute
   '/stasiun/$n': typeof StasiunNRoute
@@ -87,7 +114,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bantuan'
     | '/cek-awal'
+    | '/peristiwa'
     | '/peta'
+    | '/pustaka'
+    | '/latihan/$n'
     | '/ringkasan/$n'
     | '/rintangan/$id'
     | '/stasiun/$n'
@@ -96,7 +126,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bantuan'
     | '/cek-awal'
+    | '/peristiwa'
     | '/peta'
+    | '/pustaka'
+    | '/latihan/$n'
     | '/ringkasan/$n'
     | '/rintangan/$id'
     | '/stasiun/$n'
@@ -105,7 +138,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bantuan'
     | '/cek-awal'
+    | '/peristiwa'
     | '/peta'
+    | '/pustaka'
+    | '/latihan/$n'
     | '/ringkasan/$n'
     | '/rintangan/$id'
     | '/stasiun/$n'
@@ -115,7 +151,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BantuanRoute: typeof BantuanRoute
   CekAwalRoute: typeof CekAwalRoute
+  PeristiwaRoute: typeof PeristiwaRoute
   PetaRoute: typeof PetaRoute
+  PustakaRoute: typeof PustakaRoute
+  LatihanNRoute: typeof LatihanNRoute
   RingkasanNRoute: typeof RingkasanNRoute
   RintanganIdRoute: typeof RintanganIdRoute
   StasiunNRoute: typeof StasiunNRoute
@@ -144,11 +183,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CekAwalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/peristiwa': {
+      id: '/peristiwa'
+      path: '/peristiwa'
+      fullPath: '/peristiwa'
+      preLoaderRoute: typeof PeristiwaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/peta': {
       id: '/peta'
       path: '/peta'
       fullPath: '/peta'
       preLoaderRoute: typeof PetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pustaka': {
+      id: '/pustaka'
+      path: '/pustaka'
+      fullPath: '/pustaka'
+      preLoaderRoute: typeof PustakaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/latihan/$n': {
+      id: '/latihan/$n'
+      path: '/latihan/$n'
+      fullPath: '/latihan/$n'
+      preLoaderRoute: typeof LatihanNRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ringkasan/$n': {
@@ -179,7 +239,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BantuanRoute: BantuanRoute,
   CekAwalRoute: CekAwalRoute,
+  PeristiwaRoute: PeristiwaRoute,
   PetaRoute: PetaRoute,
+  PustakaRoute: PustakaRoute,
+  LatihanNRoute: LatihanNRoute,
   RingkasanNRoute: RingkasanNRoute,
   RintanganIdRoute: RintanganIdRoute,
   StasiunNRoute: StasiunNRoute,

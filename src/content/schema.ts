@@ -333,3 +333,18 @@ export const placesFileSchema = z
     })
   })
 export type PlacesFile = z.infer<typeof placesFileSchema>
+
+// --- Peristiwa cerita (Bagian 8; aturan 5 dan 6) --------------------------------
+
+/** Adegan statis tiga panel. Teks panel boleh memuat token {namaP}/{namaL}. */
+export const storyEventContentSchema = z.object({
+  id: z.enum(['gangguan-kereta', 'gempa-ringan']),
+  title: nonEmpty,
+  panels: z.array(nonEmpty).length(3),
+  message: nonEmpty,
+  /** true = teks masih draf dan perlu ditinjau Raisa. */
+  draft: z.boolean(),
+})
+export type StoryEventContent = z.infer<typeof storyEventContentSchema>
+
+export const storyEventsFileSchema = z.object({ events: z.array(storyEventContentSchema) })

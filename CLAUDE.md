@@ -42,6 +42,7 @@ src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   evaluation/set-a.json, set-b.json
   config.json          butir Cek Awal yang dipakai
   places.json          kota, stasiun acuan, tempat ikonik, catatan jalur
+  story-events.json     teks panel peristiwa cerita (draf; gempa ringan menyusul bersama Stasiun 2)
   characters.json      nama karakter (token {namaP}/{namaL})
   help-contacts.json   kontak bantuan (ditinjau ulang menjelang rilis)
   ui-text.json         teks UI tetap
@@ -58,7 +59,7 @@ src/lib/text.ts        t(): teks UI dari ui-text.json (komponen tidak menulis te
 src/state/journey.tsx  context React: state perjalanan + simpan otomatis (memanggil src/game)
 src/routes/__tests__/  test layar (Testing Library)
 .github/workflows/     periksa di setiap PR; deploy GitHub Pages dari main (router memakai hash)
-src/routes/            layar: mulai, cek-awal, peta, rintangan, pembahasan, ringkasan, harapan, pustaka
+src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristiwa, ringkasan, latihan, pustaka, bantuan
 src/components/        UI; komponen tidak boleh mengandung teks soal
 scripts/check-soal.ts  pemeriksa bank soal
 ```

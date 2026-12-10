@@ -1,8 +1,8 @@
-import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
-import { BookOpen, Star, Ticket } from 'lucide-react'
+import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { BookOpen, Repeat, Star, Ticket, TrainFront } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { getStation } from '@/game/journey'
+import { currentStoryEvent, departToNext, getStation } from '@/game/journey'
 import { stationSummary } from '@/game/summary'
 import { findObstacle, parseStationNumber, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
@@ -13,10 +13,12 @@ export const Route = createFileRoute('/ringkasan/$n')({ component: Ringkasan })
 /** Ringkasan stasiun dan tiket (aturan 3 dan 10; Bagian 8). */
 function Ringkasan() {
   const { n: raw } = Route.useParams()
-  const { journey } = useJourney()
+  const { journey, save } = useJourney()
+  const navigate = useNavigate()
   const n = parseStationNumber(raw)
   if (!journey) return <Navigate to="/" />
   if (n === null) return <Navigate to="/peta" />
+  if (currentStoryEvent(journey)) return <Navigate to="/peristiwa" />
   const station = getStation(journey, n)
   if (!station) return <Navigate to="/peta" />
   const summary = stationSummary(station)
@@ -28,6 +30,13 @@ function Ringkasan() {
     )
   }
   const place = stationPlace(n)
+  // Berangkat hanya dari stasiun tempat pemain berada (Bagian 9 butir 3); kembali ke stasiun lama tidak memicu keberangkatan.
+  const nextPlace = journey.position === n && n < 4 ? stationPlace(n + 1) : undefined
+  const depart = () => {
+    const next = departToNext(journey)
+    save(next)
+    void navigate({ to: currentStoryEvent(next) ? '/peristiwa' : '/peta' })
+  }
 
   return (
     <div className="space-y-6">
@@ -43,7 +52,7 @@ function Ringkasan() {
       </div>
 
       <div className="space-y-1">
-        <p className="flex items-center gap-1" aria-label={t('summary.stars', { bintang: summary.stars, total: summary.totalObstacles })}>
+        <p className="flex items-center gap-1" aria-hidden>
           {Array.from({ length: summary.totalObstacles }, (_, i) => (
             <Star
               key={i}
@@ -78,9 +87,27 @@ function Ringkasan() {
         </section>
       )}
 
-      <Link to="/peta" className={buttonClass('primary')}>
-        {t('summary.toMap')}
-      </Link>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {nextPlace ? (
+          <button type="button" className={buttonClass('primary')} onClick={depart}>
+            <TrainFront aria-hidden className="size-5" />
+            {t('summary.depart', { stasiun: nextPlace.city })}
+          </button>
+        ) : (
+          <Link to="/peta" className={buttonClass('primary')}>
+            {t('summary.toMap')}
+          </Link>
+        )}
+        <Link to="/latihan/$n" params={{ n: String(n) }} className={buttonClass('secondary')}>
+          <Repeat aria-hidden className="size-4" />
+          {t('summary.practice')}
+        </Link>
+        {nextPlace && (
+          <Link to="/peta" className={buttonClass('quiet')}>
+            {t('summary.toMap')}
+          </Link>
+        )}
+      </div>
     </div>
   )
 }

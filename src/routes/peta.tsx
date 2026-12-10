@@ -1,11 +1,11 @@
 import { Link, Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
-import { Lock, MapPin, Ticket, TrainFront } from 'lucide-react'
+import { BookOpen, Lock, MapPin, Ticket, TrainFront } from 'lucide-react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { places } from '@/content'
 import { STATION_NUMBERS, type StationNumber } from '@/game/constants'
-import { enterStation, getStation, isCekAwalDone, isHarapanUnlocked, isStationUnlocked } from '@/game/journey'
+import { currentStoryEvent, enterStation, getStation, isCekAwalDone, isHarapanUnlocked, isStationUnlocked } from '@/game/journey'
 import { hasTicket } from '@/game/progress'
 import { stationContent, stationPlace } from '@/lib/stations'
 import { t } from '@/lib/text'
@@ -30,6 +30,7 @@ function Peta() {
     return () => cancelAnimationFrame(id)
   }, [])
   if (!journey) return <Navigate to="/" />
+  if (currentStoryEvent(journey)) return <Navigate to="/peristiwa" />
 
   const cekAwalDone = isCekAwalDone(journey)
 
@@ -48,6 +49,10 @@ function Peta() {
       <div className="space-y-2">
         <PageHeading>{t('map.title')}</PageHeading>
         <p className="font-bold">{places.mapTitle}</p>
+        <Link to="/pustaka" className={buttonClass('quiet', 'px-0')}>
+          <BookOpen aria-hidden className="size-4" />
+          {t('nav.library')}
+        </Link>
       </div>
 
       {!cekAwalDone && (
