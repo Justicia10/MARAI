@@ -45,7 +45,7 @@ function CekAwal() {
       item={item}
       index={index}
       total={items.length}
-      intro={isFirst ? t('cekAwal.intro') : undefined}
+      intro={isFirst ? t('cekAwal.intro', { total: items.length }) : undefined}
       onSubmit={(answer) => save(answerCekAwal(journey, item, answer))}
     />
   )

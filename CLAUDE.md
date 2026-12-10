@@ -16,7 +16,7 @@ Game edukasi kesiapan pranikah berbentuk perjalanan kereta di Jawa Barat (Garut 
 | Pedoman penulisan soal | Lampiran B |
 
 ## Tahap saat ini
-**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal, Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (Set B), hasil per ranah, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, PWA luring, dan halaman privasi. Keputusan konten yang diambil tanpa menunggu pemilik konsep, beserta hal yang masih terbuka, dicatat di `uji/pertanyaan-untuk-raisa.md`. Ilustrasi disusun oleh `scripts/ilustrasi/gen.py`. Isi belum ditelaah ahli (`reviewedAt: null`); jangan mengisi `reviewedAt` tanpa penelaah sungguhan. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
+**Prototipe perjalanan penuh (setelah Sprint 5):** Cek Awal (12 kasus), Stasiun 1–4 (S1-R1 s.d. S4-R4), peristiwa cerita gangguan kereta dan gempa ringan, Stasiun Harapan, Cek Akhir (set yang tidak dipakai di Cek Awal; urutan dapat diacak untuk penelitian lewat `config.json`), hasil per ranah, ringkasan belajar yang dapat diunduh, refleksi (hanya di memori), lencana, kartu materi, aktivitas pendukung, diskusi bergiliran, pengaturan gerak (guncangan gempa dan kereta melambat di Halte Jeda), PWA luring, dan halaman privasi. Keputusan konten yang diambil tanpa menunggu pemilik konsep, beserta hal yang masih terbuka, dicatat di `uji/pertanyaan-untuk-raisa.md`. Ilustrasi disusun oleh `scripts/ilustrasi/gen.py`. Isi belum ditelaah ahli (`reviewedAt: null`); jangan mengisi `reviewedAt` tanpa penelaah sungguhan. Jangan membangun akun, backend, Android/Capacitor, narasi audio, atau laporan fasilitator kecuali diminta.
 
 ## Stack dan perintah
 - Vite + React + TypeScript (strict), TanStack Router, Tailwind CSS, shadcn/ui
@@ -43,28 +43,30 @@ docs/                  konsep-marai-v1.2.md, spesifikasi-prototipe-s1.md (jangan
 src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   stations/s1.json …   rintangan per stasiun (+ pembuka, dialog, kartu Halte Jeda, varian ringan)
   evaluation/set-a.json, set-b.json
-  config.json          butir Cek Awal yang dipakai
+  config.json          butir Set A/B yang dipakai (12 + 12) dan urutan set untuk penelitian
   places.json          kota, stasiun acuan, tempat ikonik, catatan jalur
-  illustrations.json   slot ilustrasi: file, alt, dekoratif, sementara (file di src/assets/ilustrasi/)
-  story-events.json     teks panel peristiwa cerita (draf): gangguan kereta, gempa ringan
+  illustrations.json   slot ilustrasi: file, alt, dekoratif (file di src/assets/ilustrasi/)
+  story-events.json     teks panel peristiwa cerita: gangguan kereta, gempa ringan
   characters.json      nama karakter (token {namaP}/{namaL})
   help-contacts.json   kontak bantuan (ditinjau ulang menjelang rilis)
   ui-text.json         teks UI tetap
   references.json      daftar rujukan Bagian 15 (dirujuk dengan nomor)
-  library.json         isi Pustaka (rujukan ayat, terjemahan belum ditampilkan)
+  library.json         isi Pustaka (rujukan ayat dan terjemahan Kemenag)
   schema.ts            skema zod untuk semua file konten
   checks.ts            aturan pemeriksaan soal (dipakai check:soal dan test)
   index.ts             loader: memvalidasi dan mengekspor konten
 src/game/              logika murni (tanpa React): scoring, progress, halteJeda, storyEvents,
-                       journey, summary, practice, evaluation, activities, persistence
+                       journey, summary, practice, evaluation, activities, persistence, settings
 src/game/__tests__/    test logika
 src/lib/storage.ts     pembungkus localStorage (try/catch); satu-satunya akses penyimpanan
+src/lib/learningSummary.ts  teks ringkasan belajar yang diunduh (tanpa refleksi)
 src/lib/text.ts        t(): teks UI dari ui-text.json (komponen tidak menulis teks sendiri)
 src/state/journey.tsx  context React: state perjalanan + simpan otomatis (memanggil src/game)
+src/state/settings.tsx context React: pengaturan gerak (kunci marai:settings:v1, terpisah dari kemajuan)
 src/routes/__tests__/  test layar (Testing Library)
 .github/workflows/     periksa di setiap PR; deploy GitHub Pages dari main (router memakai hash)
 src/routes/            layar: mulai, cek-awal, peta, stasiun, rintangan, peristiwa, ringkasan, latihan, pustaka, bantuan,
-                       harapan, cek-akhir, hasil, privasi
+                       harapan, cek-akhir, hasil, privasi, pengaturan
 public/                manifest PWA, ikon, sw.js (daftar precache diisi saat build oleh vite.config.ts)
 src/components/        UI; komponen tidak boleh mengandung teks soal
 scripts/check-soal.ts  pemeriksa bank soal

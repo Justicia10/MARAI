@@ -2,7 +2,7 @@
   "start.notice": "MARAI adalah permainan edukasi. Hasilnya bukan pemeriksaan kesiapan menikah dan tidak menentukan siapa pun layak atau tidak.",
   "start.begin": "Mulai perjalanan",
   "start.continue": "Lanjutkan perjalanan",
-  "cekAwal.intro": "Sebelum berangkat, jawab 6 kasus singkat. Tidak ada jawaban yang dinilai sekarang; hasilnya kamu lihat di akhir perjalanan untuk melihat apa yang sudah kamu pelajari.",
+  "cekAwal.intro": "Sebelum berangkat, jawab {total} kasus singkat. Tidak ada jawaban yang dinilai sekarang; hasilnya kamu lihat di akhir perjalanan untuk melihat apa yang sudah kamu pelajari.",
   "newJourney.confirm": "Mulai perjalanan baru? Kemajuan, tiket, dan catatanmu saat ini akan dihapus dari perangkat ini.",
   "newJourney.yes": "Ya, mulai baru",
   "newJourney.cancel": "Batal",

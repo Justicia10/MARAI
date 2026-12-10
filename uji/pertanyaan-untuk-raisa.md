@@ -88,6 +88,16 @@ S3-R2 juga ditambah rujukan 21.
 - **S3-R2:** dialog dua giliran (kebutuhan dan batas masing-masing), lalu pilih kesepakatan. Disertai catatan keselamatan dan privasi.
 - **S3-R3:** setelah rencana anggaran, ada pembagian tugas berdasarkan jadwal. Bagian ini adalah bahan diskusi tanpa jawaban tunggal.
 
+**F6. Cek Awal memakai 12 kasus.** Spesifikasi butir 1 memakai 6 kasus untuk prototipe awal, sedangkan Bagian 11 dan produk penuh memakai 12. Karena perjalanan dan Cek Akhir (12 kasus) sudah lengkap, `config.json` kini memakai A1.1–A6.2. Perbandingan per ranah menjadi setara (0–2 per ranah). Simpanan lama yang dimulai dengan 6 kasus tetap memakai daftar kasusnya sendiri, dan layar Hasil menjelaskan perbedaan jumlahnya.
+
+**F7. Urutan set untuk penelitian (Bagian 11A).** `config.json` → `"researchSetOrder"`: `"tetap"` (bawaan; Set A lalu Set B) atau `"acak"` (setiap perjalanan baru diundi; bila Set B keluar lebih dulu, Cek Akhir memakai Set A). Hasil undian tidak dikirim ke mana pun. Untuk analisis penelitian tetap dibutuhkan cara pengumpulan data yang disetujui etik (lihat F4).
+
+**F8. Pengaturan gerak (Bagian 8, 12, 13).** Halaman **Pengaturan** (tautan di kaki halaman): animasi mengikuti perangkat (bawaan), nyala, atau mati. Animasinya ringan: panel pertama gempa bergoyang kecil dua kali tanpa kilatan, dan di Halte Jeda kereta masuk lalu melambat sebelum kartu materi muncul. Tanpa animasi, keduanya menjadi panel statis dengan isi yang sama. Pilihan disimpan di perangkat dengan kunci terpisah (`marai:settings:v1`) dan bukan data pribadi.
+
+**F9. Diskusi bergiliran di satu perangkat (Bagian 12).** Di bawah setiap pembahasan rintangan ada tiga langkah umum: orang pertama menyampaikan pilihan dan alasannya, orang kedua mengulang lalu menyampaikan pandangannya, lalu berdua menyebut satu kesepakatan dan satu hal yang ingin dicari tahu. Tanpa isian teks dan tanpa penyimpanan. Teksnya ada di `ui-text.json` → `turns.*`.
+
+**F10. Ringkasan belajar yang dapat diunduh (Bagian 12).** Tombol di layar Hasil membuat file `ringkasan-belajar-marai.txt` di perangkat. Isinya: hasil per ranah, rintangan terkait, rintangan perjalanan yang layak dibaca ulang, dan kontak bantuan. Pilihan refleksi tidak pernah disertakan.
+
 ---
 
 ## Masih terbuka (butuh orang, akun, atau persetujuan)
@@ -95,7 +105,7 @@ S3-R2 juga ditambah rujukan 21.
 Hal-hal ini tidak bisa diputuskan dari dokumen atau sumber:
 
 - **Penelaah ahli (E1):** nama atau lembaga untuk lima bidang di Bagian 11D, bila ingin mengisi `reviewedAt`.
-- **F2 Narasi suara:** butuh pengisi suara.
+- **F2 Narasi suara:** butuh pengisi suara, dan Bagian 12 menempatkannya setelah konsep diuji. Saat ini semua narasi berupa teks, dan halaman Pengaturan menyebutkan bahwa MARAI tidak memutar suara.
 - **F3 Laporan fasilitator:** butuh server dan kebijakan data, yang bertentangan dengan prinsip "tanpa backend" di tahap ini.
 - **F4 Penelitian:** butuh persetujuan etik.
 - **F5 Aplikasi Android:** butuh pemilik akun Play Console.
