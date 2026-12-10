@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BantuanRouteImport } from './routes/bantuan'
 import { Route as CekAkhirRouteImport } from './routes/cek-akhir'
 import { Route as CekAwalRouteImport } from './routes/cek-awal'
+import { Route as FasilitatorRouteImport } from './routes/fasilitator'
 import { Route as HarapanRouteImport } from './routes/harapan'
 import { Route as HasilRouteImport } from './routes/hasil'
 import { Route as PengaturanRouteImport } from './routes/pengaturan'
@@ -43,6 +44,11 @@ const CekAkhirRoute = CekAkhirRouteImport.update({
 const CekAwalRoute = CekAwalRouteImport.update({
   id: '/cek-awal',
   path: '/cek-awal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FasilitatorRoute = FasilitatorRouteImport.update({
+  id: '/fasilitator',
+  path: '/fasilitator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HarapanRoute = HarapanRouteImport.update({
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/bantuan': typeof BantuanRoute
   '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/fasilitator': typeof FasilitatorRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
   '/pengaturan': typeof PengaturanRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/bantuan': typeof BantuanRoute
   '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/fasilitator': typeof FasilitatorRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
   '/pengaturan': typeof PengaturanRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/bantuan': typeof BantuanRoute
   '/cek-akhir': typeof CekAkhirRoute
   '/cek-awal': typeof CekAwalRoute
+  '/fasilitator': typeof FasilitatorRoute
   '/harapan': typeof HarapanRoute
   '/hasil': typeof HasilRoute
   '/pengaturan': typeof PengaturanRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/bantuan'
     | '/cek-akhir'
     | '/cek-awal'
+    | '/fasilitator'
     | '/harapan'
     | '/hasil'
     | '/pengaturan'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/bantuan'
     | '/cek-akhir'
     | '/cek-awal'
+    | '/fasilitator'
     | '/harapan'
     | '/hasil'
     | '/pengaturan'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/bantuan'
     | '/cek-akhir'
     | '/cek-awal'
+    | '/fasilitator'
     | '/harapan'
     | '/hasil'
     | '/pengaturan'
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   BantuanRoute: typeof BantuanRoute
   CekAkhirRoute: typeof CekAkhirRoute
   CekAwalRoute: typeof CekAwalRoute
+  FasilitatorRoute: typeof FasilitatorRoute
   HarapanRoute: typeof HarapanRoute
   HasilRoute: typeof HasilRoute
   PengaturanRoute: typeof PengaturanRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       path: '/cek-awal'
       fullPath: '/cek-awal'
       preLoaderRoute: typeof CekAwalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fasilitator': {
+      id: '/fasilitator'
+      path: '/fasilitator'
+      fullPath: '/fasilitator'
+      preLoaderRoute: typeof FasilitatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/harapan': {
@@ -340,6 +360,7 @@ const rootRouteChildren: RootRouteChildren = {
   BantuanRoute: BantuanRoute,
   CekAkhirRoute: CekAkhirRoute,
   CekAwalRoute: CekAwalRoute,
+  FasilitatorRoute: FasilitatorRoute,
   HarapanRoute: HarapanRoute,
   HasilRoute: HasilRoute,
   PengaturanRoute: PengaturanRoute,
