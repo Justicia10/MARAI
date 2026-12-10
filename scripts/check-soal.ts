@@ -26,6 +26,7 @@ import {
   helpContactsFileSchema,
   libraryFileSchema,
   placesFileSchema,
+  storyEventsFileSchema,
   referencesFileSchema,
   stationFileSchema,
   uiTextSchema,
@@ -48,7 +49,7 @@ const contentDir = process.argv[2] ? resolve(process.argv[2]) : join(root, 'src'
 const findings: Finding[] = []
 
 const CHARACTER_TOKENS = ['namaP', 'namaL'] as const
-const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan', 'nomor', 'total', 'stasiun', 'bintang', 'rintangan', 'alamat', 'jam'] as const
+const UI_PLACEHOLDERS = ['poin', 'maks', 'daftarRintangan', 'nomor', 'total', 'stasiun', 'bintang', 'rintangan', 'alamat', 'jam', 'layanan', 'benar'] as const
 
 function jsonFiles(dir: string): string[] {
   if (!existsSync(dir)) return []
@@ -99,6 +100,7 @@ const uiText = load(join(contentDir, 'ui-text.json'), uiTextSchema)
 const references = load(join(contentDir, 'references.json'), referencesFileSchema)
 load(join(contentDir, 'library.json'), libraryFileSchema)
 const places = load(join(contentDir, 'places.json'), placesFileSchema)
+const storyEventsFile = load(join(contentDir, 'story-events.json'), storyEventsFileSchema)
 
 const knownRefs = new Set(references?.references.map((r) => r.ref) ?? [])
 
@@ -162,6 +164,17 @@ for (const [key, text] of Object.entries(uiText ?? {})) {
   for (const t of unknownTokens(text, [...UI_PLACEHOLDERS, ...CHARACTER_TOKENS])) {
     findings.push({ severity: 'error', itemId: `ui-text:${key}`, message: `Placeholder tidak dikenal {${t}}` })
   }
+}
+
+// Peristiwa cerita: frasa terlarang, token nama, dan status draf.
+for (const e of storyEventsFile?.events ?? []) {
+  for (const text of [e.title, ...e.panels, e.message]) {
+    findings.push(...checkUiText(`story:${e.id}`, text))
+    for (const t of unknownTokens(text, CHARACTER_TOKENS)) {
+      findings.push({ severity: 'error', itemId: `story:${e.id}`, message: `Token tidak dikenal {${t}}` })
+    }
+  }
+  if (e.draft) findings.push({ severity: 'warning', itemId: `story:${e.id}`, message: 'Teks adegan masih draf; perlu ditinjau' })
 }
 
 // Kontak bantuan yang belum diverifikasi.

@@ -1,0 +1,15 @@
+{
+  "events": [
+    {
+      "id": "gangguan-kereta",
+      "title": "Kereta berhenti sejenak",
+      "panels": [
+        "Kereta belum bisa berangkat dari Garut karena gangguan teknis. Petugas memeriksanya dengan tenang, dan penumpang diminta menunggu.",
+        "{namaP} dan {namaL} pulang sebentar ke rumah masing-masing. Mereka beristirahat, menulis jurnal singkat, dan menerima pesan dukungan dari keluarga dan sahabat.",
+        "Setelah kereta selesai diperiksa, keduanya kembali ke peron dan naik lagi. Perjalanan berlanjut ke Bandung."
+      ],
+      "message": "Berhenti sejenak bukan akhir perjalanan.",
+      "draft": true
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import uiTextJson from './ui-text.json'
 import referencesJson from './references.json'
 import libraryJson from './library.json'
 import placesJson from './places.json'
+import storyEventsJson from './story-events.json'
 import {
   charactersSchema,
   contentConfigSchema,
@@ -18,6 +19,7 @@ import {
   helpContactsFileSchema,
   libraryFileSchema,
   placesFileSchema,
+  storyEventsFileSchema,
   referencesFileSchema,
   stationFileSchema,
   uiTextSchema,
@@ -35,6 +37,8 @@ export const uiText = uiTextSchema.parse(uiTextJson)
 export const references = referencesFileSchema.parse(referencesJson).references
 export const library = libraryFileSchema.parse(libraryJson)
 export const places = placesFileSchema.parse(placesJson)
+/** Isi adegan peristiwa cerita. Peristiwa tanpa isi belum tersedia di prototipe. */
+export const storyEvents = storyEventsFileSchema.parse(storyEventsJson).events
 
 export type Variant = 'utama' | 'ringan'
 

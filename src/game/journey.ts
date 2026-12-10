@@ -92,6 +92,8 @@ export function isHarapanUnlocked(journey: JourneyState): boolean {
 /**
  * Memasuki stasiun yang terbuka. Kemajuan yang sudah ada tidak pernah diubah,
  * sehingga stasiun yang selesai dapat dikunjungi lagi tanpa mengubah tiket atau poin (Bagian 9 butir 7).
+ * Peristiwa pembuka stasiun (mis. gempa ringan di Stasiun 2) masuk antrean saat stasiun dimasuki,
+ * sekali saja (aturan 6).
  */
 export function enterStation(journey: JourneyState, n: StationNumber, obstacleIds: readonly string[]): JourneyState {
   if (!isStationUnlocked(journey, n)) throw new Error(`Stasiun ${n} masih terkunci`)
@@ -101,6 +103,7 @@ export function enterStation(journey: JourneyState, n: StationNumber, obstacleId
     ...journey,
     position: n,
     stations: existing ? journey.stations : { ...journey.stations, [`${n}`]: createStationProgress(n, obstacleIds) },
+    storyEventQueue: eventsForTrigger({ type: 'arrive', station: n }, journey.storyEventsSeen),
   }
 }
 
@@ -134,7 +137,9 @@ export function leaveHalteJedaInJourney(journey: JourneyState, exit: HalteJedaEx
 
 /**
  * Kereta berangkat ke pemberhentian berikutnya setelah pemain memilih lanjut (Bagian 9 butir 3).
- * Memasukkan peristiwa cerita yang dipicu keberangkatan dan kedatangan ke antrean.
+ * Memasukkan peristiwa cerita yang dipicu keberangkatan ke antrean. Peristiwa pembuka stasiun
+ * tujuan baru muncul saat stasiun itu dimasuki (enterStation), sehingga stasiun yang belum
+ * tersedia di prototipe tidak menahan pemain di adegan tanpa isi.
  */
 export function departToNext(journey: JourneyState): JourneyState {
   assertNoPendingEvent(journey)
@@ -146,10 +151,7 @@ export function departToNext(journey: JourneyState): JourneyState {
   const to: MapPosition = from === 4 ? 'harapan' : ((from + 1) as StationNumber)
   if (to === 'harapan' && !isHarapanUnlocked(journey)) throw new Error('Stasiun Harapan masih terkunci')
 
-  const seen = journey.storyEventsSeen
-  const departEvents = eventsForTrigger({ type: 'depart', station: from }, seen)
-  const arriveEvents = to === 'harapan' ? [] : eventsForTrigger({ type: 'arrive', station: to }, [...seen, ...departEvents])
-  return { ...journey, position: to, storyEventQueue: [...departEvents, ...arriveEvents] }
+  return { ...journey, position: to, storyEventQueue: eventsForTrigger({ type: 'depart', station: from }, journey.storyEventsSeen) }
 }
 
 /**

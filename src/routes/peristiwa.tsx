@@ -1,0 +1,86 @@
+import { Navigate, createFileRoute, useNavigate } from '@tanstack/react-router'
+import { House, NotebookPen, TrainFront, type LucideIcon } from 'lucide-react'
+import { useState } from 'react'
+import { buttonClass } from '@/components/ui/button'
+import { PageHeading } from '@/components/ui/PageHeading'
+import { fillCharacterNames, storyEvents } from '@/content'
+import { currentStoryEvent, resolveStoryEvent } from '@/game/journey'
+import type { StoryEventExit } from '@/game/storyEvents'
+import { t } from '@/lib/text'
+import { useJourney } from '@/state/journey'
+
+export const Route = createFileRoute('/peristiwa')({ component: Peristiwa })
+
+/** Ikon dekoratif per panel; teks panel sudah memuat seluruh isi adegan. */
+const PANEL_ICONS: Record<string, readonly LucideIcon[]> = {
+  'gangguan-kereta': [TrainFront, NotebookPen, House],
+}
+
+/**
+ * Peristiwa cerita sebagai tiga panel statis (Bagian 8): dapat dilewati tanpa konsekuensi
+ * (aturan 5), tidak dipicu jawaban (aturan 6), tanpa animasi, kilatan, atau suara.
+ */
+function Peristiwa() {
+  const { journey, save } = useJourney()
+  const navigate = useNavigate()
+  const [panel, setPanel] = useState(0)
+
+  if (!journey) return <Navigate to="/" />
+  const eventId = currentStoryEvent(journey)
+  if (!eventId) return <Navigate to="/peta" />
+  const event = storyEvents.find((e) => e.id === eventId)
+
+  const close = (exit: StoryEventExit) => {
+    const next = resolveStoryEvent(journey, exit)
+    save(next)
+    setPanel(0)
+    if (!currentStoryEvent(next)) void navigate({ to: '/peta' })
+  }
+
+  if (!event) {
+    // Adegan belum punya isi di prototipe: tetap dapat dilewati.
+    return (
+      <div className="space-y-4">
+        <PageHeading>{t('station.comingSoon')}</PageHeading>
+        <button type="button" className={buttonClass('primary')} onClick={() => close('lewati')}>
+          {t('story.skip')}
+        </button>
+      </div>
+    )
+  }
+
+  const isLast = panel === event.panels.length - 1
+  const Icon = PANEL_ICONS[event.id]?.[panel] ?? TrainFront
+
+  return (
+    <div className="space-y-6">
+      <PageHeading>{event.title}</PageHeading>
+      <p className="font-bold text-ink-soft" aria-live="polite">
+        {t('story.progress', { nomor: panel + 1, total: event.panels.length })}
+      </p>
+      <figure className="space-y-4 rounded-3xl bg-sky p-6">
+        <span aria-hidden className="grid size-20 place-items-center rounded-full border-3 border-ink bg-paper">
+          <Icon className="size-10" />
+        </span>
+        <figcaption className="text-lg">{fillCharacterNames(event.panels[panel]!)}</figcaption>
+      </figure>
+      {isLast && <p className="rounded-2xl bg-butter p-4 text-lg font-extrabold">{event.message}</p>}
+      <div className="flex flex-col gap-3 sm:flex-row">
+        {isLast ? (
+          <button type="button" className={buttonClass('primary')} onClick={() => close('selesai')}>
+            {t('story.done')}
+          </button>
+        ) : (
+          <button type="button" className={buttonClass('primary')} onClick={() => setPanel((p) => p + 1)}>
+            {t('story.next')}
+          </button>
+        )}
+        {!isLast && (
+          <button type="button" className={buttonClass('secondary')} onClick={() => close('lewati')}>
+            {t('story.skip')}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}

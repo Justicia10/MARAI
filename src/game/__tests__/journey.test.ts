@@ -37,6 +37,8 @@ function withFourTickets(): JourneyState {
   return j
 }
 
+const S2_IDS = ['S2-R1', 'S2-R2', 'S2-R3']
+
 describe('Kunci stasiun (Bagian 9)', () => {
   it('Stasiun 1 terkunci sampai Cek Awal selesai', () => {
     const j = newJourney()
@@ -96,20 +98,31 @@ describe('Aturan 6 — peristiwa cerita', () => {
     expect(j.storyEventsSeen).toEqual([])
   })
 
-  it('gangguan kereta muncul saat berangkat setelah tiket Stasiun 1, lalu gempa ringan di pembuka Stasiun 2', () => {
+  it('gangguan kereta muncul saat berangkat setelah tiket Stasiun 1', () => {
     const j = departToNext(withStation1Done())
     expect(j.position).toBe(2)
-    expect(j.storyEventQueue).toEqual(['gangguan-kereta', 'gempa-ringan'])
+    expect(j.storyEventQueue).toEqual(['gangguan-kereta'])
     expect(currentStoryEvent(j)).toBe('gangguan-kereta')
+  })
+
+  it('gempa ringan muncul di pembuka Stasiun 2, yaitu saat Stasiun 2 dimasuki', () => {
+    let j = resolveStoryEvent(departToNext(withStation1Done()), 'selesai')
+    // Tiba di Stasiun 2 (posisi peta) belum memutar gempa; stasiun belum dimasuki.
+    expect(j.storyEventQueue).toEqual([])
+    j = enterStation(j, 2, S2_IDS)
+    expect(j.storyEventQueue).toEqual(['gempa-ringan'])
+    // Masuk lagi setelah gempa dilihat tidak memutarnya ulang.
+    j = resolveStoryEvent(j, 'lewati')
+    expect(enterStation(j, 2, S2_IDS).storyEventQueue).toEqual([])
   })
 
   it('peristiwa cerita muncul sekali saja; kembali dan berangkat lagi tidak memutarnya ulang', () => {
     let j = departToNext(withStation1Done())
-    j = resolveStoryEvent(resolveStoryEvent(j, 'selesai'), 'lewati')
+    j = resolveStoryEvent(j, 'selesai')
     j = visitStation(j, 1)
     j = departToNext(j)
     expect(j.storyEventQueue).toEqual([])
-    expect(j.storyEventsSeen).toEqual(['gangguan-kereta', 'gempa-ringan'])
+    expect(j.storyEventsSeen).toEqual(['gangguan-kereta'])
   })
 
   it('selama peristiwa tampil, jawaban dan perpindahan ditahan', () => {
