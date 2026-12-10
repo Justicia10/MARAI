@@ -12,6 +12,7 @@ import referencesJson from './references.json'
 import libraryJson from './library.json'
 import placesJson from './places.json'
 import storyEventsJson from './story-events.json'
+import illustrationsJson from './illustrations.json'
 import {
   charactersSchema,
   contentConfigSchema,
@@ -20,6 +21,7 @@ import {
   libraryFileSchema,
   placesFileSchema,
   storyEventsFileSchema,
+  illustrationsFileSchema,
   referencesFileSchema,
   stationFileSchema,
   uiTextSchema,
@@ -39,6 +41,7 @@ export const library = libraryFileSchema.parse(libraryJson)
 export const places = placesFileSchema.parse(placesJson)
 /** Isi adegan peristiwa cerita. Peristiwa tanpa isi belum tersedia di prototipe. */
 export const storyEvents = storyEventsFileSchema.parse(storyEventsJson).events
+export const illustrations = illustrationsFileSchema.parse(illustrationsJson).slots
 
 export type Variant = 'utama' | 'ringan'
 

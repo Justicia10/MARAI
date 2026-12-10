@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
-import { TrainMark } from '@/components/TrainMark'
+import { Illustration } from '@/components/Illustration'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { NEW_JOURNEY_CONFIRMATION } from '@/game/journey'
@@ -25,7 +25,7 @@ function Mulai() {
 
   return (
     <div className="space-y-6">
-      <TrainMark className="w-full max-w-xs" />
+      <Illustration slot="a2-mulai" className="w-full max-w-sm rounded-3xl" />
       <PageHeading>Main Bareng Raisa</PageHeading>
       <p className="text-lg">{t('start.tagline')}</p>
       <p className="rounded-2xl border-2 border-sky-deep bg-sky p-4">{t('start.notice')}</p>

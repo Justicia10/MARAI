@@ -2,6 +2,7 @@ import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { ChoiceGroup } from '@/components/ChoiceGroup'
 import { buttonClass } from '@/components/ui/button'
+import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { cekAwalItems } from '@/content'
 import { nextEvaluationItemId } from '@/game/evaluation'
@@ -27,6 +28,7 @@ function CekAwal() {
   if (nextId === null) {
     return (
       <div className="space-y-4">
+        <Illustration slot="a14-cek-awal" className="w-32 rounded-2xl" />
         <PageHeading>{t('cekAwal.doneTitle')}</PageHeading>
         <p>{t('cekAwal.doneBody')}</p>
         <Link to="/peta" className={buttonClass('primary')}>

@@ -45,6 +45,7 @@ src/content/           bank soal & teks (JSON) — SATU-SATUNYA tempat konten
   evaluation/set-a.json, set-b.json
   config.json          butir Cek Awal yang dipakai
   places.json          kota, stasiun acuan, tempat ikonik, catatan jalur
+  illustrations.json   slot ilustrasi: file, alt, dekoratif, sementara (file di src/assets/ilustrasi/)
   story-events.json     teks panel peristiwa cerita (draf; gempa ringan menyusul bersama Stasiun 2)
   characters.json      nama karakter (token {namaP}/{namaL})
   help-contacts.json   kontak bantuan (ditinjau ulang menjelang rilis)

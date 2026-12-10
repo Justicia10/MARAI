@@ -27,6 +27,7 @@ import {
   libraryFileSchema,
   placesFileSchema,
   storyEventsFileSchema,
+  illustrationsFileSchema,
   referencesFileSchema,
   stationFileSchema,
   uiTextSchema,
@@ -101,6 +102,7 @@ const references = load(join(contentDir, 'references.json'), referencesFileSchem
 load(join(contentDir, 'library.json'), libraryFileSchema)
 const places = load(join(contentDir, 'places.json'), placesFileSchema)
 const storyEventsFile = load(join(contentDir, 'story-events.json'), storyEventsFileSchema)
+const illustrationsFile = load(join(contentDir, 'illustrations.json'), illustrationsFileSchema)
 
 const knownRefs = new Set(references?.references.map((r) => r.ref) ?? [])
 
@@ -175,6 +177,27 @@ for (const e of storyEventsFile?.events ?? []) {
     }
   }
   if (e.draft) findings.push({ severity: 'warning', itemId: `story:${e.id}`, message: 'Teks adegan masih draf; perlu ditinjau' })
+}
+
+// Ilustrasi: file harus ada; alt tidak boleh memuat frasa terlarang; gambar sementara diberi peringatan.
+const assetDir = process.argv[3] ? resolve(process.argv[3]) : join(root, 'src', 'assets', 'ilustrasi')
+const placeholders = (illustrationsFile?.slots ?? []).filter((s) => s.placeholder).length
+for (const slot of illustrationsFile?.slots ?? []) {
+  if (!existsSync(join(assetDir, slot.file))) {
+    findings.push({ severity: 'error', itemId: `ilustrasi:${slot.id}`, message: `File ${slot.file} tidak ada di src/assets/ilustrasi` })
+  }
+  findings.push(...checkUiText(`ilustrasi:${slot.id}`, slot.alt))
+}
+const slotIds = new Set((illustrationsFile?.slots ?? []).map((s) => s.id))
+const referenced = [
+  ...(places?.stations ?? []).flatMap((p) => Object.values(p.images ?? {})),
+  ...(storyEventsFile?.events ?? []).flatMap((e) => e.images ?? []),
+]
+for (const id of referenced) {
+  if (illustrationsFile && !slotIds.has(id)) findings.push({ severity: 'error', itemId: `ilustrasi:${id}`, message: 'Slot dirujuk tetapi tidak ada di illustrations.json' })
+}
+if (placeholders > 0) {
+  findings.push({ severity: 'warning', itemId: 'ilustrasi', message: `${placeholders} ilustrasi masih gambar sementara; ganti dengan aset ilustrator` })
 }
 
 // Kontak bantuan yang belum diverifikasi.

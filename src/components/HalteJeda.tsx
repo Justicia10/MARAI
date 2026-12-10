@@ -1,6 +1,7 @@
 import { Armchair } from 'lucide-react'
 import type { HalteCard } from '@/content/schema'
 import { buttonClass } from '@/components/ui/button'
+import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
 import { t } from '@/lib/text'
 
@@ -14,6 +15,7 @@ export function HalteJeda({ card, onRetry, onSkip }: { card: HalteCard; onRetry:
         </span>
         <PageHeading className="text-2xl font-extrabold">{t('halte.title')}</PageHeading>
       </div>
+      <Illustration slot="a9-halte" className="w-full rounded-2xl" />
       <p>{t('halte.message')}</p>
       <section aria-labelledby="halte-card" className="rounded-2xl bg-paper p-4">
         <h2 id="halte-card" className="font-extrabold">

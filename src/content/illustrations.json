@@ -1,0 +1,17 @@
+{
+  "slots": [
+    { "id": "a1-kereta", "file": "a1-kereta.svg", "alt": "", "decorative": true, "placeholder": true },
+    { "id": "a2-mulai", "file": "a2-mulai.svg", "alt": "Nala dan Raka berdiri di samping kereta MARAI, siap berangkat", "decorative": false, "placeholder": true },
+    { "id": "a3-peta-latar", "file": "a3-peta-latar.svg", "alt": "", "decorative": true, "placeholder": true },
+    { "id": "a5-garut-kecil", "file": "a5-garut-kecil.svg", "alt": "Ilustrasi Stasiun Garut", "decorative": false, "placeholder": true },
+    { "id": "a6-garut-besar", "file": "a6-garut-besar.svg", "alt": "Peron Stasiun Garut pada pagi hari, dengan Gunung Papandayan di kejauhan", "decorative": false, "placeholder": true },
+    { "id": "a7-papandayan", "file": "a7-papandayan.svg", "alt": "Ilustrasi Gunung Papandayan di Garut", "decorative": false, "placeholder": true },
+    { "id": "a8-terkunci", "file": "a8-terkunci.svg", "alt": "Stasiun terkunci", "decorative": false, "placeholder": true },
+    { "id": "a9-halte", "file": "a9-halte.svg", "alt": "Nala dan Raka duduk di halte kecil sambil membaca kartu materi", "decorative": false, "placeholder": true },
+    { "id": "a10-gangguan-1", "file": "a10-gangguan-1.svg", "alt": "Petugas memeriksa kereta yang berhenti di Stasiun Garut", "decorative": false, "placeholder": true },
+    { "id": "a11-gangguan-2", "file": "a11-gangguan-2.svg", "alt": "Nala dan Raka beristirahat dan menulis jurnal di rumah masing-masing", "decorative": false, "placeholder": true },
+    { "id": "a12-gangguan-3", "file": "a12-gangguan-3.svg", "alt": "Nala dan Raka kembali ke peron dan naik kereta", "decorative": false, "placeholder": true },
+    { "id": "a13-tiket", "file": "a13-tiket.svg", "alt": "", "decorative": true, "placeholder": true },
+    { "id": "a14-cek-awal", "file": "a14-cek-awal.svg", "alt": "Nala dan Raka bersiap di loket sebelum berangkat", "decorative": false, "placeholder": true }
+  ]
+}
