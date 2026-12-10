@@ -8,6 +8,7 @@ import {
   departToNext,
   earnedTickets,
   enterStation,
+  getStation,
   isHarapanUnlocked,
   isStationUnlocked,
   leaveHalteJedaInJourney,
@@ -19,7 +20,7 @@ import {
 } from '../journey'
 import { createPracticeRun } from '../practice'
 import { afterStoryEvent } from '../storyEvents'
-import { createStationProgress } from '../progress'
+import { createStationProgress, obstacleProgressCount } from '../progress'
 import { cekAwalItems, contentConfig } from '../../content'
 import { r1, r2, r3, solve } from './fixtures'
 import { S1_IDS, answer, newJourney, withCekAwalDone, withStation1Done } from './journeyFixtures'
@@ -213,5 +214,18 @@ describe('Aturan 9 — evaluasi terpisah dari poin perjalanan', () => {
     const j = withCekAwalDone()
     const after = withStation1Done()
     expect(after.cekAwal).toEqual(j.cekAwal)
+  })
+})
+
+// Bagian 9: indikator peta menampilkan rintangan selesai/total; ikut aturan 3 (selesai = tindakan dan alasan benar).
+describe('Indikator rintangan selesai (Bagian 9)', () => {
+  it('menghitung rintangan yang tindakan dan alasannya sudah benar', () => {
+    let j = enterStation(withCekAwalDone(), 1, S1_IDS)
+    expect(obstacleProgressCount(getStation(j, 1)!)).toEqual({ done: 0, total: 3 })
+    j = answer(j, r1, ['keliru', 'benar'])
+    expect(obstacleProgressCount(getStation(j, 1)!)).toEqual({ done: 0, total: 3 })
+    j = answer(j, r1, ['benar'])
+    expect(obstacleProgressCount(getStation(j, 1)!)).toEqual({ done: 1, total: 3 })
+    expect(obstacleProgressCount(getStation(withStation1Done(), 1)!)).toEqual({ done: 3, total: 3 })
   })
 })

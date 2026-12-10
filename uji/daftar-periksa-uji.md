@@ -37,7 +37,8 @@ Untuk setiap layar, centang bila sesuai dengan yang diharapkan.
 | Mulai → Mulai perjalanan baru | Dialog dibacakan beserta judul dan isinya; fokus tidak keluar dari dialog; tombol **Batal** menutupnya. | [ ] |
 | Cek Awal | “Kasus 1 dari 12” terbaca; setiap pilihan terbaca lengkap dengan hurufnya (mis. “A. …”); kelompok “Apa yang sebaiknya dilakukan?” dan “Alasan yang paling tepat” terbaca sebagai dua kelompok terpisah. | [ ] |
 | Cek Awal | Menekan **Simpan jawaban** tanpa memilih memunculkan pesan “Pilih satu tindakan dan satu alasan dulu.” yang langsung dibacakan. | [ ] |
-| Peta | Stasiun terbaca berurutan dari START ke Stasiun Harapan; status “Terkunci”, “Kamu di sini”, dan “Tiket didapat” terbaca sebagai teks. | [ ] |
+| Peta | Stasiun terbaca berurutan dari START ke Stasiun Harapan; status “Terkunci”, “Kamu di sini”, dan “Tiket didapat” terbaca sebagai teks; “Tiket terkumpul” dan “Rintangan selesai: x dari y” terbaca. | [ ] |
+| Stasiun Harapan | Daftar “Kenangan perjalanan” terbaca dengan empat nama tiket. | [ ] |
 | Pembuka stasiun | Dialog terbaca dengan nama pembicara; materi yang muncul setelah **Lanjut** dibacakan. | [ ] |
 | Rintangan | Langkah (“Langkah 1 dari 2: pilih tindakan”) terbaca. Setelah mengirim, hasil “Tepat” atau “Belum tepat” beserta umpan baliknya dibacakan tanpa perlu mencari. | [ ] |
 | Rintangan | Pilihan yang sudah dicoba terbaca sebagai tidak aktif dan berlabel “Sudah dicoba”. | [ ] |

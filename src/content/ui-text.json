@@ -246,5 +246,10 @@
   "settings.narration.noVoice": "Perangkat ini belum menyediakan suara bahasa Indonesia, sehingga narasi bisa terdengar dengan logat lain. Suara bahasa Indonesia biasanya dapat ditambahkan di pengaturan bahasa atau teks-ke-ucapan perangkat.",
   "settings.narration.unsupported": "Browser ini tidak mendukung narasi suara. Semua narasi tetap dapat dibaca sebagai teks.",
   "narration.listen": "Dengarkan",
-  "narration.stop": "Hentikan suara"
+  "narration.stop": "Hentikan suara",
+  "start.disclaimer": "MARAI bukan alat diagnosis dan bukan pengganti konsultasi dengan tenaga kesehatan, psikolog, atau konselor. Semua kasus, tokoh, dan unggahan di dalamnya fiktif.",
+  "map.obstacles": "Rintangan selesai: {selesai} dari {total}",
+  "map.tickets": "Tiket terkumpul: {jumlah} dari {total}",
+  "harapan.ticketsTitle": "Kenangan perjalanan",
+  "harapan.ticketsNote": "Tiket ini adalah kenangan belajarmu di setiap stasiun, bukan sertifikat kesiapan menikah."
 }
