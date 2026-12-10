@@ -27,6 +27,23 @@ export interface EvaluationRun {
   answers: Record<string, EvaluationAnswer>
 }
 
+/**
+ * Urutan set untuk penelitian (Bagian 11A): 'tetap' = Set A di Cek Awal, Set B di Cek Akhir;
+ * 'acak' = sebagian pemain mendapat Set B lebih dulu. Bawaan prototipe: 'tetap'.
+ */
+export type SetOrderMode = 'tetap' | 'acak'
+
+/** Set untuk Cek Awal. `random` disuntikkan agar dapat dites (mengembalikan [0, 1)). */
+export function chooseCekAwalSet(mode: SetOrderMode, random: () => number): EvaluationSet {
+  if (mode === 'tetap') return 'A'
+  return random() < 0.5 ? 'A' : 'B'
+}
+
+/** Cek Akhir selalu memakai set yang tidak dipakai di Cek Awal. */
+export function otherSet(set: EvaluationSet): EvaluationSet {
+  return set === 'A' ? 'B' : 'A'
+}
+
 export function createEvaluationRun(
   phase: EvaluationPhase,
   set: EvaluationSet,
@@ -34,6 +51,7 @@ export function createEvaluationRun(
 ): EvaluationRun {
   if (itemIds.length === 0) throw new Error('Evaluasi harus punya minimal satu kasus')
   if (new Set(itemIds).size !== itemIds.length) throw new Error('ID kasus evaluasi tidak boleh ganda')
+  if (itemIds.some((id) => !id.startsWith(set))) throw new Error(`Semua kasus harus dari Set ${set}`)
   return { phase, set, itemIds: [...itemIds], answers: {} }
 }
 

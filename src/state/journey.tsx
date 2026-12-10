@@ -3,7 +3,8 @@
  * menyimpan state terakhir dan menulisnya ke localStorage lewat src/lib/storage.ts.
  */
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
-import { contentConfig } from '@/content'
+import { contentConfig, evaluationItemIds } from '@/content'
+import { chooseCekAwalSet } from '@/game/evaluation'
 import { NEW_JOURNEY_CONFIRMATION, createJourney, startNewJourney, type JourneyState } from '@/game/journey'
 import { clearJourney, loadJourney, saveJourney, type KeyValueStorage } from '@/lib/storage'
 
@@ -44,14 +45,16 @@ export function JourneyProvider({
 
   const begin = useCallback(() => {
     if (journey) throw new Error('Perjalanan sudah ada; gunakan restart dengan konfirmasi')
-    const next = createJourney(contentConfig.cekAwalItems)
+    const set = chooseCekAwalSet(contentConfig.researchSetOrder, Math.random)
+    const next = createJourney(evaluationItemIds[set], set)
     save(next)
     return next
   }, [journey, save])
 
   const restart = useCallback(
     (confirmation: string) => {
-      const next = startNewJourney(confirmation, contentConfig.cekAwalItems)
+      const set = chooseCekAwalSet(contentConfig.researchSetOrder, Math.random)
+      const next = startNewJourney(confirmation, evaluationItemIds[set], set)
       if (storage === undefined) clearJourney(NEW_JOURNEY_CONFIRMATION)
       else clearJourney(NEW_JOURNEY_CONFIRMATION, storage)
       save(next)

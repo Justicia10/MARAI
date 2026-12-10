@@ -3,7 +3,7 @@ import { Award, BookOpen, CheckCircle2, Lightbulb } from 'lucide-react'
 import { useState } from 'react'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { cekAkhirItems, cekAwalItems } from '@/content'
+import { evaluationItemsFor } from '@/content'
 import type { EvaluationItem } from '@/content/schema'
 import { STATION_NUMBERS } from '@/game/constants'
 import { compareEvaluations, isCaseCorrect, scoreEvaluation, type EvaluationRun } from '@/game/evaluation'
@@ -29,8 +29,10 @@ function Hasil() {
   // Pembahasan Cek Awal baru dibuka setelah perjalanan selesai (aturan 9).
   if (earnedTickets(journey).length < STATION_NUMBERS.length) return <Navigate to="/peta" />
 
-  const awal = scoreEvaluation(journey.cekAwal, cekAwalItems)
-  const akhir = scoreEvaluation(journey.cekAkhir, cekAkhirItems)
+  const awalItems = evaluationItemsFor(journey.cekAwal)
+  const akhirItems = evaluationItemsFor(journey.cekAkhir)
+  const awal = scoreEvaluation(journey.cekAwal, awalItems)
+  const akhir = scoreEvaluation(journey.cekAkhir, akhirItems)
   const rows = compareEvaluations(DOMAINS, awal, akhir)
   const reread = STATION_NUMBERS.flatMap((n) => {
     const s = getStation(journey, n)
@@ -54,7 +56,7 @@ function Hasil() {
         </h2>
         <ul className="space-y-3">
           {rows.map((row) => {
-            const related = relatedObstacles(row.domain)
+            const related = relatedObstacles(akhirItems, row.domain)
             return (
               <li key={row.domain} className="rounded-2xl border-2 border-sky-deep p-4">
                 <h3 className="font-extrabold">{t(domainLabelKey(row.domain))}</h3>
@@ -88,8 +90,8 @@ function Hasil() {
         <h2 id="pembahasan" className="text-xl font-extrabold">
           {t('results.discussion')}
         </h2>
-        <Discussion title={t('results.discussionAwal')} run={journey.cekAwal} items={cekAwalItems} />
-        <Discussion title={t('results.discussionAkhir')} run={journey.cekAkhir} items={cekAkhirItems} />
+        <Discussion title={t('results.discussionAwal')} run={journey.cekAwal} items={awalItems} />
+        <Discussion title={t('results.discussionAkhir')} run={journey.cekAkhir} items={akhirItems} />
       </section>
 
       <Reflection />
@@ -116,8 +118,8 @@ function Hasil() {
 }
 
 /** Rintangan terkait untuk satu ranah, dari butir Cek Akhir (Bagian 11C). */
-function relatedObstacles(domain: string): string[] {
-  const ids = cekAkhirItems.filter((i) => i.domain === domain).flatMap((i) => i.relatedObstacles)
+function relatedObstacles(items: readonly EvaluationItem[], domain: string): string[] {
+  const ids = items.filter((i) => i.domain === domain).flatMap((i) => i.relatedObstacles)
   return [...new Set(ids)]
 }
 

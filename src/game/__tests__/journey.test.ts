@@ -202,7 +202,7 @@ describe('Aturan 9 — evaluasi terpisah dari poin perjalanan', () => {
   it('hasil Cek Awal tidak memengaruhi poin, bintang, tiket, maupun kemajuan stasiun', () => {
     const allCorrect = playStation1(true)
     const allWrong = playStation1(false)
-    expect(scoreEvaluation(allCorrect.cekAwal, cekAwalItems).correct).toBe(6)
+    expect(scoreEvaluation(allCorrect.cekAwal, cekAwalItems).correct).toBe(12)
     expect(scoreEvaluation(allWrong.cekAwal, cekAwalItems).correct).toBe(0)
     expect(allWrong.stations).toEqual(allCorrect.stations)
     expect(stationSummary(allWrong.stations['1']!)).toEqual(stationSummary(allCorrect.stations['1']!))

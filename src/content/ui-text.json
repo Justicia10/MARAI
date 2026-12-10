@@ -139,7 +139,7 @@
   "results.title": "Hasil belajarmu",
   "results.total": "Kasus tepat pada percobaan pertama: Cek Awal {awal} dari {totalAwal}, Cek Akhir {akhir} dari {totalAkhir}.",
   "results.note": "Hasil ini menggambarkan pemahaman pada kasus permainan, bukan kesiapan atau kelayakan menikah.",
-  "results.shortCekAwal": "Cek Awal di prototipe ini memakai {totalAwal} kasus, satu per ranah, sehingga jumlah kasus kedua set berbeda.",
+  "results.shortCekAwal": "Cek Awal pada perjalanan ini dimulai dengan versi lama yang memakai {totalAwal} kasus, sehingga jumlah kasus kedua set berbeda.",
   "results.byDomain": "Per ranah",
   "results.domainRow": "Cek Awal {awal} dari {totalAwal} · Cek Akhir {akhir} dari {totalAkhir}",
   "results.allCorrect": "Sudah tepat pada semua kasus Cek Akhir",

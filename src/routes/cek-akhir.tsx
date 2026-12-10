@@ -2,7 +2,7 @@ import { Link, Navigate, createFileRoute } from '@tanstack/react-router'
 import { EvaluationCase } from '@/components/EvaluationCase'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { cekAkhirItems } from '@/content'
+import { evaluationItemsFor } from '@/content'
 import { nextEvaluationItemId } from '@/game/evaluation'
 import { answerCekAkhir } from '@/game/journey'
 import { t } from '@/lib/text'
@@ -33,8 +33,9 @@ function CekAkhir() {
     )
   }
 
-  const index = cekAkhirItems.findIndex((i) => i.id === nextId)
-  const item = cekAkhirItems[index]!
+  const items = evaluationItemsFor(run)
+  const index = items.findIndex((i) => i.id === nextId)
+  const item = items[index]!
   const isFirst = Object.keys(run.answers).length === 0
 
   return (
@@ -43,8 +44,8 @@ function CekAkhir() {
       title={t('cekAkhir.title')}
       item={item}
       index={index}
-      total={cekAkhirItems.length}
-      intro={isFirst ? t('cekAkhir.intro', { total: cekAkhirItems.length }) : undefined}
+      total={items.length}
+      intro={isFirst ? t('cekAkhir.intro', { total: items.length }) : undefined}
       onSubmit={(answer) => save(answerCekAkhir(journey, item, answer))}
     />
   )

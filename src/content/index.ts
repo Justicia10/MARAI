@@ -132,6 +132,20 @@ export function selectEvaluationItems(items: readonly EvaluationItem[], ids: rea
 export const cekAwalItems = selectEvaluationItems(evaluationSetA.items, contentConfig.cekAwalItems)
 export const cekAkhirItems = selectEvaluationItems(evaluationSetB.items, contentConfig.cekAkhirItems)
 
+/** ID butir yang dipakai per set, dari config.json. */
+export const evaluationItemIds: Record<'A' | 'B', readonly string[]> = {
+  A: contentConfig.cekAwalItems,
+  B: contentConfig.cekAkhirItems,
+}
+
+/**
+ * Butir untuk satu evaluasi, sesuai set dan daftar ID yang tersimpan di catatannya.
+ * Simpanan lama tetap memakai daftar kasusnya sendiri meski config.json berubah.
+ */
+export function evaluationItemsFor(run: { set: 'A' | 'B'; itemIds: readonly string[] }): EvaluationItem[] {
+  return selectEvaluationItems(run.set === 'A' ? evaluationSetA.items : evaluationSetB.items, run.itemIds)
+}
+
 /** Mengganti token {namaP}/{namaL} dengan nama karakter. */
 export function fillCharacterNames(text: string, names: Characters = characters): string {
   return text.replace(/\{(namaP|namaL)\}/g, (_, key: 'namaP' | 'namaL') => names[key])

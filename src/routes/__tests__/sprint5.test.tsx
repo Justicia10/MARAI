@@ -1,8 +1,16 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { cekAkhirItems, places, storyEvents } from '@/content'
-import { currentStoryEvent, departToNext, enterStation, resolveStoryEvent, type JourneyState } from '@/game/journey'
+import { cekAkhirItems, evaluationItemIds, evaluationItemsFor, places, storyEvents } from '@/content'
+import {
+  answerCekAkhir,
+  currentStoryEvent,
+  departToNext,
+  enterStation,
+  resolveStoryEvent,
+  startCekAkhir,
+  type JourneyState,
+} from '@/game/journey'
 import { STORAGE_KEY, parseStoredJourney } from '@/game/persistence'
 import { S1_IDS, answer, withAllStationsDone, withCekAwalDone, withStation1Done } from '@/game/__tests__/journeyFixtures'
 import { stationContent } from '@/lib/stations'
@@ -144,7 +152,7 @@ describe('Stasiun Harapan (aturan 8 dan 9; Bagian 10–11)', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: t('results.title') })).toBeInTheDocument()
     expect(
-      screen.getByText(t('results.total', { awal: 6, totalAwal: 6, akhir: cekAkhirItems.length - 1, totalAkhir: cekAkhirItems.length })),
+      screen.getByText(t('results.total', { awal: 12, totalAwal: 12, akhir: cekAkhirItems.length - 1, totalAkhir: cekAkhirItems.length })),
     ).toBeInTheDocument()
     expect(screen.getByText(t('results.note'))).toBeInTheDocument()
     // Satu ranah (B1.1 keliru) ditandai untuk dipelajari kembali, dengan tautan rintangan terkait.
@@ -164,6 +172,30 @@ describe('Stasiun Harapan (aturan 8 dan 9; Bagian 10–11)', () => {
     await user.click(screen.getByRole('button', { name: t('results.reviewed') }))
     expect(await screen.findByText(t('badge.body'))).toBeInTheDocument()
     expect(stored(storage).badgeEarned).toBe(true)
+  })
+})
+
+describe('Simpanan lama dengan Cek Awal 6 kasus', () => {
+  it('hasil memakai daftar kasus tersimpan dan menjelaskan perbedaan jumlah', async () => {
+    const shortIds = ['A1.1', 'A2.1', 'A3.1', 'A4.1', 'A5.1', 'A6.1']
+    const awalItems = evaluationItemsFor({ set: 'A', itemIds: shortIds })
+    let j = withAllStationsDone(undefined, skipAll)
+    j = {
+      ...j,
+      cekAwal: {
+        phase: 'cek-awal',
+        set: 'A',
+        itemIds: shortIds,
+        answers: Object.fromEntries(awalItems.map((i) => [i.id, { action: i.answerKey, reason: i.reasonKey }])),
+      },
+    }
+    j = cekAkhirItems.reduce(
+      (acc, item) => answerCekAkhir(acc, item, { action: item.answerKey, reason: item.reasonKey }),
+      startCekAkhir(j, evaluationItemIds.B),
+    )
+    renderApp('/hasil', memoryStorage(j))
+    expect(await screen.findByText(t('results.total', { awal: 6, totalAwal: 6, akhir: 12, totalAkhir: 12 }))).toBeInTheDocument()
+    expect(screen.getByText(t('results.shortCekAwal', { totalAwal: 6 }))).toBeInTheDocument()
   })
 })
 

@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { Illustration } from '@/components/Illustration'
 import { buttonClass } from '@/components/ui/button'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { contentConfig, places } from '@/content'
-import { currentStoryEvent, isCekAkhirDone, isHarapanUnlocked, startCekAkhir } from '@/game/journey'
+import { evaluationItemIds, places } from '@/content'
+import { cekAkhirSet, currentStoryEvent, isCekAkhirDone, isHarapanUnlocked, startCekAkhir } from '@/game/journey'
 import { t, type UiKey } from '@/lib/text'
 import { useJourney } from '@/state/journey'
 
@@ -30,7 +30,7 @@ function Harapan() {
   const isLast = part === CLOSING.length - 1
   const done = isCekAkhirDone(journey)
   const begin = () => {
-    save(startCekAkhir(journey, contentConfig.cekAkhirItems))
+    save(startCekAkhir(journey, evaluationItemIds[cekAkhirSet(journey)]))
     void navigate({ to: '/cek-akhir' })
   }
 
