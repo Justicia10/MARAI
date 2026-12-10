@@ -41,6 +41,19 @@ jobs:
       - name: Bangun APK debug
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
+      - name: Periksa APK (tanpa izin, berisi aplikasi web)
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAPT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt"
+          "$AAPT" dump permissions "$APK" | tee izin.txt
+          # androidx.core menambahkan izin internal milik aplikasi sendiri; itu bukan izin pengguna.
+          if grep "uses-permission" izin.txt | grep -v "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
+            echo "::error::APK meminta izin. MARAI tidak boleh meminta izin apa pun (android/PANDUAN.md)."
+            exit 1
+          fi
+          unzip -l "$APK" | grep -q "assets/public/index.html" || { echo "::error::index.html tidak ada di APK"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/public/sw.js" && echo "sw.js ikut terbawa (tidak didaftarkan di aplikasi)"
+          "$AAPT" dump badging "$APK" | grep -E "^package|^application-label"
       - uses: actions/upload-artifact@v4
         with:
           name: marai-debug-apk
