@@ -300,9 +300,15 @@ export type EvaluationSetFile = z.infer<typeof evaluationSetFileSchema>
 
 /** src/content/config.json — konfigurasi konten prototipe (spesifikasi butir 1). */
 export const contentConfigSchema = z.object({
+  /** Butir Set A yang dipakai (Bagian 11: 12 kasus). */
   cekAwalItems: z.array(evaluationIdSchema).min(1),
   /** Butir Cek Akhir di Stasiun Harapan (Bagian 11: Set B, 12 kasus). */
   cekAkhirItems: z.array(evaluationIdSchema).min(1),
+  /**
+   * Urutan set (Bagian 11A, untuk penelitian). 'tetap': Set A di Cek Awal, Set B di Cek Akhir.
+   * 'acak': setiap perjalanan baru diundi; bila Set B keluar lebih dulu, butir cekAkhirItems dipakai di Cek Awal.
+   */
+  researchSetOrder: z.enum(['tetap', 'acak']).default('tetap'),
 })
 export type ContentConfig = z.infer<typeof contentConfigSchema>
 

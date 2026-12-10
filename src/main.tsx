@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider, createHashHistory, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import { JourneyProvider } from './state/journey'
+import { SettingsProvider } from './state/settings'
 import './index.css'
 
 // Hash history: tautan langsung tetap berfungsi di hosting statis (GitHub Pages) tanpa server.
@@ -19,9 +20,11 @@ if (!rootElement) throw new Error('Elemen #root tidak ditemukan')
 
 createRoot(rootElement).render(
   <StrictMode>
-    <JourneyProvider>
-      <RouterProvider router={router} />
-    </JourneyProvider>
+    <SettingsProvider>
+      <JourneyProvider>
+        <RouterProvider router={router} />
+      </JourneyProvider>
+    </SettingsProvider>
   </StrictMode>,
 )
 

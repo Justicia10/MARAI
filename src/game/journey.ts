@@ -10,8 +10,10 @@ import {
   answerEvaluationItem,
   createEvaluationRun,
   isEvaluationComplete,
+  otherSet,
   type EvaluationAnswer,
   type EvaluationItemRef,
+  type EvaluationSet,
   type EvaluationRun,
 } from './evaluation'
 import { leaveHalteJeda, type HalteJedaExit } from './halteJeda'
@@ -40,10 +42,10 @@ export interface JourneyState {
   badgeEarned: boolean
 }
 
-export function createJourney(cekAwalItemIds: readonly string[]): JourneyState {
+export function createJourney(cekAwalItemIds: readonly string[], cekAwalSet: EvaluationSet = 'A'): JourneyState {
   return {
     schemaVersion: JOURNEY_SCHEMA_VERSION,
-    cekAwal: createEvaluationRun('cek-awal', 'A', cekAwalItemIds),
+    cekAwal: createEvaluationRun('cek-awal', cekAwalSet, cekAwalItemIds),
     stations: {},
     position: 1,
     storyEventsSeen: [],
@@ -199,16 +201,21 @@ export function enterHarapan(journey: JourneyState): JourneyState {
  * Memulai Cek Akhir di Stasiun Harapan (setelah pesan penutup). Bila sudah dimulai,
  * state tidak berubah: jawaban pertama tetap tersimpan dan tidak pernah diulang.
  */
+/** Cek Akhir memakai set yang tidak dipakai di Cek Awal; `itemIds` harus dari set itu (lihat cekAkhirSet). */
 export function startCekAkhir(journey: JourneyState, itemIds: readonly string[]): JourneyState {
   if (journey.position !== 'harapan') throw new Error('Cek Akhir hanya di Stasiun Harapan')
   if (!isHarapanUnlocked(journey)) throw new Error('Stasiun Harapan masih terkunci')
   if (journey.cekAkhir) return journey
-  return { ...journey, cekAkhir: createEvaluationRun('cek-akhir', 'B', itemIds) }
+  return { ...journey, cekAkhir: createEvaluationRun('cek-akhir', cekAkhirSet(journey), itemIds) }
 }
 
 export function answerCekAkhir(journey: JourneyState, item: EvaluationItemRef, answer: EvaluationAnswer): JourneyState {
   if (!journey.cekAkhir) throw new Error('Cek Akhir belum dimulai')
   return { ...journey, cekAkhir: answerEvaluationItem(journey.cekAkhir, item, answer) }
+}
+
+export function cekAkhirSet(journey: JourneyState): EvaluationSet {
+  return otherSet(journey.cekAwal.set)
 }
 
 export function isCekAkhirDone(journey: JourneyState): boolean {
@@ -237,7 +244,11 @@ export const NEW_JOURNEY_CONFIRMATION = 'ya-mulai-baru' as const
  * Memulai perjalanan baru. Wajib membawa konfirmasi eksplisit agar kemajuan tidak terhapus
  * secara tidak sengaja (aturan 11; Bagian 9 butir 8).
  */
-export function startNewJourney(confirmation: string, cekAwalItemIds: readonly string[]): JourneyState {
+export function startNewJourney(
+  confirmation: string,
+  cekAwalItemIds: readonly string[],
+  cekAwalSet: EvaluationSet = 'A',
+): JourneyState {
   if (confirmation !== NEW_JOURNEY_CONFIRMATION) throw new Error('Memulai perjalanan baru memerlukan konfirmasi')
-  return createJourney(cekAwalItemIds)
+  return createJourney(cekAwalItemIds, cekAwalSet)
 }

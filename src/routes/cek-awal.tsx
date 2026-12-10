@@ -3,7 +3,7 @@ import { EvaluationCase } from '@/components/EvaluationCase'
 import { buttonClass } from '@/components/ui/button'
 import { Illustration } from '@/components/Illustration'
 import { PageHeading } from '@/components/ui/PageHeading'
-import { cekAwalItems } from '@/content'
+import { evaluationItemsFor } from '@/content'
 import { nextEvaluationItemId } from '@/game/evaluation'
 import { answerCekAwal } from '@/game/journey'
 import { t } from '@/lib/text'
@@ -33,8 +33,9 @@ function CekAwal() {
     )
   }
 
-  const index = cekAwalItems.findIndex((i) => i.id === nextId)
-  const item = cekAwalItems[index]!
+  const items = evaluationItemsFor(journey.cekAwal)
+  const index = items.findIndex((i) => i.id === nextId)
+  const item = items[index]!
   const isFirst = Object.keys(journey.cekAwal.answers).length === 0
 
   return (
@@ -43,8 +44,8 @@ function CekAwal() {
       title={t('cekAwal.title')}
       item={item}
       index={index}
-      total={cekAwalItems.length}
-      intro={isFirst ? t('cekAwal.intro') : undefined}
+      total={items.length}
+      intro={isFirst ? t('cekAwal.intro', { total: items.length }) : undefined}
       onSubmit={(answer) => save(answerCekAwal(journey, item, answer))}
     />
   )

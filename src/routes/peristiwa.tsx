@@ -9,6 +9,7 @@ import { currentStoryEvent, resolveStoryEvent } from '@/game/journey'
 import type { StationNumber } from '@/game/constants'
 import { afterStoryEvent, type StoryEventExit } from '@/game/storyEvents'
 import { t } from '@/lib/text'
+import { cn } from '@/lib/utils'
 import { useJourney } from '@/state/journey'
 
 export const Route = createFileRoute('/peristiwa')({ component: Peristiwa })
@@ -19,9 +20,13 @@ const PANEL_ICONS: Record<string, readonly LucideIcon[]> = {
   'gempa-ringan': [TrainFront, Lightbulb, UserRound],
 }
 
+/** Panel yang diberi guncangan ringan bila animasi menyala (Bagian 8: dapat dimatikan di Pengaturan). */
+const SHAKE_PANELS: Record<string, number> = { 'gempa-ringan': 0 }
+
 /**
- * Peristiwa cerita sebagai tiga panel statis (Bagian 8): dapat dilewati tanpa konsekuensi
- * (aturan 5), tidak dipicu jawaban (aturan 6), tanpa animasi, kilatan, atau suara.
+ * Peristiwa cerita sebagai tiga panel (Bagian 8): dapat dilewati tanpa konsekuensi (aturan 5),
+ * tidak dipicu jawaban (aturan 6), tanpa kilatan atau suara. Guncangan hanya bila animasi menyala;
+ * tanpa animasi, panelnya menjadi alternatif statis dengan isi yang sama.
  */
 function Peristiwa() {
   const { journey, save } = useJourney()
@@ -68,7 +73,11 @@ function Peristiwa() {
       </p>
       <figure className="space-y-4 rounded-3xl bg-sky p-6">
         {event.images?.[panel] ? (
-          <Illustration key={panel} slot={event.images[panel]} className="w-full rounded-2xl border-2 border-ink" />
+          <Illustration
+            key={panel}
+            slot={event.images[panel]}
+            className={cn('w-full rounded-2xl border-2 border-ink', SHAKE_PANELS[event.id] === panel && 'motion-shake')}
+          />
         ) : (
           <span aria-hidden className="grid size-20 place-items-center rounded-full border-3 border-ink bg-paper">
             <Icon className="size-10" />

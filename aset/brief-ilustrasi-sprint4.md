@@ -2,6 +2,7 @@
 
 **Untuk:** ilustrator dan Raisa (pemilik konsep)
 **Prototipe yang sedang berjalan:** https://justicia10.github.io/MARAI/. Tampilannya masih memakai bentuk dasar; ilustrasi dari brief ini yang akan menggantikannya.
+**Status (Desember 2026):** semua slot di `src/content/illustrations.json`, termasuk Stasiun 2–4, peristiwa gempa, dan Stasiun Harapan, sudah terisi ilustrasi SVG buatan `scripts/ilustrasi/gen.py`. Brief ini tetap menjadi acuan bila ilustrator ingin mengganti ilustrasi tersebut: simpan file baru dengan nama yang sama di `src/assets/ilustrasi/` dan perbarui `alt` bila isinya berubah. Animasi ringan (guncangan gempa, kereta melambat di Halte Jeda) dibuat dengan CSS di atas ilustrasi statis dan dapat dimatikan di halaman Pengaturan.
 **Sumber:** `docs/konsep-marai-v1.2.md` Bagian 5, 6, 8, 10, dan 13, serta `docs/spesifikasi-prototipe-s1.md`. Bila brief ini berbeda dari dokumen, dokumen yang berlaku.
 
 ---

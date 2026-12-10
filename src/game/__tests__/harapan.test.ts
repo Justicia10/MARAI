@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { cekAwalItems, contentConfig, evaluationSetB, selectEvaluationItems } from '../../content'
+import { cekAwalItems, contentConfig, evaluationItemIds, evaluationSetB, selectEvaluationItems } from '../../content'
 import { domainSchema } from '../../content/schema'
 import { compareEvaluations, scoreEvaluation } from '../evaluation'
 import {
   answerCekAkhir,
+  cekAkhirSet,
   currentStoryEvent,
   earnBadge,
   earnedTickets,
@@ -117,6 +118,16 @@ describe('Aturan 9: Cek Akhir', () => {
     expect(isCekAkhirDone(j)).toBe(true)
     expect(earnBadge(j).badgeEarned).toBe(true)
   })
+
+  it('memakai set yang tidak dipakai di Cek Awal (urutan acak untuk penelitian, Bagian 11A)', () => {
+    expect(cekAkhirSet(atHarapan())).toBe('B')
+    expect(startCekAkhir(atHarapan(), evaluationItemIds.B).cekAkhir!.set).toBe('B')
+    const swapped: JourneyState = { ...atHarapan(), cekAwal: { ...atHarapan().cekAwal, set: 'B', itemIds: [...evaluationItemIds.B] } }
+    expect(cekAkhirSet(swapped)).toBe('A')
+    const j = startCekAkhir(swapped, evaluationItemIds.A)
+    expect(j.cekAkhir).toMatchObject({ phase: 'cek-akhir', set: 'A', itemIds: evaluationItemIds.A })
+    expect(() => startCekAkhir(swapped, evaluationItemIds.B)).toThrow(/Set A/)
+  })
 })
 
 describe('Perbandingan Cek Awal–Cek Akhir per ranah (Bagian 11C)', () => {
@@ -131,7 +142,7 @@ describe('Perbandingan Cek Awal–Cek Akhir per ranah (Bagian 11C)', () => {
     expect(eko.akhir).toEqual({ correct: 0, total: 2 })
     expect(eko.allCorrect).toBe(false)
     expect(rows.find((r) => r.domain === 'mental-emosional')!.allCorrect).toBe(true)
-    expect(eko.awal.total).toBe(1)
+    expect(eko.awal.total).toBe(2)
   })
 })
 

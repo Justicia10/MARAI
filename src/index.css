@@ -58,8 +58,53 @@ body {
     radial-gradient(circle at 100% 50%, var(--color-paper) 7px, transparent 7.5px);
 }
 
+/*
+ * Animasi ringan (Bagian 8 dan 13). Hanya berjalan bila data-motion="on" di kerangka aplikasi:
+ * nilainya berasal dari halaman Pengaturan, dengan bawaan mengikuti prefers-reduced-motion.
+ * Tanpa kilatan: tidak ada perubahan kecerahan cepat; guncangan kecil dan singkat.
+ */
+@keyframes marai-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px) rotate(-0.4deg); }
+  30% { transform: translateX(5px) rotate(0.3deg); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* Kereta masuk lalu melambat sampai berhenti (±2 detik). */
+@keyframes marai-arrive {
+  from { transform: translateX(-35%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes marai-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-motion="on"] .motion-shake {
+  animation: marai-shake 0.9s ease-in-out 0.2s 2;
+}
+
+[data-motion="on"] .motion-arrive {
+  animation: marai-arrive 2s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
+[data-motion="on"] .motion-appear {
+  animation: marai-appear 0.6s ease-out 1.8s both;
+}
+
+/* Gerak mati (pilihan pemain atau prefers-reduced-motion): semua animasi dan transisi dihentikan. */
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Cadangan sebelum aplikasi dimuat. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not(:has([data-motion="on"])) *, html:not(:has([data-motion="on"])) *::before, html:not(:has([data-motion="on"])) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
